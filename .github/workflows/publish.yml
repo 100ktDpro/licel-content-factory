@@ -1,0 +1,66 @@
+name: Fábrica de Contenido Minimalista
+
+on:
+  schedule:
+    # 4 publicaciones diarias (UTC): ajústalo a tu zona horaria
+    - cron: "0 13 * * *"
+    - cron: "0 17 * * *"
+    - cron: "0 21 * * *"
+    - cron: "0 1 * * *"
+  workflow_dispatch: # Permite ejecutar manualmente con 1 clic
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Investigar, modelar y renderizar tarjetas
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.0-flash' }}
+        run: python -m src.main --prepare
+
+      - name: Subir imágenes para hosting HTTPS gratuito
+        run: |
+          git config user.name "content-factory-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add media/
+          git commit -m "media: nuevo paquete generado [skip ci]" || exit 0
+          git push
+
+      - name: Esperar propagación de raw.githubusercontent.com
+        run: sleep 8
+
+      - name: Publicar en redes activas
+        env:
+          PUBLIC_MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+        run: python -m src.main --publish-pending
+
+      - name: Guardar historial actualizado
+        run: |
+          git add history.json media/
+          git commit -m "history: registrar publicación [skip ci]" || exit 0
+          git push

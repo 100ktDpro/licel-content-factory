@@ -1,0 +1,1 @@
+"""Minimalist automated content factory."""

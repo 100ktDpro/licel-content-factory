@@ -1,0 +1,77 @@
+{
+  "brand": {
+    "name": "Licel",
+    "handle": "@licel.coach",
+    "language": "es",
+    "niche": "coaching ontológico, PNL, equilibrio emocional, relaciones de pareja, familia y crianza consciente para adultos y empresarios",
+    "tone": "cálido, sabio, sereno, cercano y profundo; con fe discreta y respetuosa (sin fanatismo); cero clichés motivacionales ni tono agresivo de ventas"
+  },
+  "research": {
+    "max_age_hours": 120,
+    "feeds": [
+      {
+        "name": "Google News - Inteligencia Emocional",
+        "url": "https://news.google.com/rss/search?q=inteligencia+emocional+bienestar+familia&hl=es-419&gl=US&ceid=US:es-419"
+      },
+      {
+        "name": "Google News - Relaciones y Pareja",
+        "url": "https://news.google.com/rss/search?q=comunicacion+pareja+crianza+consciente&hl=es-419&gl=US&ceid=US:es-419"
+      },
+      {
+        "name": "Google News - Liderazgo y Salud Mental",
+        "url": "https://news.google.com/rss/search?q=estres+liderazgo+equilibrio+vida+trabajo&hl=es-419&gl=US&ceid=US:es-419"
+      }
+    ],
+    "pillars": [
+      "Las 3 conversaciones que evitas en casa y que están drenando tu paz",
+      "Cuando por fuera todo se ve exitoso, pero por dentro cargas demasiado",
+      "Cómo escuchar a un hijo adolescente sin reaccionar desde el miedo",
+      "Una pregunta de coaching ontológico para bajar la ansiedad en 2 minutos",
+      "En pareja, no gana quien tiene la razón: gana quien aprende a escuchar",
+      "Soltar el control no es rendirse: es volver a confiar y recuperar calma",
+      "Por qué tu lenguaje interno define cómo tratas a las personas que amas",
+      "El descanso no es un premio cuando terminas todo: es una decisión de respeto",
+      "Cómo poner límites con amor a tu familia sin cargar culpa",
+      "Lo que aprendí guiando salas llenas de adultos: todos buscan ser vistos",
+      "Cómo transformar una discusión repetida en un acuerdo real",
+      "Fe serena en tiempos difíciles: hacer tu parte y dejar de pelear con lo que no controlas"
+    ]
+  },
+  "content": {
+    "slides": 3,
+    "include_source": false
+  },
+  "visual": {
+    "theme": "warm-editorial",
+    "width": 1080,
+    "height": 1350,
+    "colors": {
+      "background": "#F7F3ED",
+      "surface": "#FFFDF9",
+      "text": "#231F1D",
+      "muted": "#6E655E",
+      "accent": "#B07D4F",
+      "border": "#E5DDD2"
+    }
+  },
+  "platforms": {
+    "instagram": {
+      "enabled": true,
+      "mode": "carousel"
+    },
+    "threads": {
+      "enabled": true,
+      "attach_image": true
+    },
+    "x": {
+      "enabled": false
+    },
+    "tiktok": {
+      "enabled": false
+    }
+  },
+  "media": {
+    "output_dir": "media",
+    "keep_last_files": 40
+  }
+}

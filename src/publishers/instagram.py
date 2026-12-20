@@ -1,0 +1,93 @@
+"""Instagram Graph API publisher (single image or carousel, JPEG via public HTTPS URL)."""
+
+from __future__ import annotations
+
+import os
+import time
+from typing import Any
+
+import requests
+
+GRAPH_API_VERSION = "v21.0"
+GRAPH_BASE = f"https://graph.facebook.com/{GRAPH_API_VERSION}"
+
+
+def _wait_container_ready(creation_id: str, access_token: str, timeout_s: int = 60) -> None:
+    deadline = time.time() + timeout_s
+    while time.time() < deadline:
+        resp = requests.get(
+            f"{GRAPH_BASE}/{creation_id}",
+            params={"fields": "status_code", "access_token": access_token},
+            timeout=20,
+        )
+        resp.raise_for_status()
+        status = resp.json().get("status_code")
+        if status == "FINISHED":
+            return
+        if status == "ERROR":
+            raise RuntimeError(f"Contenedor IG en estado ERROR: {resp.text}")
+        time.sleep(3)
+
+
+def publish(image_urls: list[str], caption: str, mode: str = "carousel") -> dict[str, Any]:
+    ig_user_id = os.getenv("IG_USER_ID", "").strip()
+    access_token = os.getenv("IG_ACCESS_TOKEN", "").strip()
+    if not ig_user_id or not access_token:
+        return {"platform": "instagram", "status": "skipped", "reason": "Faltan IG_USER_ID o IG_ACCESS_TOKEN"}
+    if not image_urls:
+        return {"platform": "instagram", "status": "skipped", "reason": "No hay URLs públicas de imagen"}
+
+    if mode == "single" or len(image_urls) == 1:
+        create_resp = requests.post(
+            f"{GRAPH_BASE}/{ig_user_id}/media",
+            data={
+                "image_url": image_urls[0],
+                "caption": caption,
+                "access_token": access_token,
+            },
+            timeout=30,
+        )
+        create_resp.raise_for_status()
+        creation_id = create_resp.json()["id"]
+    else:
+        children: list[str] = []
+        for url in image_urls[:10]:
+            child_resp = requests.post(
+                f"{GRAPH_BASE}/{ig_user_id}/media",
+                data={
+                    "image_url": url,
+                    "is_carousel_item": "true",
+                    "access_token": access_token,
+                },
+                timeout=30,
+            )
+            child_resp.raise_for_status()
+            child_id = child_resp.json()["id"]
+            _wait_container_ready(child_id, access_token)
+            children.append(child_id)
+
+        carousel_resp = requests.post(
+            f"{GRAPH_BASE}/{ig_user_id}/media",
+            data={
+                "media_type": "CAROUSEL",
+                "children": ",".join(children),
+                "caption": caption,
+                "access_token": access_token,
+            },
+            timeout=30,
+        )
+        carousel_resp.raise_for_status()
+        creation_id = carousel_resp.json()["id"]
+
+    _wait_container_ready(creation_id, access_token)
+
+    pub_resp = requests.post(
+        f"{GRAPH_BASE}/{ig_user_id}/media_publish",
+        data={
+            "creation_id": creation_id,
+            "access_token": access_token,
+        },
+        timeout=30,
+    )
+    pub_resp.raise_for_status()
+    return {"platform": "instagram", "status": "published", "id": pub_resp.json().get("id")}
