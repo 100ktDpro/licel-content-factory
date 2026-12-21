@@ -95,6 +95,26 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "de58834aa8c23bae",
+      "title": "¿Puede caerte mal tu propio hijo? - BBVA Aprendemos juntos",
+      "photo_id": "unsplash:t8tL8VB8B8U",
+      "source": "Google News - Relaciones y Pareja",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSHJmRjdIVkRjQkVzOUVOa044QWJ2dEJPTE1qa0YwVVRaVjJaUms4Sk1ERHB4LS1HWC1WeDVzMWpFTTB4eE1XZ1p6cF9URC1mTlE1YzZHVm1UZVZJb2dHNjFCaDRiYlcwYzAzeDk1Tnh1YmlFalhYcWM3dHo3dm5iUVM3am1MSndYeTFBdXVKcmhvaGE0MU8wRjV6RVNMZVNXVjZfaQ?oc=5",
+      "published_at": "2026-12-21T03:28:51.236230+00:00",
+      "results": [
+        {
+          "platform": "instagram",
+          "status": "published",
+          "id": "17971178424295365"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
     }
   ]
 }
