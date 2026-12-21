@@ -160,6 +160,31 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "b19c6bbdb14aa80c",
+      "title": "Una pregunta de coaching ontológico para bajar la ansiedad en 2 minutos",
+      "photo_id": "unsplash:7-lp2bKZ0Qw",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-21T21:30:15.340978+00:00",
+      "results": [
+        {
+          "platform": "instagram",
+          "status": "published",
+          "id": "18664438801029199"
+        },
+        {
+          "platform": "instagram_story",
+          "status": "published",
+          "id": "18120686420016922"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
     }
   ]
 }
