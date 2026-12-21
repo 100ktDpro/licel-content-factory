@@ -56,6 +56,25 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "curated_limites_factura",
+      "title": "No eres «buena persona» por callarte todo.",
+      "source": "Editorial Licel",
+      "url": "",
+      "published_at": "2026-12-21T02:54:27.152803+00:00",
+      "results": [
+        {
+          "platform": "instagram",
+          "status": "published",
+          "id": "18136716460753195"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
     }
   ]
 }
