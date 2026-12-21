@@ -96,7 +96,7 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
     print("3/3 Renderizando tarjetas minimalistas...")
     history_for_photos = load_history(history_path)
     used_photo_ids = {
-        int(entry["photo_id"])
+        str(entry["photo_id"])
         for entry in history_for_photos.get("published", [])
         if entry.get("photo_id") is not None
     }
