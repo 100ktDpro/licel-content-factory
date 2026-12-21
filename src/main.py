@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from src.model import generate_content
+from src.model import ContentPack, Slide, generate_content
 from src.publishers import instagram, threads, tiktok, x
 from src.render import render_pack
 from src.research import find_next_topic, load_history, save_history
@@ -35,19 +35,62 @@ def build_public_urls(rel_files: list[str], base_url: str) -> list[str]:
     return [f"{clean_base}/{rel.lstrip('/')}" for rel in rel_files]
 
 
+def _pop_queued_pack(queue_path: Path) -> ContentPack | None:
+    if not queue_path.exists():
+        return None
+    try:
+        items = json.loads(queue_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(items, list) or not items:
+        return None
+
+    raw = items.pop(0)
+    queue_path.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    slides = [
+        Slide(
+            tag=str(s.get("tag", "PAUSA")).upper()[:26],
+            headline=str(s.get("headline", "")).strip(),
+            body=str(s.get("body", "")).strip(),
+            role=str(s.get("role", "body")),
+        )
+        for s in raw.get("slides", [])
+    ]
+    return ContentPack(
+        topic_id=str(raw.get("topic_id", "queued_post")),
+        topic_title=str(raw.get("topic_title", "")),
+        source_name=str(raw.get("source", "Editorial Licel")),
+        source_url=str(raw.get("source_url", "")),
+        framework=str(raw.get("framework", "curated")),
+        slides=slides,
+        instagram_caption=str(raw.get("instagram_caption", "")).strip(),
+        threads_text=str(raw.get("threads_text", "")).strip()[:500],
+        x_text=str(raw.get("x_text", "")).strip()[:280],
+        tiktok_caption=str(raw.get("tiktok_caption", "")).strip(),
+    )
+
+
 def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[str, Any]:
     history_path = ROOT / "history.json"
+    queue_path = ROOT / "queue.json"
     media_dir = ROOT / config.get("media", {}).get("output_dir", "media")
 
-    history = load_history(history_path)
-    framework_index = len(history.get("published", []))
+    queued = _pop_queued_pack(queue_path)
+    if queued is not None:
+        print("1/3 Usando publicación curada desde queue.json...")
+        print(f"    Tema: {queued.topic_title}")
+        pack = queued
+    else:
+        history = load_history(history_path)
+        framework_index = len(history.get("published", []))
 
-    print("1/3 Investigando tema nuevo...")
-    topic = find_next_topic(config, history_path, allow_fallback=allow_fallback)
-    print(f"    Tema: {topic.title} ({topic.source})")
+        print("1/3 Investigando tema nuevo...")
+        topic = find_next_topic(config, history_path, allow_fallback=allow_fallback)
+        print(f"    Tema: {topic.title} ({topic.source})")
 
-    print("2/3 Modelando contenido...")
-    pack = generate_content(topic, config, allow_fallback=allow_fallback, framework_index=framework_index)
+        print("2/3 Modelando contenido...")
+        pack = generate_content(topic, config, allow_fallback=allow_fallback, framework_index=framework_index)
 
     print("3/3 Renderizando tarjetas minimalistas...")
     rendered_paths = render_pack(pack, config, media_dir)

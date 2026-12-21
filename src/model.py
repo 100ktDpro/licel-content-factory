@@ -152,13 +152,14 @@ Genera un objeto JSON estricto (sin texto fuera del JSON) con esta estructura ex
 
 REGLAS DE CALIDAD (OBLIGATORIAS):
 1. Exactamente {n_slides} slides en "slides":
-   - El slide 1 debe tener "role": "cover".
-   - Los slides del medio deben tener "role": "body".
-   - El último slide ({n_slides}) debe tener "role": "close" (un cierre breve, memorable y sereno: una pregunta que quede resonando o una frase para guardar).
-2. PROHIBIDO usar frases vacías o de IA: nada de "en un mundo cada vez más acelerado", "es importante recordar", "el primer paso es", "tú puedes lograrlo", "nunca es tarde", "transforma tu vida hoy", ni emojis excesivos (0 o máximo 1 en el caption, 0 en las tarjetas).
-3. Escribe con ejemplos reales de la vida adulta: llegar cansado a casa, discutir con la pareja, hablar con un hijo adolescente, sostener una empresa y sonreír por fuera mientras se carga miedo por dentro.
-4. Si cabe de forma natural, aporta serenidad espiritual / fe respetuosa sin sermonear.
-5. Nunca uses exclamaciones exageradas ni tono de venta agresivo.
+   - El slide 1 debe tener "role": "cover" con un GANCHO CON FILO: una verdad incómoda, contraste directo o frase que haga que alguien piense "eso me pasa a mí" en 1 segundo. Ejemplo de nivel: "Tu pareja no está cansada de tus defectos. Está cansada de que siempre tengas la razón." / "No eres 'buena persona' por callarte todo. Solo estás acumulando factura."
+   - Los slides del medio deben tener "role": "body": cortos, directos, con tensión emocional real y un giro claro (contraste "En vez de... / Prueba..." cuando aplique).
+   - El último slide ({n_slides}) debe tener "role": "close": una pregunta que duela un poquito con ternura o una frase memorable para guardar y compartir.
+2. Estilo "picante con elegancia": di verdades que casi nadie se atreve a decir en voz alta, pero con la calma, respeto y autoridad de una coach ontológica de 65 años. Nunca seas tibia ni plana, nunca seas vulgar ni agresiva.
+3. PROHIBIDO usar frases vacías o de IA: nada de "en un mundo cada vez más acelerado", "es importante recordar", "el primer paso es", "tú puedes lograrlo", "nunca es tarde", "transforma tu vida hoy", ni emojis excesivos (0 o máximo 1 en el caption, 0 en las tarjetas).
+4. Escribe con ejemplos reales de la vida adulta: llegar cansado a casa, discutir con la pareja, mirar el celular mientras habla un hijo, sostener una empresa y sonreír por fuera mientras se carga miedo por dentro.
+5. Si cabe de forma natural, aporta serenidad espiritual / fe respetuosa sin sermonear.
+6. Nunca uses exclamaciones exageradas ni tono de venta agresivo.
 """
 
 

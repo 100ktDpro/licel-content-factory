@@ -61,6 +61,6 @@ jobs:
 
       - name: Guardar historial actualizado
         run: |
-          git add history.json media/
+          git add history.json media/ queue.json
           git commit -m "history: registrar publicación [skip ci]" || exit 0
           git push
