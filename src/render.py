@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
 from src.model import ContentPack, Slide
 
@@ -91,6 +91,29 @@ def _draw_progress_bar(
         draw.rounded_rectangle([x0, y, x1, y + 6], radius=3, fill=color)
 
 
+def _prepare_photo_background(photo: Image.Image, width: int, height: int) -> Image.Image:
+    """Center-crop photo, soften saturation slightly, and apply a warm espresso gradient overlay."""
+    fitted = ImageOps.fit(photo.convert("RGB"), (width, height), method=Image.Resampling.LANCZOS)
+    fitted = ImageEnhance.Color(fitted).enhance(0.78)
+    fitted = ImageEnhance.Brightness(fitted).enhance(0.72)
+
+    # Vertical espresso gradient overlay: breathable top, high-contrast middle/bottom.
+    overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    odraw = ImageDraw.Draw(overlay)
+    r, g, b = 26, 21, 18
+    for y in range(height):
+        t = y / max(1, height - 1)
+        if t < 0.25:
+            alpha = int(120 - (t / 0.25) * 20)  # 120 -> 100 at top for crisp tag
+        elif t < 0.55:
+            alpha = int(100 + ((t - 0.25) / 0.30) * 95)  # 100 -> 195 behind headline
+        else:
+            alpha = int(195 + ((t - 0.55) / 0.45) * 40)  # 195 -> 235 at bottom/footer
+        odraw.line([(0, y), (width, y)], fill=(r, g, b, alpha))
+
+    return Image.alpha_composite(fitted.convert("RGBA"), overlay).convert("RGB")
+
+
 def _render_cover(
     slide: Slide,
     total: int,
@@ -98,33 +121,42 @@ def _render_cover(
     handle: str,
     visual_cfg: dict[str, Any],
     output_path: Path,
+    bg_image: Image.Image | None = None,
 ) -> Path:
     width = int(visual_cfg.get("width", 1080))
     height = int(visual_cfg.get("height", 1350))
     c = visual_cfg.get("colors", {})
 
-    bg = c.get("background", "#F7F3ED")
-    surface = c.get("surface", "#FFFDF9")
-    text_color = c.get("text", "#231F1D")
-    muted = c.get("muted", "#6E655E")
-    accent = c.get("accent", "#B07D4F")
-    border = c.get("border", "#E5DDD2")
-
-    img = Image.new("RGB", (width, height), color=bg)
-    draw = ImageDraw.Draw(img)
-
     pad = 58
-    draw.rounded_rectangle(
-        [pad, pad, width - pad, height - pad],
-        radius=32,
-        fill=surface,
-        outline=border,
-        width=2,
-    )
-
     left = pad + 82
     right = width - pad - 82
     max_w = right - left
+
+    if bg_image is not None:
+        img = _prepare_photo_background(bg_image, width, height)
+        draw = ImageDraw.Draw(img)
+        text_color = "#F7F3ED"
+        muted = "#DCD3CA"
+        accent = c.get("close_accent", "#D4A373")
+        border = "#6B6058"
+        track = "#574E47"
+    else:
+        bg = c.get("background", "#F7F3ED")
+        surface = c.get("surface", "#FFFDF9")
+        text_color = c.get("text", "#231F1D")
+        muted = c.get("muted", "#6E655E")
+        accent = c.get("accent", "#B07D4F")
+        border = c.get("border", "#E5DDD2")
+        track = border
+        img = Image.new("RGB", (width, height), color=bg)
+        draw = ImageDraw.Draw(img)
+        draw.rounded_rectangle(
+            [pad, pad, width - pad, height - pad],
+            radius=32,
+            fill=surface,
+            outline=border,
+            width=2,
+        )
 
     font_tag = _load_font(SANS_BOLD_CANDIDATES, 24)
     font_counter = _load_font(SANS_REGULAR_CANDIDATES, 24)
@@ -142,7 +174,7 @@ def _render_cover(
     cb = draw.textbbox((0, 0), counter_text, font=font_counter)
     draw.text((right - (cb[2] - cb[0]), top_y), counter_text, font=font_counter, fill=muted)
 
-    # Centerpiece headline
+    # Centerpiece headline (slightly lower when photo is present so top image breathes)
     headline_lines = _wrap_text(draw, slide.headline, font_headline, max_w)[:6]
     body_lines = _wrap_text(draw, slide.body, font_body, max_w)[:4]
 
@@ -151,7 +183,10 @@ def _render_cover(
     block_h = len(headline_lines) * h_line_h + (54 + len(body_lines) * b_line_h if body_lines else 0)
     area_top = top_y + 100
     area_bottom = height - pad - 200
-    y = area_top + max(0, (area_bottom - area_top - block_h) // 2)
+    if bg_image is not None:
+        y = max(area_top, area_bottom - block_h - 36)
+    else:
+        y = area_top + max(0, (area_bottom - area_top - block_h) // 2)
 
     for line in headline_lines:
         draw.text((left, y), line, font=font_headline, fill=text_color)
@@ -175,7 +210,7 @@ def _render_cover(
     sb = draw.textbbox((0, 0), swipe, font=font_tag)
     draw.text((right - (sb[2] - sb[0]), footer_y + 18), swipe, font=font_tag, fill=accent)
 
-    _draw_progress_bar(draw, left, right, height - pad - 42, 1, total, border, accent)
+    _draw_progress_bar(draw, left, right, height - pad - 42, 1, total, track, accent)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(output_path, format="JPEG", quality=93, optimize=True)
@@ -376,7 +411,12 @@ def cleanup_old_media(media_dir: Path, keep_last: int = 60) -> None:
             pass
 
 
-def render_pack(pack: ContentPack, config: dict[str, Any], media_dir: Path) -> list[Path]:
+def render_pack(
+    pack: ContentPack,
+    config: dict[str, Any],
+    media_dir: Path,
+    cover_image: Image.Image | None = None,
+) -> list[Path]:
     """Render all slides of a ContentPack to JPEG files and return their paths."""
     brand = config.get("brand", {})
     visual = config.get("visual", {})
@@ -393,7 +433,7 @@ def render_pack(pack: ContentPack, config: dict[str, Any], media_dir: Path) -> l
         out_path = media_dir / filename
 
         if slide.role == "cover" or idx == 1:
-            _render_cover(slide, total, brand_name, handle, visual, out_path)
+            _render_cover(slide, total, brand_name, handle, visual, out_path, bg_image=cover_image)
         elif slide.role == "close" or idx == total:
             _render_close(slide, total, brand_name, handle, visual, out_path)
         else:

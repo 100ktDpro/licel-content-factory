@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from src.images import fetch_cover_image
 from src.model import ContentPack, Slide, generate_content
 from src.publishers import instagram, threads, tiktok, x
 from src.render import render_pack
@@ -93,7 +94,14 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         pack = generate_content(topic, config, allow_fallback=allow_fallback, framework_index=framework_index)
 
     print("3/3 Renderizando tarjetas minimalistas...")
-    rendered_paths = render_pack(pack, config, media_dir)
+    history_for_photos = load_history(history_path)
+    used_photo_ids = {
+        int(entry["photo_id"])
+        for entry in history_for_photos.get("published", [])
+        if entry.get("photo_id") is not None
+    }
+    cover_image, photo_id = fetch_cover_image(pack.topic_title, used_photo_ids=used_photo_ids)
+    rendered_paths = render_pack(pack, config, media_dir, cover_image=cover_image)
     rel_files = [p.resolve().relative_to(ROOT.resolve()).as_posix() for p in rendered_paths]
     for p in rel_files:
         print(f"    Generado: {p}")
@@ -102,6 +110,7 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         "topic_id": pack.topic_id,
         "topic_title": pack.topic_title,
         "framework": pack.framework,
+        "photo_id": photo_id,
         "source": pack.source_name,
         "source_url": pack.source_url,
         "files": rel_files,
@@ -182,6 +191,7 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
             {
                 "id": pending.get("topic_id"),
                 "title": pending.get("topic_title"),
+                "photo_id": pending.get("photo_id"),
                 "source": pending.get("source"),
                 "url": pending.get("source_url"),
                 "published_at": datetime.now(timezone.utc).isoformat(),
