@@ -185,6 +185,31 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "c613aa4690ac0607",
+      "title": "Por qué los sistemas simples superan a las herramientas complejas",
+      "photo_id": "unsplash:jGbC-FPO4pk",
+      "source": "Editorial interno",
+      "url": "",
+      "published_at": "2026-12-21T23:31:30.929940+00:00",
+      "results": [
+        {
+          "platform": "instagram",
+          "status": "published",
+          "id": "18163707994515206"
+        },
+        {
+          "platform": "instagram_story",
+          "status": "published",
+          "id": "18136123669704132"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
     }
   ]
 }
