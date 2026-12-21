@@ -37,6 +37,25 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "curated_padres_exitosos",
+      "title": "El error caro que cometen los padres exitosos.",
+      "source": "Editorial Licel",
+      "url": "",
+      "published_at": "2026-12-21T02:53:16.942522+00:00",
+      "results": [
+        {
+          "platform": "instagram",
+          "status": "published",
+          "id": "18120049007327409"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
     }
   ]
 }
