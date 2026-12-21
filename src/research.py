@@ -36,6 +36,14 @@ def _strip_html(text: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
+def _clean_news_title(title: str) -> str:
+    """Remove trailing publisher/brand attribution added by Google News RSS (e.g. ' - BBVA Aprendemos juntos')."""
+    if not title:
+        return ""
+    cleaned = re.sub(r"\s+[-–—|]\s+[^-–—|]{2,60}$", "", title).strip()
+    return cleaned or title.strip()
+
+
 def _make_id(url: str, title: str) -> str:
     key = (url or title).strip().lower().encode("utf-8")
     return hashlib.sha256(key).hexdigest()[:16]
@@ -67,7 +75,7 @@ def _parse_feed_xml(xml_text: str, source_name: str) -> list[ResearchItem]:
 
     # RSS 2.0 <item>
     for elem in root.findall(".//item"):
-        title = _strip_html(elem.findtext("title") or "")
+        title = _clean_news_title(_strip_html(elem.findtext("title") or ""))
         link = (elem.findtext("link") or "").strip()
         desc = _strip_html(elem.findtext("description") or "")
         pub_raw = elem.findtext("pubDate")
@@ -91,7 +99,9 @@ def _parse_feed_xml(xml_text: str, source_name: str) -> list[ResearchItem]:
     # Atom <entry>
     ns = {"atom": "http://www.w3.org/2005/Atom"}
     for elem in root.findall(".//atom:entry", ns) or root.findall(".//entry"):
-        title = _strip_html(elem.findtext("atom:title", default="", namespaces=ns) or elem.findtext("title") or "")
+        title = _clean_news_title(
+            _strip_html(elem.findtext("atom:title", default="", namespaces=ns) or elem.findtext("title") or "")
+        )
         summary = _strip_html(
             elem.findtext("atom:summary", default="", namespaces=ns)
             or elem.findtext("atom:content", default="", namespaces=ns)

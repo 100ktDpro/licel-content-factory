@@ -158,8 +158,9 @@ REGLAS DE CALIDAD (OBLIGATORIAS):
 2. Estilo "picante con elegancia": di verdades que casi nadie se atreve a decir en voz alta, pero con la calma, respeto y autoridad de una coach ontológica de 65 años. Nunca seas tibia ni plana, nunca seas vulgar ni agresiva.
 3. PROHIBIDO usar frases vacías o de IA: nada de "en un mundo cada vez más acelerado", "es importante recordar", "el primer paso es", "tú puedes lograrlo", "nunca es tarde", "transforma tu vida hoy", ni emojis excesivos (0 o máximo 1 en el caption, 0 en las tarjetas).
 4. Escribe con ejemplos reales de la vida adulta: llegar cansado a casa, discutir con la pareja, mirar el celular mientras habla un hijo, sostener una empresa y sonreír por fuera mientras se carga miedo por dentro.
-5. Si cabe de forma natural, aporta serenidad espiritual / fe respetuosa sin sermonear.
-6. Nunca uses exclamaciones exageradas ni tono de venta agresivo.
+5. NUNCA menciones nombres de medios, bancos, marcas, periódicos ni programas externos (ej. BBVA, El País, Infobae, Google News, Aprendemos juntos, etc.). Reescribe la idea 100% desde la voz y experiencia propia de Licel.
+6. Si cabe de forma natural, aporta serenidad espiritual / fe respetuosa sin sermonear.
+7. Nunca uses exclamaciones exageradas ni tono de venta agresivo.
 """
 
 
