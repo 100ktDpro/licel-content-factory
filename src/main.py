@@ -12,7 +12,7 @@ from typing import Any
 from src.images import fetch_cover_image
 from src.model import ContentPack, Slide, generate_content
 from src.publishers import instagram, threads, tiktok, x
-from src.render import render_pack
+from src.render import render_pack, render_story
 from src.research import find_next_topic, load_history, save_history
 
 try:
@@ -106,6 +106,22 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
     for p in rel_files:
         print(f"    Generado: {p}")
 
+    story_rel_file: str | None = None
+    if config.get("platforms", {}).get("instagram", {}).get("publish_story", False) and pack.slides:
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+        story_path = media_dir / f"{stamp}_{pack.topic_id}_story.jpg"
+        brand = config.get("brand", {})
+        render_story(
+            slide=pack.slides[0],
+            brand_name=brand.get("name", "Licel"),
+            handle=brand.get("handle", "@licel.coach"),
+            visual_cfg=config.get("visual", {}),
+            output_path=story_path,
+            bg_image=cover_image,
+        )
+        story_rel_file = story_path.resolve().relative_to(ROOT.resolve()).as_posix()
+        print(f"    Story generada: {story_rel_file}")
+
     pending = {
         "topic_id": pack.topic_id,
         "topic_title": pack.topic_title,
@@ -114,6 +130,7 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         "source": pack.source_name,
         "source_url": pack.source_url,
         "files": rel_files,
+        "story_file": story_rel_file,
         "instagram_caption": pack.instagram_caption,
         "threads_text": pack.threads_text,
         "x_text": pack.x_text,
@@ -155,6 +172,16 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
             results.append(res)
         except Exception as exc:
             results.append({"platform": "instagram", "status": "error", "error": str(exc)})
+
+        story_file = pending.get("story_file")
+        if platforms_cfg.get("instagram", {}).get("publish_story", False) and story_file:
+            story_urls = build_public_urls([story_file], public_base)
+            if story_urls:
+                try:
+                    sres = instagram.publish_story(image_url=story_urls[0])
+                    results.append(sres)
+                except Exception as exc:
+                    results.append({"platform": "instagram_story", "status": "error", "error": str(exc)})
 
     if should_run("threads"):
         try:

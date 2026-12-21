@@ -86,7 +86,8 @@
   "platforms": {
     "instagram": {
       "enabled": true,
-      "mode": "carousel"
+      "mode": "carousel",
+      "publish_story": true
     },
     "threads": {
       "enabled": true,

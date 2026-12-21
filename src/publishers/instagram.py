@@ -91,3 +91,38 @@ def publish(image_urls: list[str], caption: str, mode: str = "carousel") -> dict
     )
     pub_resp.raise_for_status()
     return {"platform": "instagram", "status": "published", "id": pub_resp.json().get("id")}
+
+
+def publish_story(image_url: str) -> dict[str, Any]:
+    """Publish a 9:16 JPEG image as an Instagram Story using the same IG credentials."""
+    ig_user_id = os.getenv("IG_USER_ID", "").strip()
+    access_token = os.getenv("IG_ACCESS_TOKEN", "").strip()
+    if not ig_user_id or not access_token:
+        return {"platform": "instagram_story", "status": "skipped", "reason": "Faltan IG_USER_ID o IG_ACCESS_TOKEN"}
+    if not image_url:
+        return {"platform": "instagram_story", "status": "skipped", "reason": "No hay URL pública de story"}
+
+    create_resp = requests.post(
+        f"{GRAPH_BASE}/{ig_user_id}/media",
+        data={
+            "media_type": "STORIES",
+            "image_url": image_url,
+            "access_token": access_token,
+        },
+        timeout=30,
+    )
+    create_resp.raise_for_status()
+    creation_id = create_resp.json()["id"]
+
+    _wait_container_ready(creation_id, access_token)
+
+    pub_resp = requests.post(
+        f"{GRAPH_BASE}/{ig_user_id}/media_publish",
+        data={
+            "creation_id": creation_id,
+            "access_token": access_token,
+        },
+        timeout=30,
+    )
+    pub_resp.raise_for_status()
+    return {"platform": "instagram_story", "status": "published", "id": pub_resp.json().get("id")}

@@ -1,0 +1,54 @@
+name: Publicar Stories Anteriores
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backfill-stories:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Renderizar las 6 Stories editoriales (9:16)
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python -m src.backfill_stories --prepare
+
+      - name: Subir Stories para hosting HTTPS gratuito
+        run: |
+          git config user.name "content-factory-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add media/stories/
+          git commit -m "stories: 6 stories editoriales generadas [skip ci]" || exit 0
+          git push
+
+      - name: Esperar propagación de raw.githubusercontent.com
+        run: sleep 8
+
+      - name: Publicar las 6 Stories en Instagram
+        env:
+          PUBLIC_MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python -m src.backfill_stories --publish
+
+      - name: Limpiar manifiesto temporal
+        run: |
+          git add media/stories/
+          git commit -m "stories: finalizar backfill [skip ci]" || exit 0
+          git push

@@ -411,6 +411,114 @@ def cleanup_old_media(media_dir: Path, keep_last: int = 60) -> None:
             pass
 
 
+def render_story(
+    slide: Slide,
+    brand_name: str,
+    handle: str,
+    visual_cfg: dict[str, Any],
+    output_path: Path,
+    bg_image: Image.Image | None = None,
+    cta_label: str = "Lee el carrusel completo en el perfil",
+) -> Path:
+    """Render a vertical 9:16 (1080x1920) editorial Instagram Story with safe UI margins."""
+    width = 1080
+    height = 1920
+    c = visual_cfg.get("colors", {})
+
+    if bg_image is not None:
+        img = _prepare_photo_background(bg_image, width, height)
+        text_color = "#F7F3ED"
+        muted = "#E2D9CF"
+        accent = c.get("close_accent", "#D4A373")
+        pill_border = "#D4A373"
+        frame_border = "#6B6058"
+    else:
+        bg = c.get("close_background", "#231F1D")
+        text_color = c.get("close_text", "#F7F3ED")
+        muted = c.get("close_muted", "#C9BFB6")
+        accent = c.get("close_accent", "#D4A373")
+        pill_border = accent
+        frame_border = "#3A3431"
+        img = Image.new("RGB", (width, height), color=bg)
+
+    draw = ImageDraw.Draw(img)
+    pad = 72
+    max_w = width - (pad + 54) * 2
+    center_x = width // 2
+
+    # Subtle inner frame respecting Story top/bottom safe zones
+    draw.rounded_rectangle(
+        [pad, 210, width - pad, height - 230],
+        radius=36,
+        outline=frame_border,
+        width=2,
+    )
+
+    font_tag = _load_font(SANS_BOLD_CANDIDATES, 26)
+    font_headline = _load_font(SERIF_BOLD_CANDIDATES, 76)
+    font_body = _load_font(SANS_REGULAR_CANDIDATES, 36)
+    font_cta = _load_font(SANS_BOLD_CANDIDATES, 28)
+    font_brand = _load_font(SERIF_BOLD_CANDIDATES, 38)
+    font_handle = _load_font(SANS_REGULAR_CANDIDATES, 28)
+
+    # Top tag inside safe zone
+    tag_text = slide.tag.upper()
+    tb = draw.textbbox((0, 0), tag_text, font=font_tag)
+    tag_y = 290
+    draw.text((center_x - (tb[2] - tb[0]) // 2, tag_y), tag_text, font=font_tag, fill=accent)
+    draw.line([(center_x - 42, tag_y + 46), (center_x + 42, tag_y + 46)], fill=accent, width=3)
+
+    # Centered editorial headline & warm subtitle
+    headline_lines = _wrap_text(draw, slide.headline, font_headline, max_w)[:6]
+    body_lines = _wrap_text(draw, slide.body, font_body, max_w - 20)[:4]
+
+    h_line_h = int(76 * 1.24)
+    b_line_h = int(36 * 1.46)
+    block_h = len(headline_lines) * h_line_h + (56 + len(body_lines) * b_line_h if body_lines else 0)
+    y = 430 + max(0, (1320 - 430 - block_h) // 2)
+
+    for line in headline_lines:
+        lb = draw.textbbox((0, 0), line, font=font_headline)
+        draw.text((center_x - (lb[2] - lb[0]) // 2, y), line, font=font_headline, fill=text_color)
+        y += h_line_h
+
+    if body_lines:
+        y += 40
+        for line in body_lines:
+            bb = draw.textbbox((0, 0), line, font=font_body)
+            draw.text((center_x - (bb[2] - bb[0]) // 2, y), line, font=font_body, fill=muted)
+            y += b_line_h
+
+    # Clean CTA pill above signature
+    cb = draw.textbbox((0, 0), cta_label, font=font_cta)
+    cta_w = (cb[2] - cb[0]) + 76
+    cta_h = 74
+    cta_y = height - 470
+    draw.rounded_rectangle(
+        [center_x - cta_w // 2, cta_y, center_x + cta_w // 2, cta_y + cta_h],
+        radius=37,
+        outline=pill_border,
+        width=2,
+    )
+    draw.text(
+        (center_x - (cb[2] - cb[0]) // 2, cta_y + (cta_h - (cb[3] - cb[1])) // 2 - 4),
+        cta_label,
+        font=font_cta,
+        fill=text_color,
+    )
+
+    # Signature inside safe bottom zone
+    sig_y = height - 355
+    nb = draw.textbbox((0, 0), brand_name, font=font_brand)
+    draw.text((center_x - (nb[2] - nb[0]) // 2, sig_y), brand_name, font=font_brand, fill=text_color)
+    hb = draw.textbbox((0, 0), handle, font=font_handle)
+    draw.text((center_x - (hb[2] - hb[0]) // 2, sig_y + 48), handle, font=font_handle, fill=accent)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(output_path, format="JPEG", quality=93, optimize=True)
+    return output_path
+
+
 def render_pack(
     pack: ContentPack,
     config: dict[str, Any],
