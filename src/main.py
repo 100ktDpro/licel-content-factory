@@ -39,12 +39,15 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
     history_path = ROOT / "history.json"
     media_dir = ROOT / config.get("media", {}).get("output_dir", "media")
 
+    history = load_history(history_path)
+    framework_index = len(history.get("published", []))
+
     print("1/3 Investigando tema nuevo...")
     topic = find_next_topic(config, history_path, allow_fallback=allow_fallback)
     print(f"    Tema: {topic.title} ({topic.source})")
 
     print("2/3 Modelando contenido...")
-    pack = generate_content(topic, config, allow_fallback=allow_fallback)
+    pack = generate_content(topic, config, allow_fallback=allow_fallback, framework_index=framework_index)
 
     print("3/3 Renderizando tarjetas minimalistas...")
     rendered_paths = render_pack(pack, config, media_dir)
@@ -55,6 +58,7 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
     pending = {
         "topic_id": pack.topic_id,
         "topic_title": pack.topic_title,
+        "framework": pack.framework,
         "source": pack.source_name,
         "source_url": pack.source_url,
         "files": rel_files,

@@ -1,4 +1,4 @@
-"""Content modeling via Gemini API free tier (REST) with clean offline fallback."""
+"""Content modeling via Gemini API free tier (REST) with 6 rotating editorial frameworks."""
 
 from __future__ import annotations
 
@@ -12,12 +12,70 @@ import requests
 
 from src.research import ResearchItem
 
+EDITORIAL_FRAMEWORKS = [
+    {
+        "key": "escena_real",
+        "name": "Escena cotidiana",
+        "guide": (
+            "Abre con una escena concreta que ocurra en casa, en pareja o con los hijos (algo que "
+            "el lector sienta en el cuerpo). Luego revela el patrón oculto desde el coaching "
+            "ontológico, ofrece una mirada distinta y cierra con una pregunta honesta."
+        ),
+    },
+    {
+        "key": "antes_despues_pnl",
+        "name": "Antes vs. Después (Lenguaje PNL)",
+        "guide": (
+            "En los slides intermedios contrasta frases reales: 'En vez de decir: ...' frente a "
+            "'Prueba decir: ...'. Muestra cómo un cambio pequeño en el lenguaje baja defensas y "
+            "abre conversación en pareja o familia. Muy práctico y guardable."
+        ),
+    },
+    {
+        "key": "verdad_con_ternura",
+        "name": "Verdad incómoda con ternura",
+        "guide": (
+            "Di una verdad que casi nadie dice con honestidad, pero hazlo con serenidad, respeto "
+            "y sin regañar. Desmonta una creencia común (ej. control, sacrificio extremo, perfeccionismo) "
+            "y reemplázala por una postura más sana y madura."
+        ),
+    },
+    {
+        "key": "tres_senales",
+        "name": "3 señales silenciosas",
+        "guide": (
+            "Estructura los slides intermedios como 3 señales claras y observables de la vida diaria "
+            "que revelan un desgaste emocional, distancia en pareja o falta de límites. Cada señal "
+            "debe sentirse precisa y real, nada genérico."
+        ),
+    },
+    {
+        "key": "pregunta_pausa",
+        "name": "Pregunta ontológica de pausa",
+        "guide": (
+            "Construye todo el carrusel alrededor de UNA pregunta poderosa que detenga el piloto "
+            "automático. Prepara el terreno, explica por qué duele responderla, da un ejemplo "
+            "concreto de cómo usarla hoy y ciérrala como recordatorio."
+        ),
+    },
+    {
+        "key": "sabiduria_de_sala",
+        "name": "Sabiduría de sala",
+        "guide": (
+            "Habla desde la experiencia real de haber acompañado a adultos, empresarios, parejas y "
+            "familias en talleres presenciales. Usa un tono cercano y sereno ('Algo que he visto "
+            "una y otra vez en talleres…') sin inventar cifras ni nombres falsos."
+        ),
+    },
+]
+
 
 @dataclass
 class Slide:
     tag: str
     headline: str
     body: str
+    role: str = "body"  # "cover" | "body" | "close"
 
 
 @dataclass
@@ -26,6 +84,7 @@ class ContentPack:
     topic_title: str
     source_name: str
     source_url: str
+    framework: str
     slides: list[Slide]
     instagram_caption: str
     threads_text: str
@@ -40,47 +99,66 @@ def _extract_json(raw_text: str) -> dict[str, Any]:
     return json.loads(text)
 
 
-def _build_prompt(item: ResearchItem, config: dict[str, Any]) -> str:
-    brand = config.get("brand", {})
-    n_slides = int(config.get("content", {}).get("slides", 3))
-    lang = brand.get("language", "es")
-    niche = brand.get("niche", "tecnología e IA")
-    tone = brand.get("tone", "directo, claro, minimalista")
+def _pick_framework(framework_index: int) -> dict[str, str]:
+    return EDITORIAL_FRAMEWORKS[framework_index % len(EDITORIAL_FRAMEWORKS)]
 
-    return f"""Eres la voz editorial de una coach ontológica y de PNL con décadas de experiencia real acompañando a adultos, empresarios, parejas, familias y jóvenes.
-Marca: {brand.get('name', 'Licel')} ({brand.get('handle', '@licel.coach')})
-Idioma: {lang}
+
+def _build_prompt(item: ResearchItem, config: dict[str, Any], framework: dict[str, str]) -> str:
+    brand = config.get("brand", {})
+    content_cfg = config.get("content", {})
+    n_slides = max(3, int(content_cfg.get("slides", 5)))
+    cta_soft = content_cfg.get("cta_soft", "Guarda esta publicación para volver a ella cuando necesites pausa.")
+    lang = brand.get("language", "es")
+    niche = brand.get("niche", "coaching ontológico y familia")
+    tone = brand.get("tone", "cálido, sabio, sereno y directo")
+
+    return f"""Eres la directora editorial de {brand.get('name', 'Licel')} ({brand.get('handle', '@licel.coach')}), coach ontológica y de PNL de 65 años con amplia experiencia real acompañando a adultos, empresarios, parejas, jóvenes y familias en talleres y sesiones 1 a 1.
+
+La comunicación es TODO: el lector debe sentir que lee a una mujer sabia, serena, humana y con autoridad tranquila — jamás a una inteligencia artificial ni a un "gurú motivacional".
+
+Idioma: {lang} (español natural, cálido y elegante)
 Nicho: {niche}
 Tono: {tone}
+
+Formato editorial de HOY: {framework['name']}
+Cómo construirlo: {framework['guide']}
 
 Tema base:
 - Título: {item.title}
 - Origen: {item.source}
 - Contexto: {item.summary}
-- URL: {item.url}
 
-Genera un objeto JSON estricto (sin texto extra fuera del JSON) con esta estructura exacta:
+Genera un objeto JSON estricto (sin texto fuera del JSON) con esta estructura exacta:
 {{
   "slides": [
     {{
-      "tag": "ETIQUETA CORTA EN MAYÚSCULAS (1-2 palabras, ej: REFLEXIÓN, PAREJA, FAMILIA, PAZ, PREGUNTA)",
-      "headline": "Titular sereno y profundo que conecte emocionalmente (máximo 11 palabras)",
-      "body": "Explicación cálida, sabia y clara en 1 o 2 frases (máximo 28 palabras)"
+      "role": "cover",
+      "tag": "ETIQUETA CORTA (1-2 palabras en mayúsculas, ej: PAREJA, FAMILIA, PAUSA, PNL, FE SERENA, EMPRESA Y CASA)",
+      "headline": "Titular espejo editorial que detenga el scroll (máximo 11 palabras, concreto y humano)",
+      "body": "Subtítulo breve y cercano que invite a deslizar (máximo 18 palabras)"
+    }},
+    {{
+      "role": "body",
+      "tag": "ETIQUETA CORTA",
+      "headline": "Idea clara y potente (máximo 10 palabras)",
+      "body": "Desarrollo humano, concreto y con ritmo en 1-2 frases (máximo 30 palabras)"
     }}
   ],
-  "instagram_caption": "Caption cálido y reflexivo de 3-5 líneas + una pregunta suave para comentar o guardar + 3 hashtags sobrios.",
-  "threads_text": "Post cercano y conversacional para Threads (máximo 420 caracteres).",
-  "x_text": "Pensamiento breve y memorable para X (máximo 250 caracteres).",
-  "tiktok_caption": "Descripción cálida para TikTok + 3 hashtags."
+  "instagram_caption": "Caption editorial de 4-6 líneas (con saltos de línea naturales) que profundice el tema sin repetir literal las tarjetas + una pregunta serena para comentar + '{cta_soft}' + exactamente 3 hashtags sobrios.",
+  "threads_text": "Pensamiento cercano y directo para Threads, como si Licel conversara con un café en mano (máximo 380 caracteres).",
+  "x_text": "Una sola idea memorable y bien escrita para X (máximo 240 caracteres, sin hashtags innecesarios).",
+  "tiktok_caption": "Descripción breve y cálida + 3 hashtags sobrios."
 }}
 
-Reglas:
-- Exactamente {n_slides} slides en "slides".
-- Slide 1: espejo emocional (algo con lo que un adulto/empresario/padre se identifique de inmediato).
-- Slide intermedio: mirada ontológica / PNL clara (cómo el lenguaje, la escucha o los límites transforman la situación).
-- Último slide: una pregunta poderosa o un paso sencillo y amoroso para hoy.
-- Cero promesas falsas, cero tono de venta agresivo, cero fanatismo religioso (si cabe, serenidad y propósito).
-- Escribe siempre en español natural y cercano.
+REGLAS DE CALIDAD (OBLIGATORIAS):
+1. Exactamente {n_slides} slides en "slides":
+   - El slide 1 debe tener "role": "cover".
+   - Los slides del medio deben tener "role": "body".
+   - El último slide ({n_slides}) debe tener "role": "close" (un cierre breve, memorable y sereno: una pregunta que quede resonando o una frase para guardar).
+2. PROHIBIDO usar frases vacías o de IA: nada de "en un mundo cada vez más acelerado", "es importante recordar", "el primer paso es", "tú puedes lograrlo", "nunca es tarde", "transforma tu vida hoy", ni emojis excesivos (0 o máximo 1 en el caption, 0 en las tarjetas).
+3. Escribe con ejemplos reales de la vida adulta: llegar cansado a casa, discutir con la pareja, hablar con un hijo adolescente, sostener una empresa y sonreír por fuera mientras se carga miedo por dentro.
+4. Si cabe de forma natural, aporta serenidad espiritual / fe respetuosa sin sermonear.
+5. Nunca uses exclamaciones exageradas ni tono de venta agresivo.
 """
 
 
@@ -89,7 +167,7 @@ def _call_gemini(prompt: str, api_key: str, model: str) -> dict[str, Any]:
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.6,
+            "temperature": 0.72,
             "responseMimeType": "application/json",
         },
     }
@@ -100,81 +178,135 @@ def _call_gemini(prompt: str, api_key: str, model: str) -> dict[str, Any]:
     return _extract_json(text)
 
 
-def _fallback_content(item: ResearchItem, config: dict[str, Any]) -> dict[str, Any]:
-    n_slides = int(config.get("content", {}).get("slides", 3))
-    headline = item.title[:85].strip()
-    summary = (item.summary or "Un cambio clave para observar esta semana.").strip()
-    short_summary = (summary[:155].rsplit(" ", 1)[0] + "…") if len(summary) > 155 else summary
+def _fallback_content(item: ResearchItem, config: dict[str, Any], framework: dict[str, str]) -> dict[str, Any]:
+    n_slides = max(3, int(config.get("content", {}).get("slides", 5)))
+    cta_soft = config.get("content", {}).get(
+        "cta_soft", "Guarda esta publicación para volver a ella cuando necesites pausa."
+    )
+    headline = item.title[:88].strip()
+    summary = (item.summary or "A veces lo que más pesa no es la agenda, sino lo que no nos damos permiso de nombrar.").strip()
+    short_summary = (summary[:150].rsplit(" ", 1)[0] + "…") if len(summary) > 150 else summary
 
-    base_slides = [
+    all_slides = [
         {
-            "tag": "REFLEXIÓN",
+            "role": "cover",
+            "tag": "PAUSA",
             "headline": headline,
+            "body": "Una mirada serena desde el coaching ontológico para volver a lo esencial.",
+        },
+        {
+            "role": "body",
+            "tag": "LO QUE PASA",
+            "headline": "Por fuera cumples. Por dentro te agotas.",
             "body": short_summary,
         },
         {
-            "tag": "MIRADA",
-            "headline": "Lo que callamos también pesa en casa",
-            "body": "Desde el coaching ontológico, cambiar una conversación a tiempo transforma la energía de toda la familia.",
+            "role": "body",
+            "tag": "MIRADA PNL",
+            "headline": "El lenguaje que usas ordena tu calma",
+            "body": "En vez de preguntarte «¿por qué no puedo con todo?», prueba «¿qué sí me toca sostener hoy?».",
         },
         {
+            "role": "body",
+            "tag": "UN PASO HOY",
+            "headline": "Empieza por una conversación pequeña",
+            "body": "Baja el ritmo cinco minutos, escucha sin defenderte y di con sencillez lo que estás necesitando.",
+        },
+        {
+            "role": "close",
             "tag": "PREGUNTA",
-            "headline": "¿Qué conversación necesitas tener hoy?",
-            "body": "Respira hondo, escucha sin defenderte y da un primer paso pequeño pero sincero.",
+            "headline": "¿Qué peso llevas hoy que ya puedes soltar?",
+            "body": cta_soft,
         },
     ]
-    slides = base_slides[: max(1, n_slides)]
 
-    source_line = f"\n\nFuente: {item.source}" if config.get("content", {}).get("include_source", False) else ""
+    if n_slides == 3:
+        slides = [all_slides[0], all_slides[2], all_slides[4]]
+    elif n_slides == 4:
+        slides = [all_slides[0], all_slides[1], all_slides[2], all_slides[4]]
+    else:
+        slides = all_slides[:n_slides]
+        slides[0]["role"] = "cover"
+        slides[-1]["role"] = "close"
+
     return {
         "slides": slides,
-        "instagram_caption": f"{headline}\n\n{short_summary}{source_line}\n\n¿Te hace sentido esto hoy? Guárdalo para volver cuando lo necesites.\n\n#coachingontologico #familia #pazmental",
-        "threads_text": f"{headline}\n\n{short_summary}\n\n¿Qué conversación estás posponiendo por evitar incomodidad?"[:450],
-        "x_text": f"{headline}\n\n{short_summary}"[:260],
-        "tiktok_caption": f"{headline} — una reflexión breve para hoy. #coachingontologico #familia #bienestar",
+        "instagram_caption": (
+            f"{headline}\n\n"
+            "No siempre hace falta hacer más. Muchas veces hace falta mirar con honestidad "
+            "qué conversación estamos posponiendo.\n\n"
+            "¿Qué te gustaría soltar o conversar esta semana?\n\n"
+            f"{cta_soft}\n\n"
+            "#coachingontologico #familia #pazmental"
+        ),
+        "threads_text": (
+            f"{headline}\n\n"
+            "Muchas veces el cansancio más hondo no viene del trabajo, sino de todo lo que callamos en casa. "
+            "¿Qué conversación sientes que te daría paz esta semana?"
+        )[:400],
+        "x_text": f"{headline}\n\nA veces no falta fuerza: falta una pausa honesta y una conversación a tiempo."[:250],
+        "tiktok_caption": f"{headline} — una reflexión serena para hoy. #coachingontologico #familia #pnl",
     }
+
+
+def _normalize_role(raw_role: str | None, idx: int, total: int) -> str:
+    if idx == 0:
+        return "cover"
+    if idx == total - 1:
+        return "close"
+    if raw_role in {"cover", "body", "close"}:
+        return raw_role
+    return "body"
 
 
 def generate_content(
     item: ResearchItem,
     config: dict[str, Any],
     allow_fallback: bool = True,
+    framework_index: int = 0,
 ) -> ContentPack:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     model = os.getenv("GEMINI_MODEL", "gemini-2.0-flash").strip() or "gemini-2.0-flash"
+    framework = _pick_framework(framework_index)
+    print(f"    Formato editorial: {framework['name']}")
 
     data: dict[str, Any]
     if api_key:
         try:
-            prompt = _build_prompt(item, config)
+            prompt = _build_prompt(item, config, framework)
             data = _call_gemini(prompt, api_key, model)
         except Exception as exc:
             if not allow_fallback:
                 raise
             print(f"[model] Aviso: fallo Gemini API ({exc}); usando plantilla editorial.")
-            data = _fallback_content(item, config)
+            data = _fallback_content(item, config, framework)
     else:
         if not allow_fallback:
             raise RuntimeError("Falta GEMINI_API_KEY.")
         print("[model] Sin GEMINI_API_KEY; usando plantilla editorial local.")
-        data = _fallback_content(item, config)
+        data = _fallback_content(item, config, framework)
 
+    raw_slides = data.get("slides", [])
+    if not raw_slides:
+        raw_slides = _fallback_content(item, config, framework)["slides"]
+
+    total = len(raw_slides)
     slides = [
         Slide(
-            tag=str(s.get("tag", "NOTA")).upper()[:24],
+            tag=str(s.get("tag", "PAUSA")).upper()[:26],
             headline=str(s.get("headline", item.title)).strip(),
             body=str(s.get("body", "")).strip(),
+            role=_normalize_role(s.get("role"), idx, total),
         )
-        for s in data.get("slides", [])
+        for idx, s in enumerate(raw_slides)
     ]
-    if not slides:
-        slides = [Slide(tag="HOY", headline=item.title, body=item.summary[:160])]
 
     return ContentPack(
         topic_id=item.id,
         topic_title=item.title,
         source_name=item.source,
         source_url=item.url,
+        framework=framework["key"],
         slides=slides,
         instagram_caption=str(data.get("instagram_caption", "")).strip(),
         threads_text=str(data.get("threads_text", "")).strip()[:500],

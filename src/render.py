@@ -1,4 +1,10 @@
-"""Minimalist editorial slide renderer using Pillow (JPEG 1080x1350)."""
+"""Minimalist warm-editorial slide renderer using Pillow (JPEG 1080x1350).
+
+Features distinct visual hierarchy for cover, body, and closing slides:
+- Cover: magazine-style serif headline, generous whitespace, subtle swipe cue.
+- Body: warm linen card, oversized slide numeral, clean accent bar & progress indicator.
+- Close: inverted deep espresso card with ivory typography and calm signature.
+"""
 
 from __future__ import annotations
 
@@ -10,7 +16,16 @@ from PIL import Image, ImageDraw, ImageFont
 
 from src.model import ContentPack, Slide
 
-BOLD_FONT_CANDIDATES = [
+SERIF_BOLD_CANDIDATES = [
+    "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSerif-Bold.ttf",
+    "/System/Library/Fonts/Supplemental/Georgia Bold.ttf",
+    "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+]
+
+SANS_BOLD_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
     "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
@@ -19,7 +34,7 @@ BOLD_FONT_CANDIDATES = [
     "/Library/Fonts/Arial Bold.ttf",
 ]
 
-REGULAR_FONT_CANDIDATES = [
+SANS_REGULAR_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
     "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
@@ -57,102 +72,296 @@ def _wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, 
     return lines
 
 
-def _render_single_slide(
-    slide: Slide,
+def _draw_progress_bar(
+    draw: ImageDraw.ImageDraw,
+    left: int,
+    right: int,
+    y: int,
     index: int,
+    total: int,
+    track_color: str,
+    fill_color: str,
+) -> None:
+    gap = 12
+    seg_w = (right - left - gap * (total - 1)) // max(1, total)
+    for i in range(total):
+        x0 = left + i * (seg_w + gap)
+        x1 = x0 + seg_w
+        color = fill_color if i < index else track_color
+        draw.rounded_rectangle([x0, y, x1, y + 6], radius=3, fill=color)
+
+
+def _render_cover(
+    slide: Slide,
     total: int,
     brand_name: str,
     handle: str,
-    source_name: str,
     visual_cfg: dict[str, Any],
     output_path: Path,
 ) -> Path:
     width = int(visual_cfg.get("width", 1080))
     height = int(visual_cfg.get("height", 1350))
-    colors = visual_cfg.get("colors", {})
+    c = visual_cfg.get("colors", {})
 
-    bg = colors.get("background", "#0E0F11")
-    surface = colors.get("surface", "#16181D")
-    text_color = colors.get("text", "#F5F5F7")
-    muted = colors.get("muted", "#9CA3AF")
-    accent = colors.get("accent", "#E8FF59")
-    border = colors.get("border", "#262930")
+    bg = c.get("background", "#F7F3ED")
+    surface = c.get("surface", "#FFFDF9")
+    text_color = c.get("text", "#231F1D")
+    muted = c.get("muted", "#6E655E")
+    accent = c.get("accent", "#B07D4F")
+    border = c.get("border", "#E5DDD2")
 
     img = Image.new("RGB", (width, height), color=bg)
     draw = ImageDraw.Draw(img)
 
-    outer_pad = 64
+    pad = 58
     draw.rounded_rectangle(
-        [outer_pad, outer_pad, width - outer_pad, height - outer_pad],
-        radius=36,
+        [pad, pad, width - pad, height - pad],
+        radius=32,
         fill=surface,
         outline=border,
         width=2,
     )
 
-    inner_left = outer_pad + 72
-    inner_right = width - outer_pad - 72
-    max_text_width = inner_right - inner_left
+    left = pad + 82
+    right = width - pad - 82
+    max_w = right - left
 
-    font_tag = _load_font(BOLD_FONT_CANDIDATES, 28)
-    font_counter = _load_font(REGULAR_FONT_CANDIDATES, 28)
-    font_headline = _load_font(BOLD_FONT_CANDIDATES, 76 if index == 1 else 66)
-    font_body = _load_font(REGULAR_FONT_CANDIDATES, 38)
-    font_footer = _load_font(REGULAR_FONT_CANDIDATES, 26)
-    font_footer_bold = _load_font(BOLD_FONT_CANDIDATES, 26)
+    font_tag = _load_font(SANS_BOLD_CANDIDATES, 24)
+    font_counter = _load_font(SANS_REGULAR_CANDIDATES, 24)
+    font_headline = _load_font(SERIF_BOLD_CANDIDATES, 78)
+    font_body = _load_font(SANS_REGULAR_CANDIDATES, 36)
+    font_brand = _load_font(SERIF_BOLD_CANDIDATES, 30)
+    font_meta = _load_font(SANS_REGULAR_CANDIDATES, 26)
 
-    # Top bar: accent pill + tag on left, index counter on right
-    top_y = outer_pad + 76
-    draw.rounded_rectangle([inner_left, top_y + 8, inner_left + 12, top_y + 36], radius=6, fill=accent)
-    draw.text((inner_left + 28, top_y), slide.tag.upper(), font=font_tag, fill=accent)
+    # Top header
+    top_y = pad + 82
+    draw.line([(left, top_y + 15), (left + 44, top_y + 15)], fill=accent, width=4)
+    draw.text((left + 60, top_y), slide.tag.upper(), font=font_tag, fill=accent)
 
-    counter_text = f"{index:02d} / {total:02d}"
-    cbbox = draw.textbbox((0, 0), counter_text, font=font_counter)
-    draw.text((inner_right - (cbbox[2] - cbbox[0]), top_y), counter_text, font=font_counter, fill=muted)
+    counter_text = f"01 / {total:02d}"
+    cb = draw.textbbox((0, 0), counter_text, font=font_counter)
+    draw.text((right - (cb[2] - cb[0]), top_y), counter_text, font=font_counter, fill=muted)
 
-    # Subtle divider under header
-    draw.line([(inner_left, top_y + 72), (inner_right, top_y + 72)], fill=border, width=2)
+    # Centerpiece headline
+    headline_lines = _wrap_text(draw, slide.headline, font_headline, max_w)[:6]
+    body_lines = _wrap_text(draw, slide.body, font_body, max_w)[:4]
 
-    # Center block: headline + body
-    headline_lines = _wrap_text(draw, slide.headline, font_headline, max_text_width)[:5]
-    body_lines = _wrap_text(draw, slide.body, font_body, max_text_width)[:7]
+    h_line_h = int(78 * 1.22)
+    b_line_h = int(36 * 1.44)
+    block_h = len(headline_lines) * h_line_h + (54 + len(body_lines) * b_line_h if body_lines else 0)
+    area_top = top_y + 100
+    area_bottom = height - pad - 200
+    y = area_top + max(0, (area_bottom - area_top - block_h) // 2)
 
-    headline_line_h = int((76 if index == 1 else 66) * 1.18)
-    body_line_h = int(38 * 1.42)
-
-    content_h = len(headline_lines) * headline_line_h + (44 if body_lines else 0) + len(body_lines) * body_line_h
-    center_top = top_y + 110
-    center_bottom = height - outer_pad - 160
-    start_y = center_top + max(0, (center_bottom - center_top - content_h) // 2)
-
-    y = start_y
     for line in headline_lines:
-        draw.text((inner_left, y), line, font=font_headline, fill=text_color)
-        y += headline_line_h
+        draw.text((left, y), line, font=font_headline, fill=text_color)
+        y += h_line_h
 
     if body_lines:
-        y += 44
-        draw.rounded_rectangle([inner_left, y - 22, inner_left + 88, y - 16], radius=3, fill=accent)
+        y += 30
+        draw.line([(left, y), (left + 110, y)], fill=accent, width=4)
+        y += 30
         for line in body_lines:
-            draw.text((inner_left, y), line, font=font_body, fill=muted)
-            y += body_line_h
+            draw.text((left, y), line, font=font_body, fill=muted)
+            y += b_line_h
 
-    # Footer
-    footer_y = height - outer_pad - 108
-    draw.line([(inner_left, footer_y - 30), (inner_right, footer_y - 30)], fill=border, width=2)
-    draw.text((inner_left, footer_y), f"{brand_name}  ·  {handle}", font=font_footer_bold, fill=text_color)
+    # Footer with swipe cue
+    footer_y = height - pad - 122
+    draw.line([(left, footer_y - 34), (right, footer_y - 34)], fill=border, width=2)
+    draw.text((left, footer_y), brand_name, font=font_brand, fill=text_color)
+    draw.text((left, footer_y + 38), handle, font=font_meta, fill=muted)
 
-    date_label = datetime.now(timezone.utc).strftime("%d %b %Y")
-    right_label = f"{date_label}" if index == 1 else (source_name[:28] if source_name else date_label)
-    rbbox = draw.textbbox((0, 0), right_label, font=font_footer)
-    draw.text((inner_right - (rbbox[2] - rbbox[0]), footer_y), right_label, font=font_footer, fill=muted)
+    swipe = "Desliza  →"
+    sb = draw.textbbox((0, 0), swipe, font=font_tag)
+    draw.text((right - (sb[2] - sb[0]), footer_y + 18), swipe, font=font_tag, fill=accent)
+
+    _draw_progress_bar(draw, left, right, height - pad - 42, 1, total, border, accent)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(output_path, format="JPEG", quality=92, optimize=True)
+    img.save(output_path, format="JPEG", quality=93, optimize=True)
     return output_path
 
 
-def cleanup_old_media(media_dir: Path, keep_last: int = 40) -> None:
+def _render_body(
+    slide: Slide,
+    index: int,
+    total: int,
+    brand_name: str,
+    handle: str,
+    visual_cfg: dict[str, Any],
+    output_path: Path,
+) -> Path:
+    width = int(visual_cfg.get("width", 1080))
+    height = int(visual_cfg.get("height", 1350))
+    c = visual_cfg.get("colors", {})
+
+    bg = c.get("background", "#F7F3ED")
+    surface = c.get("surface", "#FFFDF9")
+    text_color = c.get("text", "#231F1D")
+    muted = c.get("muted", "#6E655E")
+    accent = c.get("accent", "#B07D4F")
+    border = c.get("border", "#E5DDD2")
+
+    img = Image.new("RGB", (width, height), color=bg)
+    draw = ImageDraw.Draw(img)
+
+    pad = 58
+    draw.rounded_rectangle(
+        [pad, pad, width - pad, height - pad],
+        radius=32,
+        fill=surface,
+        outline=border,
+        width=2,
+    )
+
+    left = pad + 82
+    right = width - pad - 82
+    max_w = right - left
+
+    font_num = _load_font(SERIF_BOLD_CANDIDATES, 96)
+    font_tag = _load_font(SANS_BOLD_CANDIDATES, 24)
+    font_counter = _load_font(SANS_REGULAR_CANDIDATES, 24)
+    font_headline = _load_font(SERIF_BOLD_CANDIDATES, 60)
+    font_body = _load_font(SANS_REGULAR_CANDIDATES, 40)
+    font_footer = _load_font(SANS_REGULAR_CANDIDATES, 25)
+    font_footer_bold = _load_font(SANS_BOLD_CANDIDATES, 25)
+
+    # Top bar
+    top_y = pad + 78
+    draw.rounded_rectangle([left, top_y + 4, left + 10, top_y + 28], radius=5, fill=accent)
+    draw.text((left + 26, top_y), slide.tag.upper(), font=font_tag, fill=accent)
+
+    counter_text = f"{index:02d} / {total:02d}"
+    cb = draw.textbbox((0, 0), counter_text, font=font_counter)
+    draw.text((right - (cb[2] - cb[0]), top_y), counter_text, font=font_counter, fill=muted)
+
+    draw.line([(left, top_y + 62), (right, top_y + 62)], fill=border, width=2)
+
+    # Oversized chapter numeral + content
+    headline_lines = _wrap_text(draw, slide.headline, font_headline, max_w)[:5]
+    body_lines = _wrap_text(draw, slide.body, font_body, max_w)[:8]
+
+    h_line_h = int(60 * 1.24)
+    b_line_h = int(40 * 1.48)
+    content_h = 128 + len(headline_lines) * h_line_h + (48 + len(body_lines) * b_line_h if body_lines else 0)
+    area_top = top_y + 92
+    area_bottom = height - pad - 170
+    y = area_top + max(0, (area_bottom - area_top - content_h) // 2)
+
+    draw.text((left, y), f"{index:02d}", font=font_num, fill=border)
+    y += 128
+
+    for line in headline_lines:
+        draw.text((left, y), line, font=font_headline, fill=text_color)
+        y += h_line_h
+
+    if body_lines:
+        y += 42
+        for line in body_lines:
+            draw.text((left, y), line, font=font_body, fill=muted)
+            y += b_line_h
+
+    # Footer
+    footer_y = height - pad - 108
+    draw.line([(left, footer_y - 30), (right, footer_y - 30)], fill=border, width=2)
+    draw.text((left, footer_y), f"{brand_name}  ·  {handle}", font=font_footer_bold, fill=text_color)
+
+    date_label = datetime.now(timezone.utc).strftime("%d %b %Y")
+    db = draw.textbbox((0, 0), date_label, font=font_footer)
+    draw.text((right - (db[2] - db[0]), footer_y), date_label, font=font_footer, fill=muted)
+
+    _draw_progress_bar(draw, left, right, height - pad - 42, index, total, border, accent)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(output_path, format="JPEG", quality=93, optimize=True)
+    return output_path
+
+
+def _render_close(
+    slide: Slide,
+    total: int,
+    brand_name: str,
+    handle: str,
+    visual_cfg: dict[str, Any],
+    output_path: Path,
+) -> Path:
+    width = int(visual_cfg.get("width", 1080))
+    height = int(visual_cfg.get("height", 1350))
+    c = visual_cfg.get("colors", {})
+
+    bg = c.get("close_background", "#231F1D")
+    text_color = c.get("close_text", "#F7F3ED")
+    muted = c.get("close_muted", "#C9BFB6")
+    accent = c.get("close_accent", "#D4A373")
+    border = "#3A3431"
+
+    img = Image.new("RGB", (width, height), color=bg)
+    draw = ImageDraw.Draw(img)
+
+    pad = 64
+    draw.rounded_rectangle(
+        [pad, pad, width - pad, height - pad],
+        radius=32,
+        outline=border,
+        width=2,
+    )
+
+    left = pad + 82
+    right = width - pad - 82
+    max_w = right - left
+    center_x = width // 2
+
+    font_tag = _load_font(SANS_BOLD_CANDIDATES, 24)
+    font_headline = _load_font(SERIF_BOLD_CANDIDATES, 66)
+    font_body = _load_font(SANS_REGULAR_CANDIDATES, 34)
+    font_brand = _load_font(SERIF_BOLD_CANDIDATES, 38)
+    font_handle = _load_font(SANS_REGULAR_CANDIDATES, 28)
+
+    # Centered tag
+    tag_text = slide.tag.upper()
+    tb = draw.textbbox((0, 0), tag_text, font=font_tag)
+    draw.text((center_x - (tb[2] - tb[0]) // 2, pad + 110), tag_text, font=font_tag, fill=accent)
+
+    # Centered closing headline & soft CTA
+    headline_lines = _wrap_text(draw, slide.headline, font_headline, max_w)[:6]
+    body_lines = _wrap_text(draw, slide.body, font_body, max_w - 40)[:4]
+
+    h_line_h = int(66 * 1.25)
+    b_line_h = int(34 * 1.45)
+    block_h = len(headline_lines) * h_line_h + (86 + len(body_lines) * b_line_h if body_lines else 0)
+    y = (height - block_h) // 2 - 40
+
+    for line in headline_lines:
+        lb = draw.textbbox((0, 0), line, font=font_headline)
+        draw.text((center_x - (lb[2] - lb[0]) // 2, y), line, font=font_headline, fill=text_color)
+        y += h_line_h
+
+    if body_lines:
+        y += 38
+        draw.line([(center_x - 56, y), (center_x + 56, y)], fill=accent, width=3)
+        y += 38
+        for line in body_lines:
+            bb = draw.textbbox((0, 0), line, font=font_body)
+            draw.text((center_x - (bb[2] - bb[0]) // 2, y), line, font=font_body, fill=muted)
+            y += b_line_h
+
+    # Signature at bottom
+    sig_y = height - pad - 170
+    draw.line([(center_x - 120, sig_y - 34), (center_x + 120, sig_y - 34)], fill=border, width=2)
+    nb = draw.textbbox((0, 0), brand_name, font=font_brand)
+    draw.text((center_x - (nb[2] - nb[0]) // 2, sig_y), brand_name, font=font_brand, fill=text_color)
+
+    hb = draw.textbbox((0, 0), handle, font=font_handle)
+    draw.text((center_x - (hb[2] - hb[0]) // 2, sig_y + 52), handle, font=font_handle, fill=accent)
+
+    _draw_progress_bar(draw, left, right, height - pad - 42, total, total, border, accent)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(output_path, format="JPEG", quality=93, optimize=True)
+    return output_path
+
+
+def cleanup_old_media(media_dir: Path, keep_last: int = 60) -> None:
     if not media_dir.exists() or keep_last <= 0:
         return
     files = sorted(
@@ -171,9 +380,9 @@ def render_pack(pack: ContentPack, config: dict[str, Any], media_dir: Path) -> l
     """Render all slides of a ContentPack to JPEG files and return their paths."""
     brand = config.get("brand", {})
     visual = config.get("visual", {})
-    brand_name = brand.get("name", "Minimal Studio")
-    handle = brand.get("handle", "@tuusuario")
-    keep_last = int(config.get("media", {}).get("keep_last_files", 40))
+    brand_name = brand.get("name", "Licel")
+    handle = brand.get("handle", "@licel.coach")
+    keep_last = int(config.get("media", {}).get("keep_last_files", 60))
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     total = len(pack.slides)
@@ -182,16 +391,14 @@ def render_pack(pack: ContentPack, config: dict[str, Any], media_dir: Path) -> l
     for idx, slide in enumerate(pack.slides, start=1):
         filename = f"{stamp}_{pack.topic_id}_{idx:02d}.jpg"
         out_path = media_dir / filename
-        _render_single_slide(
-            slide=slide,
-            index=idx,
-            total=total,
-            brand_name=brand_name,
-            handle=handle,
-            source_name=pack.source_name,
-            visual_cfg=visual,
-            output_path=out_path,
-        )
+
+        if slide.role == "cover" or idx == 1:
+            _render_cover(slide, total, brand_name, handle, visual, out_path)
+        elif slide.role == "close" or idx == total:
+            _render_close(slide, total, brand_name, handle, visual, out_path)
+        else:
+            _render_body(slide, idx, total, brand_name, handle, visual, out_path)
+
         paths.append(out_path)
 
     cleanup_old_media(media_dir, keep_last=keep_last)

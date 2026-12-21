@@ -4,7 +4,7 @@
     "handle": "@licel.coach",
     "language": "es",
     "niche": "coaching ontológico, PNL, equilibrio emocional, relaciones de pareja, familia y crianza consciente para adultos y empresarios",
-    "tone": "cálido, sabio, sereno, cercano y profundo; con fe discreta y respetuosa (sin fanatismo); cero clichés motivacionales ni tono agresivo de ventas"
+    "tone": "cálido, sabio, sereno, cercano y profundo; con fe discreta y respetuosa (sin fanatismo); humano y concreto; cero clichés motivacionales ni tono agresivo de ventas"
   },
   "research": {
     "max_age_hours": 120,
@@ -34,12 +34,37 @@
       "Cómo poner límites con amor a tu familia sin cargar culpa",
       "Lo que aprendí guiando salas llenas de adultos: todos buscan ser vistos",
       "Cómo transformar una discusión repetida en un acuerdo real",
-      "Fe serena en tiempos difíciles: hacer tu parte y dejar de pelear con lo que no controlas"
+      "Fe serena en tiempos difíciles: hacer tu parte y dejar de pelear con lo que no controlas",
+      "La diferencia entre resolverle la vida a tu hijo y acompañarlo a crecer",
+      "Cuando llegas a casa en cuerpo presente pero con la cabeza en el trabajo",
+      "Tres frases cotidianas que enfrían una relación sin darte cuenta",
+      "Cómo pedir lo que necesitas en pareja sin sonar a reclamo",
+      "El cansancio emocional que no se quita durmiendo un fin de semana",
+      "Por qué te cuesta tanto decir que no a quienes más quieres",
+      "Cómo sostener a tu familia sin olvidarte de ti en el intento",
+      "Antes de corregir la conducta de un niño, mira la emoción que está cuidando",
+      "Cuando el silencio en pareja deja de ser calma y se vuelve distancia",
+      "A veces no necesitas más consejos: necesitas una pregunta honesta",
+      "Cómo dejar de cargar problemas que no te corresponde resolver",
+      "La culpa silenciosa de los padres que trabajan mucho",
+      "De reaccionar en automático a responder con serenidad: un ejercicio simple de PNL",
+      "Lo que tu hijo aprende más de cómo manejas tu calma que de tus discursos",
+      "Cómo perdonar sin minimizar el daño que sentiste",
+      "Por qué el perfeccionismo te quita presencia con las personas que importan",
+      "Tres señales de que estás tomando decisiones desde el miedo y no desde la paz",
+      "Cómo tener una conversación difícil con tu pareja sin que termine en pelea",
+      "Cuando Dios guarda silencio, no siempre es ausencia: a veces es pausa para escuchar",
+      "La paz del hogar empieza por bajar el volumen de tu propia exigencia",
+      "No confundas estar ocupado con estar construyendo una vida que te guste",
+      "Qué hacer en los primeros 30 segundos después de sentir rabia o frustración",
+      "Cómo reconstruir la confianza en casa con gestos pequeños y constantes",
+      "A cualquier edad puedes cambiar la forma en que hablas contigo y con los tuyos"
     ]
   },
   "content": {
-    "slides": 3,
-    "include_source": false
+    "slides": 5,
+    "include_source": false,
+    "cta_soft": "Guarda esta publicación para volver a ella cuando necesites pausa."
   },
   "visual": {
     "theme": "warm-editorial",
@@ -51,7 +76,11 @@
       "text": "#231F1D",
       "muted": "#6E655E",
       "accent": "#B07D4F",
-      "border": "#E5DDD2"
+      "border": "#E5DDD2",
+      "close_background": "#231F1D",
+      "close_text": "#F7F3ED",
+      "close_muted": "#C9BFB6",
+      "close_accent": "#D4A373"
     }
   },
   "platforms": {
@@ -72,6 +101,6 @@
   },
   "media": {
     "output_dir": "media",
-    "keep_last_files": 40
+    "keep_last_files": 60
   }
 }
