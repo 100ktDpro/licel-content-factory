@@ -75,6 +75,26 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "5a5caf693d1529be",
+      "title": "Cuando por fuera todo se ve exitoso, pero por dentro cargas demasiado",
+      "photo_id": "unsplash:N7g_m1En7MM",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-21T03:25:43.247015+00:00",
+      "results": [
+        {
+          "platform": "instagram",
+          "status": "published",
+          "id": "18134203777878649"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
     }
   ]
 }
