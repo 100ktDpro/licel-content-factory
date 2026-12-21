@@ -1,3 +1,23 @@
 {
-  "published": []
+  "published": [
+    {
+      "id": "af0dd634dfedccdb",
+      "title": "Las 3 conversaciones que evitas en casa y que están drenando tu paz",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-21T01:47:06.055572+00:00",
+      "results": [
+        {
+          "platform": "instagram",
+          "status": "published",
+          "id": "17891765583624531"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
+    }
+  ]
 }
