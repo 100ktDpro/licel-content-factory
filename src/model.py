@@ -163,8 +163,15 @@ REGLAS DE CALIDAD (OBLIGATORIAS):
 """
 
 
-def _call_gemini(prompt: str, api_key: str, model: str) -> dict[str, Any]:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+DEFAULT_GEMINI_MODELS = [
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-latest",
+]
+
+
+def _call_gemini(prompt: str, api_key: str, preferred_model: str) -> tuple[dict[str, Any], str]:
+    candidates = [preferred_model] + [m for m in DEFAULT_GEMINI_MODELS if m != preferred_model]
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -172,11 +179,24 @@ def _call_gemini(prompt: str, api_key: str, model: str) -> dict[str, Any]:
             "responseMimeType": "application/json",
         },
     }
-    resp = requests.post(url, params={"key": api_key}, json=payload, timeout=45)
-    resp.raise_for_status()
-    data = resp.json()
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    return _extract_json(text)
+    last_exc: Exception | None = None
+    for model_name in candidates:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+        try:
+            resp = requests.post(url, params={"key": api_key}, json=payload, timeout=45)
+            if resp.status_code == 404:
+                print(f"[model] Modelo '{model_name}' no disponible (404); probando siguiente.")
+                continue
+            resp.raise_for_status()
+            data = resp.json()
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            return _extract_json(text), model_name
+        except Exception as exc:
+            last_exc = exc
+            print(f"[model] Aviso con '{model_name}': {exc}")
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError("Ningún modelo de Gemini respondió.")
 
 
 def _fallback_content(item: ResearchItem, config: dict[str, Any], framework: dict[str, str]) -> dict[str, Any]:
@@ -267,7 +287,7 @@ def generate_content(
     framework_index: int = 0,
 ) -> ContentPack:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    model = os.getenv("GEMINI_MODEL", "gemini-2.0-flash").strip() or "gemini-2.0-flash"
+    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
     framework = _pick_framework(framework_index)
     print(f"    Formato editorial: {framework['name']}")
 
@@ -275,7 +295,8 @@ def generate_content(
     if api_key:
         try:
             prompt = _build_prompt(item, config, framework)
-            data = _call_gemini(prompt, api_key, model)
+            data, used_model = _call_gemini(prompt, api_key, model)
+            print(f"[model] Contenido generado con IA ({used_model}).")
         except Exception as exc:
             if not allow_fallback:
                 raise
