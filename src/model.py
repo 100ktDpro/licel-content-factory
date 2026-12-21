@@ -164,10 +164,30 @@ REGLAS DE CALIDAD (OBLIGATORIAS):
 
 
 DEFAULT_GEMINI_MODELS = [
+    "gemini-flash-latest",
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
-    "gemini-flash-latest",
 ]
+
+
+def _discover_gemini_models(api_key: str) -> list[str]:
+    """Ask Gemini API which generateContent models are currently available for this key."""
+    try:
+        resp = requests.get(
+            "https://generativelanguage.googleapis.com/v1beta/models",
+            params={"key": api_key},
+            timeout=15,
+        )
+        resp.raise_for_status()
+        names: list[str] = []
+        for m in resp.json().get("models", []):
+            methods = m.get("supportedGenerationMethods", [])
+            name = str(m.get("name", "")).replace("models/", "")
+            if "generateContent" in methods and "flash" in name.lower():
+                names.append(name)
+        return names
+    except Exception:
+        return []
 
 
 def _call_gemini(prompt: str, api_key: str, preferred_model: str) -> tuple[dict[str, Any], str]:
@@ -180,20 +200,41 @@ def _call_gemini(prompt: str, api_key: str, preferred_model: str) -> tuple[dict[
         },
     }
     last_exc: Exception | None = None
-    for model_name in candidates:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
-        try:
-            resp = requests.post(url, params={"key": api_key}, json=payload, timeout=45)
-            if resp.status_code == 404:
-                print(f"[model] Modelo '{model_name}' no disponible (404); probando siguiente.")
+    tried: set[str] = set()
+
+    def try_models(model_list: list[str]) -> tuple[dict[str, Any], str] | None:
+        nonlocal last_exc
+        for model_name in model_list:
+            if not model_name or model_name in tried:
                 continue
-            resp.raise_for_status()
-            data = resp.json()
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
-            return _extract_json(text), model_name
-        except Exception as exc:
-            last_exc = exc
-            print(f"[model] Aviso con '{model_name}': {exc}")
+            tried.add(model_name)
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+            try:
+                resp = requests.post(url, params={"key": api_key}, json=payload, timeout=90)
+                if resp.status_code == 404:
+                    print(f"[model] Modelo '{model_name}' no disponible (404); probando siguiente.")
+                    continue
+                resp.raise_for_status()
+                data = resp.json()
+                text = data["candidates"][0]["content"]["parts"][0]["text"]
+                return _extract_json(text), model_name
+            except Exception as exc:
+                last_exc = exc
+                print(f"[model] Aviso con '{model_name}': {exc}")
+        return None
+
+    res = try_models(candidates)
+    if res is not None:
+        return res
+
+    # Dynamic fallback: ask the API directly which Flash models exist right now.
+    discovered = _discover_gemini_models(api_key)
+    if discovered:
+        print(f"[model] Modelos flash disponibles detectados: {discovered[:5]}")
+        res = try_models(discovered[:4])
+        if res is not None:
+            return res
+
     if last_exc is not None:
         raise last_exc
     raise RuntimeError("Ningún modelo de Gemini respondió.")
@@ -287,7 +328,7 @@ def generate_content(
     framework_index: int = 0,
 ) -> ContentPack:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    model = os.getenv("GEMINI_MODEL", "gemini-flash-latest").strip() or "gemini-flash-latest"
     framework = _pick_framework(framework_index)
     print(f"    Formato editorial: {framework['name']}")
 
