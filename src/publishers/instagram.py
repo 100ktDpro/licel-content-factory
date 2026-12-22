@@ -93,6 +93,59 @@ def publish(image_urls: list[str], caption: str, mode: str = "carousel") -> dict
     return {"platform": "instagram", "status": "published", "id": pub_resp.json().get("id")}
 
 
+def publish_video_carousel(video_urls: list[str], caption: str) -> dict[str, Any]:
+    """Publish a swipeable Instagram carousel made of short MP4 videos with audio."""
+    ig_user_id = os.getenv("IG_USER_ID", "").strip()
+    access_token = os.getenv("IG_ACCESS_TOKEN", "").strip()
+    if not ig_user_id or not access_token:
+        return {"platform": "instagram", "status": "skipped", "reason": "Faltan IG_USER_ID o IG_ACCESS_TOKEN"}
+    if not video_urls:
+        return {"platform": "instagram", "status": "skipped", "reason": "No hay URLs públicas de video"}
+
+    children: list[str] = []
+    for url in video_urls[:10]:
+        child_resp = requests.post(
+            f"{GRAPH_BASE}/{ig_user_id}/media",
+            data={
+                "media_type": "VIDEO",
+                "video_url": url,
+                "is_carousel_item": "true",
+                "access_token": access_token,
+            },
+            timeout=40,
+        )
+        child_resp.raise_for_status()
+        child_id = child_resp.json()["id"]
+        _wait_container_ready(child_id, access_token, timeout_s=180)
+        children.append(child_id)
+
+    carousel_resp = requests.post(
+        f"{GRAPH_BASE}/{ig_user_id}/media",
+        data={
+            "media_type": "CAROUSEL",
+            "children": ",".join(children),
+            "caption": caption,
+            "access_token": access_token,
+        },
+        timeout=40,
+    )
+    carousel_resp.raise_for_status()
+    creation_id = carousel_resp.json()["id"]
+
+    _wait_container_ready(creation_id, access_token, timeout_s=180)
+
+    pub_resp = requests.post(
+        f"{GRAPH_BASE}/{ig_user_id}/media_publish",
+        data={
+            "creation_id": creation_id,
+            "access_token": access_token,
+        },
+        timeout=30,
+    )
+    pub_resp.raise_for_status()
+    return {"platform": "instagram_video_carousel", "status": "published", "id": pub_resp.json().get("id")}
+
+
 def publish_story_video(video_url: str) -> dict[str, Any]:
     """Publish a 9:16 MP4 video with music as an Instagram Story."""
     ig_user_id = os.getenv("IG_USER_ID", "").strip()

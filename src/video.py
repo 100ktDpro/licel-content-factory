@@ -11,6 +11,44 @@ def ffmpeg_available() -> bool:
     return shutil.which("ffmpeg") is not None
 
 
+def make_slide_video(
+    slide_jpg: Path,
+    audio_path: Path,
+    output_mp4: Path,
+    duration_s: float = 6.0,
+    audio_offset_s: float = 0.0,
+) -> Path:
+    """Turn a single 1080x1350 (4:5) slide JPG + audio slice into an Instagram carousel video MP4."""
+    if not ffmpeg_available():
+        raise RuntimeError("ffmpeg no está instalado en este entorno.")
+
+    output_mp4.parent.mkdir(parents=True, exist_ok=True)
+    fade_out_start = max(0.0, duration_s - 0.8)
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-loop", "1",
+        "-i", str(slide_jpg),
+        "-stream_loop", "-1",
+        "-ss", f"{audio_offset_s:.2f}",
+        "-i", str(audio_path),
+        "-t", f"{duration_s:.2f}",
+        "-vf", "scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350,format=yuv420p",
+        "-af", f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_start:.2f}:d=0.8",
+        "-c:v", "libx264",
+        "-preset", "veryfast",
+        "-crf", "23",
+        "-r", "24",
+        "-c:a", "aac",
+        "-b:a", "128k",
+        "-shortest",
+        "-movflags", "+faststart",
+        str(output_mp4),
+    ]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    return output_mp4
+
+
 def make_story_video(
     story_jpg: Path,
     audio_path: Path,

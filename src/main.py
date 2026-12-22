@@ -15,7 +15,7 @@ from src.model import ContentPack, Slide, generate_content
 from src.publishers import instagram, threads, tiktok, x
 from src.render import render_pack, render_story
 from src.research import find_next_topic, load_history, save_history
-from src.video import ffmpeg_available, make_reel_video, make_story_video
+from src.video import ffmpeg_available, make_reel_video, make_slide_video, make_story_video
 
 try:
     from dotenv import load_dotenv
@@ -111,6 +111,7 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
     story_rel_file: str | None = None
     story_video_rel_file: str | None = None
     reel_video_rel_file: str | None = None
+    video_carousel_rel_files: list[str] = []
     ig_cfg = config.get("platforms", {}).get("instagram", {})
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     assets_music_dir = ROOT / "assets" / "music"
@@ -129,7 +130,7 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         story_rel_file = story_path.resolve().relative_to(ROOT.resolve()).as_posix()
         print(f"    Story generada: {story_rel_file}")
 
-    # Build Story video & daily Reel with gentle royalty-free ambient music if ffmpeg is available
+    # Build swipeable video carousel, Story video & daily Reel with gentle royalty-free ambient music
     today_prefix = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     reels_today = sum(
         1
@@ -137,6 +138,7 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         if str(entry.get("published_at", "")).startswith(today_prefix)
         and any(r.get("platform") == "instagram_reel" and r.get("status") == "published" for r in entry.get("results", []))
     )
+    want_video_carousel = ig_cfg.get("mode") == "video_carousel" and len(rendered_paths) >= 2
     want_story_video = bool(ig_cfg.get("story_video", False) and story_rel_file)
     want_reel = bool(
         ig_cfg.get("publish_reel", False)
@@ -144,12 +146,21 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         and reels_today < int(ig_cfg.get("reel_max_per_day", 1))
     )
 
-    if (want_story_video or want_reel) and ffmpeg_available():
+    if (want_video_carousel or want_story_video or want_reel) and ffmpeg_available():
         temp_audio: Path | None = None
         try:
-            audio_path = get_background_audio(assets_music_dir, media_dir, duration_s=18.0)
+            audio_path = get_background_audio(assets_music_dir, media_dir, duration_s=32.0)
             if audio_path.name.startswith("_ambient_"):
                 temp_audio = audio_path
+
+            if want_video_carousel:
+                for idx, slide_jpg in enumerate(rendered_paths, start=1):
+                    out_mp4 = media_dir / f"{stamp}_{pack.topic_id}_{idx:02d}.mp4"
+                    offset_s = (idx - 1) * 5.0
+                    make_slide_video(slide_jpg, audio_path, out_mp4, duration_s=6.0, audio_offset_s=offset_s)
+                    rel = out_mp4.resolve().relative_to(ROOT.resolve()).as_posix()
+                    video_carousel_rel_files.append(rel)
+                print(f"    Carrusel de videos con música: {len(video_carousel_rel_files)} clips MP4")
 
             if want_story_video and story_rel_file:
                 story_mp4 = media_dir / f"{stamp}_{pack.topic_id}_story.mp4"
@@ -167,8 +178,8 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         finally:
             if temp_audio and temp_audio.exists():
                 temp_audio.unlink(missing_ok=True)
-    elif want_story_video or want_reel:
-        print("[video] Aviso: ffmpeg no disponible; se publicará Story en imagen.")
+    elif want_video_carousel or want_story_video or want_reel:
+        print("[video] Aviso: ffmpeg no disponible; se publicará en modo imagen.")
 
     pending = {
         "topic_id": pack.topic_id,
@@ -178,6 +189,7 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         "source": pack.source_name,
         "source_url": pack.source_url,
         "files": rel_files,
+        "video_carousel_files": video_carousel_rel_files,
         "story_file": story_rel_file,
         "story_video_file": story_video_rel_file,
         "reel_video_file": reel_video_rel_file,
@@ -213,15 +225,38 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
         return bool(platforms_cfg.get(name, {}).get("enabled", False))
 
     if should_run("instagram"):
-        try:
-            res = instagram.publish(
-                image_urls=image_urls,
-                caption=pending.get("instagram_caption", ""),
-                mode=platforms_cfg.get("instagram", {}).get("mode", "carousel"),
-            )
-            results.append(res)
-        except Exception as exc:
-            results.append({"platform": "instagram", "status": "error", "error": str(exc)})
+        ig_mode = platforms_cfg.get("instagram", {}).get("mode", "carousel")
+        vc_files = pending.get("video_carousel_files", [])
+        if ig_mode == "video_carousel" and vc_files:
+            vc_urls = build_public_urls(vc_files, public_base)
+            try:
+                res = instagram.publish_video_carousel(
+                    video_urls=vc_urls,
+                    caption=pending.get("instagram_caption", ""),
+                )
+                results.append(res)
+            except Exception as exc:
+                results.append({"platform": "instagram_video_carousel", "status": "error", "error": str(exc)})
+                # Graceful fallback to standard photo carousel so the slot is never lost
+                try:
+                    res = instagram.publish(
+                        image_urls=image_urls,
+                        caption=pending.get("instagram_caption", ""),
+                        mode="carousel",
+                    )
+                    results.append(res)
+                except Exception as exc2:
+                    results.append({"platform": "instagram", "status": "error", "error": str(exc2)})
+        else:
+            try:
+                res = instagram.publish(
+                    image_urls=image_urls,
+                    caption=pending.get("instagram_caption", ""),
+                    mode=ig_mode if ig_mode != "video_carousel" else "carousel",
+                )
+                results.append(res)
+            except Exception as exc:
+                results.append({"platform": "instagram", "status": "error", "error": str(exc)})
 
         story_video_file = pending.get("story_video_file")
         story_file = pending.get("story_file")

@@ -86,7 +86,7 @@
   "platforms": {
     "instagram": {
       "enabled": true,
-      "mode": "carousel",
+      "mode": "video_carousel",
       "publish_story": true,
       "story_video": true,
       "publish_reel": true,
