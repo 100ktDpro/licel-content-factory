@@ -265,6 +265,31 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "f585533cea42add7",
+      "title": "Soltar el control no es rendirse: es volver a confiar y recuperar calma",
+      "photo_id": "unsplash:LGZMnC_dyyA",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-22T05:11:37.454685+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18085697033727045"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18007524272800370"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
     }
   ]
 }
