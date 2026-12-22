@@ -210,6 +210,31 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "760734f889d8d93e",
+      "title": "En pareja, no gana quien tiene la razón: gana quien aprende a escuchar",
+      "photo_id": "unsplash:OKiss9mryqE",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-22T02:34:12.922929+00:00",
+      "results": [
+        {
+          "platform": "instagram",
+          "status": "published",
+          "id": "17961767883341481"
+        },
+        {
+          "platform": "instagram_story",
+          "status": "published",
+          "id": "18025220978976363"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
     }
   ]
 }
