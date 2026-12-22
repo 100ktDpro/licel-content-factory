@@ -9,11 +9,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from src.audio import get_background_audio
 from src.images import fetch_cover_image
 from src.model import ContentPack, Slide, generate_content
 from src.publishers import instagram, threads, tiktok, x
 from src.render import render_pack, render_story
 from src.research import find_next_topic, load_history, save_history
+from src.video import ffmpeg_available, make_reel_video, make_story_video
 
 try:
     from dotenv import load_dotenv
@@ -107,8 +109,13 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         print(f"    Generado: {p}")
 
     story_rel_file: str | None = None
-    if config.get("platforms", {}).get("instagram", {}).get("publish_story", False) and pack.slides:
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    story_video_rel_file: str | None = None
+    reel_video_rel_file: str | None = None
+    ig_cfg = config.get("platforms", {}).get("instagram", {})
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    assets_music_dir = ROOT / "assets" / "music"
+
+    if ig_cfg.get("publish_story", False) and pack.slides:
         story_path = media_dir / f"{stamp}_{pack.topic_id}_story.jpg"
         brand = config.get("brand", {})
         render_story(
@@ -122,6 +129,47 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         story_rel_file = story_path.resolve().relative_to(ROOT.resolve()).as_posix()
         print(f"    Story generada: {story_rel_file}")
 
+    # Build Story video & daily Reel with gentle royalty-free ambient music if ffmpeg is available
+    today_prefix = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    reels_today = sum(
+        1
+        for entry in history_for_photos.get("published", [])
+        if str(entry.get("published_at", "")).startswith(today_prefix)
+        and any(r.get("platform") == "instagram_reel" and r.get("status") == "published" for r in entry.get("results", []))
+    )
+    want_story_video = bool(ig_cfg.get("story_video", False) and story_rel_file)
+    want_reel = bool(
+        ig_cfg.get("publish_reel", False)
+        and len(rendered_paths) >= 2
+        and reels_today < int(ig_cfg.get("reel_max_per_day", 1))
+    )
+
+    if (want_story_video or want_reel) and ffmpeg_available():
+        temp_audio: Path | None = None
+        try:
+            audio_path = get_background_audio(assets_music_dir, media_dir, duration_s=18.0)
+            if audio_path.name.startswith("_ambient_"):
+                temp_audio = audio_path
+
+            if want_story_video and story_rel_file:
+                story_mp4 = media_dir / f"{stamp}_{pack.topic_id}_story.mp4"
+                make_story_video(ROOT / story_rel_file, audio_path, story_mp4, duration_s=10.0)
+                story_video_rel_file = story_mp4.resolve().relative_to(ROOT.resolve()).as_posix()
+                print(f"    Story video con música: {story_video_rel_file}")
+
+            if want_reel:
+                reel_mp4 = media_dir / f"{stamp}_{pack.topic_id}_reel.mp4"
+                make_reel_video(rendered_paths, audio_path, reel_mp4, seconds_per_slide=3.2)
+                reel_video_rel_file = reel_mp4.resolve().relative_to(ROOT.resolve()).as_posix()
+                print(f"    Reel video con música: {reel_video_rel_file}")
+        except Exception as exc:
+            print(f"[video] Aviso: fallo generando video con música ({exc}); se continúa con imágenes.")
+        finally:
+            if temp_audio and temp_audio.exists():
+                temp_audio.unlink(missing_ok=True)
+    elif want_story_video or want_reel:
+        print("[video] Aviso: ffmpeg no disponible; se publicará Story en imagen.")
+
     pending = {
         "topic_id": pack.topic_id,
         "topic_title": pack.topic_title,
@@ -131,6 +179,8 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         "source_url": pack.source_url,
         "files": rel_files,
         "story_file": story_rel_file,
+        "story_video_file": story_video_rel_file,
+        "reel_video_file": reel_video_rel_file,
         "instagram_caption": pack.instagram_caption,
         "threads_text": pack.threads_text,
         "x_text": pack.x_text,
@@ -173,15 +223,38 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
         except Exception as exc:
             results.append({"platform": "instagram", "status": "error", "error": str(exc)})
 
+        story_video_file = pending.get("story_video_file")
         story_file = pending.get("story_file")
-        if platforms_cfg.get("instagram", {}).get("publish_story", False) and story_file:
-            story_urls = build_public_urls([story_file], public_base)
-            if story_urls:
+        if platforms_cfg.get("instagram", {}).get("publish_story", False):
+            if story_video_file:
+                sv_urls = build_public_urls([story_video_file], public_base)
+                if sv_urls:
+                    try:
+                        sres = instagram.publish_story_video(video_url=sv_urls[0])
+                        results.append(sres)
+                    except Exception as exc:
+                        results.append({"platform": "instagram_story_video", "status": "error", "error": str(exc)})
+            elif story_file:
+                story_urls = build_public_urls([story_file], public_base)
+                if story_urls:
+                    try:
+                        sres = instagram.publish_story(image_url=story_urls[0])
+                        results.append(sres)
+                    except Exception as exc:
+                        results.append({"platform": "instagram_story", "status": "error", "error": str(exc)})
+
+        reel_video_file = pending.get("reel_video_file")
+        if platforms_cfg.get("instagram", {}).get("publish_reel", False) and reel_video_file:
+            reel_urls = build_public_urls([reel_video_file], public_base)
+            if reel_urls:
                 try:
-                    sres = instagram.publish_story(image_url=story_urls[0])
-                    results.append(sres)
+                    rres = instagram.publish_reel(
+                        video_url=reel_urls[0],
+                        caption=pending.get("instagram_caption", ""),
+                    )
+                    results.append(rres)
                 except Exception as exc:
-                    results.append({"platform": "instagram_story", "status": "error", "error": str(exc)})
+                    results.append({"platform": "instagram_reel", "status": "error", "error": str(exc)})
 
     if should_run("threads"):
         try:

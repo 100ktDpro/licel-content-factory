@@ -93,6 +93,78 @@ def publish(image_urls: list[str], caption: str, mode: str = "carousel") -> dict
     return {"platform": "instagram", "status": "published", "id": pub_resp.json().get("id")}
 
 
+def publish_story_video(video_url: str) -> dict[str, Any]:
+    """Publish a 9:16 MP4 video with music as an Instagram Story."""
+    ig_user_id = os.getenv("IG_USER_ID", "").strip()
+    access_token = os.getenv("IG_ACCESS_TOKEN", "").strip()
+    if not ig_user_id or not access_token:
+        return {"platform": "instagram_story", "status": "skipped", "reason": "Faltan IG_USER_ID o IG_ACCESS_TOKEN"}
+    if not video_url:
+        return {"platform": "instagram_story", "status": "skipped", "reason": "No hay URL pública de video"}
+
+    create_resp = requests.post(
+        f"{GRAPH_BASE}/{ig_user_id}/media",
+        data={
+            "media_type": "STORIES",
+            "video_url": video_url,
+            "access_token": access_token,
+        },
+        timeout=40,
+    )
+    create_resp.raise_for_status()
+    creation_id = create_resp.json()["id"]
+
+    _wait_container_ready(creation_id, access_token, timeout_s=150)
+
+    pub_resp = requests.post(
+        f"{GRAPH_BASE}/{ig_user_id}/media_publish",
+        data={
+            "creation_id": creation_id,
+            "access_token": access_token,
+        },
+        timeout=30,
+    )
+    pub_resp.raise_for_status()
+    return {"platform": "instagram_story_video", "status": "published", "id": pub_resp.json().get("id")}
+
+
+def publish_reel(video_url: str, caption: str) -> dict[str, Any]:
+    """Publish a 9:16 MP4 video with music as an Instagram Reel."""
+    ig_user_id = os.getenv("IG_USER_ID", "").strip()
+    access_token = os.getenv("IG_ACCESS_TOKEN", "").strip()
+    if not ig_user_id or not access_token:
+        return {"platform": "instagram_reel", "status": "skipped", "reason": "Faltan IG_USER_ID o IG_ACCESS_TOKEN"}
+    if not video_url:
+        return {"platform": "instagram_reel", "status": "skipped", "reason": "No hay URL pública de reel"}
+
+    create_resp = requests.post(
+        f"{GRAPH_BASE}/{ig_user_id}/media",
+        data={
+            "media_type": "REELS",
+            "video_url": video_url,
+            "caption": caption,
+            "share_to_feed": "true",
+            "access_token": access_token,
+        },
+        timeout=40,
+    )
+    create_resp.raise_for_status()
+    creation_id = create_resp.json()["id"]
+
+    _wait_container_ready(creation_id, access_token, timeout_s=180)
+
+    pub_resp = requests.post(
+        f"{GRAPH_BASE}/{ig_user_id}/media_publish",
+        data={
+            "creation_id": creation_id,
+            "access_token": access_token,
+        },
+        timeout=30,
+    )
+    pub_resp.raise_for_status()
+    return {"platform": "instagram_reel", "status": "published", "id": pub_resp.json().get("id")}
+
+
 def publish_story(image_url: str) -> dict[str, Any]:
     """Publish a 9:16 JPEG image as an Instagram Story using the same IG credentials."""
     ig_user_id = os.getenv("IG_USER_ID", "").strip()

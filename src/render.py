@@ -400,7 +400,7 @@ def cleanup_old_media(media_dir: Path, keep_last: int = 60) -> None:
     if not media_dir.exists() or keep_last <= 0:
         return
     files = sorted(
-        (p for p in media_dir.iterdir() if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"}),
+        (p for p in media_dir.iterdir() if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png", ".mp4"}),
         key=lambda p: p.stat().st_mtime,
         reverse=True,
     )
