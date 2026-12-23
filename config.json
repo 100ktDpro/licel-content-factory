@@ -83,6 +83,10 @@
       "close_accent": "#D4A373"
     }
   },
+  "schedule": {
+    "timezone_offset_hours": -5,
+    "slots": ["08:00", "12:00", "16:00", "20:00"]
+  },
   "platforms": {
     "instagram": {
       "enabled": true,
@@ -91,6 +95,10 @@
       "story_video": true,
       "publish_reel": true,
       "reel_max_per_day": 1
+    },
+    "facebook": {
+      "enabled": true,
+      "page_name": "Licel Terreros"
     },
     "threads": {
       "enabled": true,

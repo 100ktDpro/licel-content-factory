@@ -2,12 +2,11 @@ name: Fábrica de Contenido Minimalista
 
 on:
   schedule:
-    # 4 publicaciones diarias (UTC): ajústalo a tu zona horaria
-    - cron: "0 13 * * *"
-    - cron: "0 17 * * *"
-    - cron: "0 21 * * *"
-    - cron: "0 1 * * *"
-  workflow_dispatch: # Permite ejecutar manualmente con 1 clic
+    # Revisión ligera cada hora en minuto :17 (fuera del pico :00 de GitHub).
+    # El guardia --respect-schedule garantiza los 4 turnos exactos (08:00, 12:00, 16:00, 20:00 UTC-5)
+    # y recupera automáticamente cualquier retraso sin duplicar publicaciones.
+    - cron: "17 * * * *"
+  workflow_dispatch: # Permite ejecutar manualmente con 1 clic en cualquier momento
 
 permissions:
   contents: write
@@ -37,9 +36,24 @@ jobs:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-        run: python -m src.main --prepare
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python -m src.main --prepare --respect-schedule
+          else
+            python -m src.main --prepare
+          fi
 
-      - name: Subir imágenes para hosting HTTPS gratuito
+      - name: Verificar si hay paquete listo para publicar
+        id: check_pending
+        run: |
+          if [ -f "media/pending_pack.json" ]; then
+            echo "has_pending=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_pending=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Subir imágenes y videos para hosting HTTPS gratuito
+        if: steps.check_pending.outputs.has_pending == 'true'
         run: |
           git config user.name "content-factory-bot"
           git config user.email "bot@users.noreply.github.com"
@@ -48,13 +62,17 @@ jobs:
           git push
 
       - name: Esperar propagación de raw.githubusercontent.com
+        if: steps.check_pending.outputs.has_pending == 'true'
         run: sleep 8
 
       - name: Publicar en redes activas
+        if: steps.check_pending.outputs.has_pending == 'true'
         env:
           PUBLIC_MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
@@ -65,7 +83,10 @@ jobs:
         run: python -m src.main --publish-pending
 
       - name: Guardar historial actualizado
+        if: steps.check_pending.outputs.has_pending == 'true'
         run: |
+          git config user.name "content-factory-bot"
+          git config user.email "bot@users.noreply.github.com"
           git add history.json media/ queue.json
           git commit -m "history: registrar publicación [skip ci]" || exit 0
           git push

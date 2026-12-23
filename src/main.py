@@ -5,14 +5,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 from src.audio import get_background_audio
 from src.images import fetch_cover_image
 from src.model import ContentPack, Slide, generate_content
-from src.publishers import instagram, threads, tiktok, x
+from src.publishers import facebook, instagram, threads, tiktok, x
 from src.render import render_pack, render_story
 from src.research import find_next_topic, load_history, save_history
 from src.video import ffmpeg_available, make_reel_video, make_slide_video, make_story_video
@@ -72,6 +72,41 @@ def _pop_queued_pack(queue_path: Path) -> ContentPack | None:
         x_text=str(raw.get("x_text", "")).strip()[:280],
         tiktok_caption=str(raw.get("tiktok_caption", "")).strip(),
     )
+
+
+def is_slot_due(config: dict[str, Any], history_path: Path) -> tuple[bool, str]:
+    """Self-healing schedule guard: ensures all 4 daily local slots get published even if GitHub delays a cron."""
+    sched = config.get("schedule", {})
+    offset_h = int(sched.get("timezone_offset_hours", -5))
+    slots: list[str] = sorted(sched.get("slots", ["08:00", "12:00", "16:00", "20:00"]))
+
+    tz = timezone(timedelta(hours=offset_h))
+    now_local = datetime.now(timezone.utc).astimezone(tz)
+    today_str = now_local.strftime("%Y-%m-%d")
+    now_hhmm = now_local.strftime("%H:%M")
+
+    due_slots = [s for s in slots if s <= now_hhmm]
+    if not due_slots:
+        return False, f"Hora local {now_hhmm} (UTC{offset_h:+d}): primer turno es {slots[0]}."
+
+    history = load_history(history_path)
+    published_today = 0
+    for entry in history.get("published", []):
+        raw_ts = str(entry.get("published_at", "")).replace("Z", "+00:00")
+        if not raw_ts:
+            continue
+        try:
+            dt_local = datetime.fromisoformat(raw_ts).astimezone(tz)
+            if dt_local.strftime("%Y-%m-%d") == today_str:
+                published_today += 1
+        except ValueError:
+            continue
+
+    if published_today < len(due_slots):
+        next_slot = due_slots[published_today]
+        return True, f"Turno pendiente {next_slot} (hora local {now_hhmm}, publicados hoy: {published_today}/{len(due_slots)})."
+
+    return False, f"Al día (hora local {now_hhmm}, publicados hoy: {published_today}/{len(due_slots)})."
 
 
 def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[str, Any]:
@@ -149,7 +184,13 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
     if (want_video_carousel or want_story_video or want_reel) and ffmpeg_available():
         temp_audio: Path | None = None
         try:
-            audio_path = get_background_audio(assets_music_dir, media_dir, duration_s=32.0)
+            audio_rotation_idx = len(history_for_photos.get("published", []))
+            audio_path = get_background_audio(
+                assets_music_dir,
+                media_dir,
+                duration_s=32.0,
+                rotation_index=audio_rotation_idx,
+            )
             if audio_path.name.startswith("_ambient_"):
                 temp_audio = audio_path
 
@@ -291,6 +332,17 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
                 except Exception as exc:
                     results.append({"platform": "instagram_reel", "status": "error", "error": str(exc)})
 
+    if should_run("facebook"):
+        try:
+            res = facebook.publish(
+                image_urls=image_urls,
+                caption=pending.get("instagram_caption", ""),
+                page_name_hint=platforms_cfg.get("facebook", {}).get("page_name", "Licel Terreros"),
+            )
+            results.append(res)
+        except Exception as exc:
+            results.append({"platform": "facebook", "status": "error", "error": str(exc)})
+
     if should_run("threads"):
         try:
             res = threads.publish(
@@ -353,14 +405,28 @@ def main() -> int:
     mode.add_argument("--publish-pending", action="store_true", help="Publica el paquete en pending_pack.json")
     parser.add_argument(
         "--platform",
-        choices=["instagram", "threads", "x", "tiktok"],
+        choices=["instagram", "facebook", "threads", "x", "tiktok"],
         default=None,
         help="Publicar solo en una plataforma específica",
+    )
+    parser.add_argument(
+        "--respect-schedule",
+        action="store_true",
+        help="Solo prepara/publica si hay un turno local pendiente en config.json",
     )
     args = parser.parse_args()
 
     config = load_config(ROOT / "config.json")
     media_dir = ROOT / config.get("media", {}).get("output_dir", "media")
+
+    if args.respect_schedule and not args.publish_pending:
+        due, msg = is_slot_due(config, ROOT / "history.json")
+        print(f"[schedule] {msg}")
+        if not due:
+            pending_path = media_dir / "pending_pack.json"
+            if pending_path.exists():
+                pending_path.unlink()
+            return 0
 
     if args.prepare:
         prepare_pack(config, allow_fallback=True)
