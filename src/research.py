@@ -149,18 +149,17 @@ def save_history(history_path: Path, history: dict[str, Any], max_entries: int =
 
 
 def _fallback_item(config: dict[str, Any]) -> ResearchItem:
-    niche = config.get("brand", {}).get("niche", "tecnología y productividad")
     now = datetime.now(timezone.utc).isoformat()
-    title = "Por qué los sistemas simples superan a las herramientas complejas"
+    title = "Una pausa honesta hoy vale más que correr en piloto automático"
     return ResearchItem(
-        id=_make_id("fallback-minimal-systems", title),
+        id=_make_id(f"fallback-licel-{now[:13]}", title),
         title=title,
         summary=(
-            f"En el ámbito de {niche}, reducir fricción y automatizar solo lo esencial "
-            "permite sostener consistencia diaria sin costos ni mantenimiento innecesario."
+            "Desde el coaching ontológico y la PNL, detenerte cinco minutos a escuchar "
+            "qué sientes y qué conversación necesitas tener transforma la paz de tu hogar."
         ),
         url="",
-        source="Editorial interno",
+        source="Reflexión Licel",
         published_at=now,
     )
 
@@ -230,8 +229,24 @@ def find_next_topic(
         candidates.sort(key=lambda x: x.published_at or "", reverse=True)
         return candidates[0]
 
+    # If RSS feeds have no fresh unseen news, always use the next unseen Licel pillar!
+    for idx, pillar_title in enumerate(pillars):
+        pid = _make_id(f"pillar-{idx}", pillar_title)
+        if pid not in seen_ids and pillar_title.lower().strip() not in seen_titles:
+            return ResearchItem(
+                id=pid,
+                title=pillar_title,
+                summary=(
+                    "Reflexión práctica desde el coaching ontológico y la PNL para "
+                    "fortalecer la paz mental, la pareja, la familia y el equilibrio personal."
+                ),
+                url="",
+                source="Reflexión Licel",
+                published_at=now.isoformat(),
+            )
+
     if allow_fallback:
-        print("[research] Sin novedades en feeds; usando tema editorial de respaldo.")
+        print("[research] Sin novedades en feeds ni pilares pendientes; usando reflexión de respaldo.")
         return _fallback_item(config)
 
     raise RuntimeError("No se encontraron temas nuevos en los feeds configurados.")

@@ -166,13 +166,12 @@ REGLAS DE CALIDAD (OBLIGATORIAS):
 
 DEFAULT_GEMINI_MODELS = [
     "gemini-flash-latest",
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
 ]
 
 
 def _discover_gemini_models(api_key: str) -> list[str]:
-    """Ask Gemini API which generateContent models are currently available for this key."""
+    """Ask Gemini API which text generateContent Flash models are currently available."""
     try:
         resp = requests.get(
             "https://generativelanguage.googleapis.com/v1beta/models",
@@ -181,10 +180,12 @@ def _discover_gemini_models(api_key: str) -> list[str]:
         )
         resp.raise_for_status()
         names: list[str] = []
+        skip_tokens = ("tts", "image", "audio", "embedding", "live", "native")
         for m in resp.json().get("models", []):
             methods = m.get("supportedGenerationMethods", [])
             name = str(m.get("name", "")).replace("models/", "")
-            if "generateContent" in methods and "flash" in name.lower():
+            low = name.lower()
+            if "generateContent" in methods and "flash" in low and not any(t in low for t in skip_tokens):
                 names.append(name)
         return names
     except Exception:
