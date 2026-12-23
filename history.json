@@ -365,6 +365,36 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "89302bd3da209a20",
+      "title": "El descanso no es un premio cuando terminas todo: es una decisión de respeto",
+      "photo_id": "unsplash:K7m1epoJ-A0",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-23T01:02:50.099908+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18171823324545854"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18241310290320683"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "18129183482292501"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
     }
   ]
 }
