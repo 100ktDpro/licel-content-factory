@@ -181,7 +181,7 @@ def publish_story_video(video_url: str) -> dict[str, Any]:
     return {"platform": "instagram_story_video", "status": "published", "id": pub_resp.json().get("id")}
 
 
-def publish_reel(video_url: str, caption: str) -> dict[str, Any]:
+def publish_reel(video_url: str, caption: str, share_to_feed: bool = False) -> dict[str, Any]:
     """Publish a 9:16 MP4 video with music as an Instagram Reel."""
     ig_user_id = os.getenv("IG_USER_ID", "").strip()
     access_token = os.getenv("IG_ACCESS_TOKEN", "").strip()
@@ -196,7 +196,7 @@ def publish_reel(video_url: str, caption: str) -> dict[str, Any]:
             "media_type": "REELS",
             "video_url": video_url,
             "caption": caption,
-            "share_to_feed": "true",
+            "share_to_feed": "true" if share_to_feed else "false",
             "access_token": access_token,
         },
         timeout=40,
