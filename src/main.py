@@ -333,21 +333,32 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
                     results.append({"platform": "instagram_reel", "status": "error", "error": str(exc)})
 
     if should_run("facebook"):
+        fb_page_name = platforms_cfg.get("facebook", {}).get("page_name", "Licel Terreros")
         try:
             res = facebook.publish(
                 image_urls=image_urls,
                 caption=pending.get("instagram_caption", ""),
-                page_name_hint=platforms_cfg.get("facebook", {}).get("page_name", "Licel Terreros"),
+                page_name_hint=fb_page_name,
             )
             results.append(res)
         except Exception as exc:
             results.append({"platform": "facebook", "status": "error", "error": str(exc)})
 
+        fb_story_file = pending.get("story_file")
+        if platforms_cfg.get("facebook", {}).get("publish_story", True) and fb_story_file:
+            fb_story_urls = build_public_urls([fb_story_file], public_base)
+            if fb_story_urls:
+                try:
+                    fb_sres = facebook.publish_story(image_url=fb_story_urls[0], page_name_hint=fb_page_name)
+                    results.append(fb_sres)
+                except Exception as exc:
+                    results.append({"platform": "facebook_story", "status": "error", "error": str(exc)})
+
     if should_run("threads"):
         try:
             res = threads.publish(
                 text=pending.get("threads_text", ""),
-                image_url=image_urls[0] if image_urls else None,
+                image_urls=image_urls,
                 attach_image=bool(platforms_cfg.get("threads", {}).get("attach_image", True)),
             )
             results.append(res)

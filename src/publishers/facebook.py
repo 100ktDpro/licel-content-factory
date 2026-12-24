@@ -94,3 +94,41 @@ def publish(image_urls: list[str], caption: str, page_name_hint: str = "Licel Te
     pub = requests.post(f"{GRAPH_BASE}/{page_id}/feed", data=payload, timeout=30)
     pub.raise_for_status()
     return {"platform": "facebook", "status": "published", "id": pub.json().get("id")}
+
+
+def publish_story(image_url: str, page_name_hint: str = "Licel Terreros") -> dict[str, Any]:
+    """Publish a 9:16 vertical photo Story directly to the connected Facebook Page."""
+    page_id, page_token = _resolve_page_credentials(page_name_hint=page_name_hint)
+    if not page_id or not page_token:
+        return {
+            "platform": "facebook_story",
+            "status": "skipped",
+            "reason": "No se pudo obtener FB_PAGE_ID/token de página",
+        }
+    if not image_url:
+        return {"platform": "facebook_story", "status": "skipped", "reason": "No hay URL pública de story"}
+
+    up = requests.post(
+        f"{GRAPH_BASE}/{page_id}/photos",
+        data={
+            "url": image_url,
+            "published": "false",
+            "access_token": page_token,
+        },
+        timeout=30,
+    )
+    up.raise_for_status()
+    photo_id = up.json().get("id")
+    if not photo_id:
+        raise RuntimeError(f"Facebook no devolvió photo_id para la Story: {up.text}")
+
+    pub = requests.post(
+        f"{GRAPH_BASE}/{page_id}/photo_stories",
+        data={
+            "photo_id": photo_id,
+            "access_token": page_token,
+        },
+        timeout=30,
+    )
+    pub.raise_for_status()
+    return {"platform": "facebook_story", "status": "published", "id": pub.json().get("post_id") or pub.json().get("id")}
