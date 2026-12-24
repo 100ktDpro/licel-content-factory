@@ -1,0 +1,42 @@
+name: Rutina de Domingo (Aprendizaje Semanal)
+
+on:
+  schedule:
+    # Cada domingo a las 21:17 UTC-5 (lunes 02:17 UTC)
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sunday-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Analizar métricas reales y actualizar learnings.json
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+        run: python -m src.sunday_review
+
+      - name: Guardar aprendizajes y reporte semanal
+        run: |
+          git config user.name "content-factory-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add learnings.json reports/
+          git commit -m "sunday: actualizar learnings.json y reporte semanal [skip ci]" || exit 0
+          git push

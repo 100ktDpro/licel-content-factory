@@ -6,11 +6,14 @@ import json
 import os
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import requests
 
 from src.research import ResearchItem
+
+ROOT = Path(__file__).resolve().parent.parent
 
 EDITORIAL_FRAMEWORKS = [
     {
@@ -103,6 +106,24 @@ def _pick_framework(framework_index: int) -> dict[str, str]:
     return EDITORIAL_FRAMEWORKS[framework_index % len(EDITORIAL_FRAMEWORKS)]
 
 
+def _load_taste_guide() -> str:
+    taste_path = ROOT / "taste.md"
+    if not taste_path.exists():
+        return ""
+    return taste_path.read_text(encoding="utf-8").strip()[:3500]
+
+
+def _load_learnings() -> str:
+    learnings_path = ROOT / "learnings.json"
+    if not learnings_path.exists():
+        return ""
+    try:
+        data = json.loads(learnings_path.read_text(encoding="utf-8"))
+        return json.dumps(data, ensure_ascii=False, indent=2)[:1500]
+    except Exception:
+        return ""
+
+
 def _build_prompt(item: ResearchItem, config: dict[str, Any], framework: dict[str, str]) -> str:
     brand = config.get("brand", {})
     content_cfg = config.get("content", {})
@@ -111,6 +132,15 @@ def _build_prompt(item: ResearchItem, config: dict[str, Any], framework: dict[st
     lang = brand.get("language", "es")
     niche = brand.get("niche", "coaching ontológico y familia")
     tone = brand.get("tone", "cálido, sabio, sereno y directo")
+    taste_guide = _load_taste_guide()
+    learnings_text = _load_learnings()
+
+    taste_block = f"\nGUÍA DE GUSTO EDITORIAL (taste.md — cúmplela al pie de la letra):\n{taste_guide}\n" if taste_guide else ""
+    learnings_block = (
+        f"\nAPRENDIZAJES RECIENTES DE LA AUDIENCIA REAL (learnings.json — prioriza lo que más conecta):\n{learnings_text}\n"
+        if learnings_text
+        else ""
+    )
 
     return f"""Eres la directora editorial de {brand.get('name', 'Licel')} ({brand.get('handle', '@licel.coach')}), coach ontológica y de PNL de 65 años con amplia experiencia real acompañando a adultos, empresarios, parejas, jóvenes y familias en talleres y sesiones 1 a 1.
 
@@ -119,7 +149,7 @@ La comunicación es TODO: el lector debe sentir que lee a una mujer sabia, seren
 Idioma: {lang} (español natural, cálido y elegante)
 Nicho: {niche}
 Tono: {tone}
-
+{taste_block}{learnings_block}
 Formato editorial de HOY: {framework['name']}
 Cómo construirlo: {framework['guide']}
 
@@ -323,6 +353,33 @@ def _normalize_role(raw_role: str | None, idx: int, total: int) -> str:
     return "body"
 
 
+def _self_correct(draft: dict[str, Any], api_key: str, preferred_model: str) -> dict[str, Any]:
+    """Dan Martell-style self-correction loop: critique & sharpen draft against taste.md."""
+    taste_guide = _load_taste_guide()
+    critique_prompt = f"""Eres una editora jefe exigente revisando un carrusel antes de publicarlo en @licel.coach.
+
+Revisa este borrador JSON contra la guía de gusto de Licel:
+{taste_guide}
+
+BORRADOR ACTUAL:
+{json.dumps(draft, ensure_ascii=False, indent=2)}
+
+AUDITORÍA OBLIGATORIA (corrige todo lo que falle):
+1. Portada (slide 1): ¿frena el scroll en 1 segundo con contraste o verdad humana real? Si suena tibia, abstracta o larga (>11 palabras), reescríbela con más filo y elegancia.
+2. Cero "AI slop": elimina cualquier frase genérica o robótica ("es importante recordar", "en el mundo actual", "tu mejor versión", etc.) y cualquier nombre de banco, medio o marca externa.
+3. Ritmo en celular: recorta cualquier body que pase de 28 palabras para que se lea de un vistazo.
+4. Cierre (último slide): asegúrate de que la pregunta o frase final duela bonito y dé ganas de guardar o compartir.
+5. Mantén EXACTAMENTE la misma estructura JSON, número de slides y roles ("cover", "body", "close").
+
+Devuelve ÚNICAMENTE el JSON final pulido (sin texto adicional).
+"""
+    improved, used_model = _call_gemini(critique_prompt, api_key, preferred_model)
+    if isinstance(improved, dict) and isinstance(improved.get("slides"), list) and len(improved["slides"]) == len(draft.get("slides", [])):
+        print(f"[model] Auto-corrección aplicada con éxito ({used_model}).")
+        return improved
+    return draft
+
+
 def generate_content(
     item: ResearchItem,
     config: dict[str, Any],
@@ -339,7 +396,11 @@ def generate_content(
         try:
             prompt = _build_prompt(item, config, framework)
             data, used_model = _call_gemini(prompt, api_key, model)
-            print(f"[model] Contenido generado con IA ({used_model}).")
+            print(f"[model] Borrador generado con IA ({used_model}).")
+            try:
+                data = _self_correct(data, api_key, used_model)
+            except Exception as exc:
+                print(f"[model] Aviso en auto-corrección ({exc}); se conserva el borrador.")
         except Exception as exc:
             if not allow_fallback:
                 raise
