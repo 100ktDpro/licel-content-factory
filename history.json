@@ -510,6 +510,41 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "c2c46e64fc727e74",
+      "title": "Cómo transformar una discusión repetida en un acuerdo real",
+      "photo_id": "unsplash:IkjAE2juOrs",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-24T17:55:31.586907+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "error",
+          "error": "Contenedor IG en estado ERROR: {\"id\":\"18119552351132306\",\"status_code\":\"ERROR\"}"
+        },
+        {
+          "platform": "instagram",
+          "status": "published",
+          "id": "18133907005846592"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "17898861459618217"
+        },
+        {
+          "platform": "facebook",
+          "status": "error",
+          "error": "403 Client Error: Forbidden for url: https://graph.facebook.com/v21.0/1607468742823166/photos"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
     }
   ]
 }
