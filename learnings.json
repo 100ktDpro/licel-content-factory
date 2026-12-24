@@ -1,18 +1,19 @@
 {
-  "updated_at": null,
   "top_hooks": [
-    "Contraste directo en pareja o familia ('No discuten por X, discuten por Y')",
-    "Verdades incómodas con ternura sobre límites y carga silenciosa",
-    "Cambios concretos de frase (PNL: 'En vez de... / Prueba...')"
+    "Aseveraciones contraintuitivas que redefinen virtudes aparentes (ej. bondad vs. desgaste)",
+    "Frases directas y provocadoras sobre el ego en conflictos (ej. ganar la pelea con argumentos)",
+    "Validación de diálogos internos de control y autoexigencia (ej. 'si aflojamos la rienda...')"
   ],
   "winning_topics": [
-    "pareja y escucha sin ego",
-    "padres ocupados y presencia con hijos",
-    "límites sanos sin culpa"
+    "Límites personales y el costo oculto de complacer para mantener una falsa paz",
+    "Gestión de discusiones de pareja: priorizar el vínculo sobre tener la razón",
+    "Conversaciones difíciles y postergadas en la dinámica familiar"
   ],
   "avoid": [
-    "titulares genéricos o abstractos",
-    "lenguaje técnico de productividad o herramientas"
+    "Inicios lentos o autorreferenciales basados en credenciales ('A mis 65 años...', 'En mis años acompañando...')",
+    "Temas abstractos o metodológicos alejados del conflicto emocional (como 'sistemas simples vs. herramientas complejas')"
   ],
-  "weekly_note": "Priorizar escenas humanas reconocibles en 1 segundo y preguntas de cierre que inviten a guardar o compartir."
+  "weekly_note": "Abre cada carrusel atacando directo el dolor o dilema del lector; deja tus credenciales para el cierre y enfoca los ganchos en límites y pareja.",
+  "updated_at": "2026-12-24T18:35:34.304702+00:00",
+  "posts_analyzed": 24
 }
