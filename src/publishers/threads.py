@@ -12,10 +12,10 @@ THREADS_BASE = "https://graph.threads.net/v1.0"
 
 
 def publish(text: str, image_url: str | None = None, attach_image: bool = True) -> dict[str, Any]:
-    user_id = os.getenv("THREADS_USER_ID", "").strip()
+    user_id = os.getenv("THREADS_USER_ID", "").strip() or "me"
     access_token = os.getenv("THREADS_ACCESS_TOKEN", "").strip()
-    if not user_id or not access_token:
-        return {"platform": "threads", "status": "skipped", "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"}
+    if not access_token:
+        return {"platform": "threads", "status": "skipped", "reason": "Falta THREADS_ACCESS_TOKEN"}
 
     payload: dict[str, str] = {
         "text": text[:500],
