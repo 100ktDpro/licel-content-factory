@@ -575,6 +575,36 @@
           "id": "17897762646447966"
         }
       ]
+    },
+    {
+      "id": "87342823b5d92cb8",
+      "title": "La diferencia entre resolverle la vida a tu hijo y acompañarlo a crecer",
+      "photo_id": "unsplash:pB_MHxXql_o",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-24T21:05:49.126855+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18110462150016326"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "17946199440402007"
+        },
+        {
+          "platform": "facebook",
+          "status": "error",
+          "error": "400 Client Error: Bad Request for url: https://graph.facebook.com/v21.0/1607468742823166/photos"
+        },
+        {
+          "platform": "threads",
+          "status": "published",
+          "id": "18136453033763607"
+        }
+      ]
     }
   ]
 }
