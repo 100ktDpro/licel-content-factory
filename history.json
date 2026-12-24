@@ -475,6 +475,41 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "4bf011c84de4fa62",
+      "title": "Lo que aprendí guiando salas llenas de adultos: todos buscan ser vistos",
+      "photo_id": "unsplash:3gAiajAfjXI",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-24T15:50:21.568340+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18019774194004988"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18106594805680794"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "18114597821210102"
+        },
+        {
+          "platform": "facebook",
+          "status": "error",
+          "error": "403 Client Error: Forbidden for url: https://graph.facebook.com/v21.0/1607468742823166/photos"
+        },
+        {
+          "platform": "threads",
+          "status": "skipped",
+          "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
+        }
+      ]
     }
   ]
 }
