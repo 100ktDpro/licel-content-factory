@@ -545,6 +545,36 @@
           "reason": "Faltan THREADS_USER_ID o THREADS_ACCESS_TOKEN"
         }
       ]
+    },
+    {
+      "id": "0243d0182b9345de",
+      "title": "Fe serena en tiempos difíciles: hacer tu parte y dejar de pelear con lo que no controlas",
+      "photo_id": "unsplash:7cdqk99dl-8",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-24T20:39:00.740604+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18138980176674302"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18659928799047633"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1815740643346683"
+        },
+        {
+          "platform": "threads",
+          "status": "published",
+          "id": "17897762646447966"
+        }
+      ]
     }
   ]
 }
