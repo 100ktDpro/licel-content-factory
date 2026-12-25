@@ -715,6 +715,41 @@
           "id": "18112349165204283"
         }
       ]
+    },
+    {
+      "id": "8544810ecf75e20b",
+      "title": "El cansancio emocional que no se quita durmiendo un fin de semana",
+      "photo_id": "unsplash:WqSAYAU3iEk",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-25T21:07:14.750442+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18462923002133063"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "17899850358617607"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1816887993231948"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1734031764726373"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "17907975120374340"
+        }
+      ]
     }
   ]
 }
