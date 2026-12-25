@@ -605,6 +605,46 @@
           "id": "18136453033763607"
         }
       ]
+    },
+    {
+      "id": "81397afe99440f4f",
+      "title": "Cuando llegas a casa en cuerpo presente pero con la cabeza en el trabajo",
+      "photo_id": "unsplash:dLkBaK_KJbw",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-25T01:08:31.922182+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18188366809438041"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "17975667152961978"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "18073373444624595"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1815911619996252"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1980024753372509"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18033912104870722"
+        }
+      ]
     }
   ]
 }
