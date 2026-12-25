@@ -680,6 +680,41 @@
           "id": "17899101228436075"
         }
       ]
+    },
+    {
+      "id": "592418670acb1c44",
+      "title": "Cómo pedir lo que necesitas en pareja sin sonar a reclamo",
+      "photo_id": "unsplash:fMQgMuCc6iU",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-25T17:07:12.327529+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18275605912306988"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "17993640759092065"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1816702836583797"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1684610093128960"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18112349165204283"
+        }
+      ]
     }
   ]
 }
