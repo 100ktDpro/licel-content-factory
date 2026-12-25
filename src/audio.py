@@ -12,7 +12,7 @@ import struct
 import wave
 from pathlib import Path
 
-SAMPLE_RATE = 22050
+SAMPLE_RATE = 44100
 
 # Six distinct musical moods: (name, tempo_bpm, chords_hz)
 MOODS: list[tuple[str, float, list[list[float]]]] = [
@@ -141,8 +141,8 @@ def _synthesize_piano_arpeggio_wav(
             elif i > total_samples - fade_out:
                 env *= (total_samples - i) / max(1, fade_out)
 
-            val = (pad * 0.42 + piano * 0.52 + shimmer) * env * 0.34
-            val = max(-0.98, min(0.98, val))
+            val = (pad * 0.42 + piano * 0.52 + shimmer) * env * 0.68
+            val = max(-0.95, min(0.95, val))
             frames.extend(struct.pack("<h", int(val * 32767)))
 
         wf.writeframes(bytes(frames))

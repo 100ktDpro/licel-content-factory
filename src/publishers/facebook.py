@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import time
 from typing import Any
 
 import requests
@@ -67,20 +68,27 @@ def publish(image_urls: list[str], caption: str, page_name_hint: str = "Licel Te
         resp.raise_for_status()
         return {"platform": "facebook", "status": "published", "id": resp.json().get("id")}
 
-    # Upload each slide as an unpublished photo, then attach all to a single clean Page post.
+    # Upload each slide as an unpublished photo (with 1 retry on transient Meta fetch errors).
     attached_ids: list[str] = []
     for url in image_urls[:10]:
-        up = requests.post(
-            f"{GRAPH_BASE}/{page_id}/photos",
-            data={
-                "url": url,
-                "published": "false",
-                "access_token": page_token,
-            },
-            timeout=30,
-        )
-        up.raise_for_status()
-        pid = up.json().get("id")
+        pid = None
+        for attempt in range(2):
+            up = requests.post(
+                f"{GRAPH_BASE}/{page_id}/photos",
+                data={
+                    "url": url,
+                    "published": "false",
+                    "access_token": page_token,
+                },
+                timeout=30,
+            )
+            if up.ok:
+                pid = up.json().get("id")
+                break
+            if attempt == 0:
+                time.sleep(5)
+            else:
+                up.raise_for_status()
         if pid:
             attached_ids.append(str(pid))
 

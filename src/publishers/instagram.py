@@ -104,19 +104,31 @@ def publish_video_carousel(video_urls: list[str], caption: str) -> dict[str, Any
 
     children: list[str] = []
     for url in video_urls[:10]:
-        child_resp = requests.post(
-            f"{GRAPH_BASE}/{ig_user_id}/media",
-            data={
-                "media_type": "VIDEO",
-                "video_url": url,
-                "is_carousel_item": "true",
-                "access_token": access_token,
-            },
-            timeout=40,
-        )
-        child_resp.raise_for_status()
-        child_id = child_resp.json()["id"]
-        _wait_container_ready(child_id, access_token, timeout_s=180)
+        child_id = None
+        last_err: Exception | None = None
+        for attempt in range(2):
+            try:
+                child_resp = requests.post(
+                    f"{GRAPH_BASE}/{ig_user_id}/media",
+                    data={
+                        "media_type": "VIDEO",
+                        "video_url": url,
+                        "is_carousel_item": "true",
+                        "access_token": access_token,
+                    },
+                    timeout=40,
+                )
+                child_resp.raise_for_status()
+                cid = child_resp.json()["id"]
+                _wait_container_ready(cid, access_token, timeout_s=180)
+                child_id = cid
+                break
+            except Exception as exc:
+                last_err = exc
+                if attempt == 0:
+                    time.sleep(6)
+        if not child_id:
+            raise last_err or RuntimeError(f"No se pudo procesar el clip de video: {url}")
         children.append(child_id)
 
     carousel_resp = requests.post(
