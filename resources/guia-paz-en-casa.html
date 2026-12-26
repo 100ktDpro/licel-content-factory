@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>15 cambios de frase para recuperar Paz en Casa — Licel (@licel.coach)</title>
   <style>
     @page {
@@ -14,10 +15,39 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: "DejaVu Sans", "Liberation Sans", Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "DejaVu Sans", "Liberation Sans", Helvetica, Arial, sans-serif;
       color: #231F1D;
       background: #F7F3ED;
-      line-height: 1.5;
+      line-height: 1.55;
+    }
+    .mobile-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #231F1D;
+      color: #F7F3ED;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #3D3632;
+    }
+    .mobile-bar span {
+      font-family: Georgia, "DejaVu Serif", serif;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .mobile-bar a {
+      background: #D4A373;
+      color: #231F1D;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    @media print {
+      .mobile-bar { display: none; }
     }
     .page {
       width: 210mm;
@@ -26,6 +56,36 @@
       background: #F7F3ED;
       page-break-after: always;
       position: relative;
+      margin: 0 auto;
+    }
+    @media screen and (max-width: 820px) {
+      .page {
+        width: 100%;
+        min-height: auto;
+        padding: 28px 18px 40px 18px;
+        border-bottom: 1px solid #E5DDD2;
+      }
+      .cover {
+        padding: 24px 16px !important;
+      }
+      .cover-frame {
+        height: auto !important;
+        padding: 28px 20px !important;
+        gap: 28px;
+      }
+      .cover h1 {
+        font-size: 26px !important;
+      }
+      .cover .subtitle {
+        font-size: 15px !important;
+      }
+      h2 {
+        font-size: 22px !important;
+      }
+      .page-footer {
+        position: static !important;
+        margin-top: 24px;
+      }
     }
     .page:last-child {
       page-break-after: auto;
@@ -225,6 +285,11 @@
   </style>
 </head>
 <body>
+
+  <div class="mobile-bar">
+    <span>Licel · Paz en Casa</span>
+    <a href="guia-paz-en-casa.pdf" download>Descargar PDF ↓</a>
+  </div>
 
   <!-- PÁGINA 1: PORTADA -->
   <section class="page cover">
