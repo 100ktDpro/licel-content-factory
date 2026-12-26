@@ -12,12 +12,14 @@
 - Usa **contraste limpio**, **espejo cotidiano** o una **verdad incómoda dicha con ternura**.
 - Evita preguntas tibias o genéricas (*"¿Quieres mejorar tu comunicación?"*).
 
-### Ejemplos de portadas que SÍ cumplen nuestro estándar
+### Ejemplos de portadas que SÍ cumplen nuestro estándar (SOLO referencia de estilo — PROHIBIDO copiarlos o repetirlos)
 1. *No discuten por el problema de hoy. Discuten por el eco de los de ayer.*
 2. *Tu pareja no está cansada de tus defectos. Está cansada de que siempre tengas la razón.*
 3. *Tu hijo no se encierra para castigarte. Se protege de tu pánico.*
 4. *Crees que piensas a solas. Pero tu pareja y tus hijos pagan el eco.*
 5. *No eres «buena persona» por callarte todo. Solo estás acumulando factura.*
+
+> **REGLA ESTRICTA:** NUNCA reutilices, copies ni parafrasees literalmente ninguno de los 5 titulares anteriores. Escribe SIEMPRE un titular 100% nuevo y específico para el tema de hoy.
 
 ## 2. Ritmo y Claridad en Celular (Slides 2–4)
 - Frases cortas, concretas y humanas (máximo 26–30 palabras por tarjeta).

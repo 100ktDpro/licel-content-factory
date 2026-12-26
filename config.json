@@ -126,7 +126,7 @@
   },
   "visual": {
     "theme": "warm-editorial",
-    "alternate_cover_styles": true,
+    "alternate_cover_styles": false,
     "width": 1080,
     "height": 1350,
     "colors": {

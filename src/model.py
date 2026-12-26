@@ -207,7 +207,8 @@ REGLAS DE CALIDAD (OBLIGATORIAS):
 4. Escribe con ejemplos reales de la vida adulta: llegar cansado a casa, discutir con la pareja, mirar el celular mientras habla un hijo, sostener una empresa y sonreír por fuera mientras se carga miedo por dentro.
 5. NUNCA menciones nombres de medios, bancos, marcas, periódicos ni programas externos (ej. BBVA, El País, Infobae, Google News, Aprendemos juntos, etc.). Reescribe la idea 100% desde la voz y experiencia propia de Licel.
 6. Si cabe de forma natural, aporta serenidad espiritual / fe respetuosa sin sermonear.
-7. Nunca uses exclamaciones exageradas ni tono de venta agresivo.
+7. NUNCA copies ni recicles los titulares de los ejemplos de taste.md (como "No discuten por el problema de hoy..."). Crea SIEMPRE un titular 100% original y específico para el tema base de hoy.
+8. Nunca uses exclamaciones exageradas ni tono de venta agresivo.
 """
 
 
