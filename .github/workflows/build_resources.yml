@@ -1,0 +1,32 @@
+name: Compilar Recursos PDF
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar WeasyPrint y fuentes
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y weasyprint fonts-dejavu-core fonts-liberation
+
+      - name: Generar PDF editorial de alta calidad
+        run: |
+          weasyprint resources/guia-paz-en-casa.html resources/guia-paz-en-casa.pdf
+          ls -lh resources/guia-paz-en-casa.pdf
+
+      - name: Subir PDF listo para descarga gratuita
+        run: |
+          git config user.name "content-factory-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add resources/guia-paz-en-casa.pdf
+          git commit -m "resources: generar PDF Paz en Casa [skip ci]" || exit 0
+          git push
