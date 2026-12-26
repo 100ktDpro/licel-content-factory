@@ -750,6 +750,46 @@
           "id": "17907975120374340"
         }
       ]
+    },
+    {
+      "id": "2f5d2c38bf6b1474",
+      "title": "Por qué te cuesta tanto decir que no a quienes más quieres",
+      "photo_id": "unsplash:pyxgNk1R32Q",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-26T01:06:26.616852+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18145946728624376"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "17936937429164917"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "18454309414131449"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1817037383217009"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1462179989267521"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "17982523259934422"
+        }
+      ]
     }
   ]
 }
