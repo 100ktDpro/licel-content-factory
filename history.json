@@ -860,6 +860,45 @@
           "id": "18087742841418703"
         }
       ]
+    },
+    {
+      "id": "3a8ad9f07d2942e6",
+      "title": "En vez de «tú nunca me escuchas», prueba nombrar lo que necesitas hoy",
+      "framework": "antes_despues_pnl",
+      "series_key": "cambia_frase",
+      "episode_number": 1,
+      "cover_style": "editorial_cream",
+      "photo_id": "unsplash:Z44qEGdwaIo",
+      "source": "Serie: Cambia esta frase",
+      "url": "",
+      "published_at": "2026-12-26T21:07:06.137402+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18187550074439850"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18076430987788248"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1818042669783147"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1754790365989199"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "17944351812509223"
+        }
+      ]
     }
   ]
 }
