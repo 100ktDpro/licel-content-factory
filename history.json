@@ -825,6 +825,41 @@
           "id": "18002766009025895"
         }
       ]
+    },
+    {
+      "id": "1738fb66c41996cf",
+      "title": "Antes de corregir la conducta de un niño, mira la emoción que está cuidando",
+      "photo_id": "unsplash:W1wxJLvev88",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-26T17:05:46.985481+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "17998844718074131"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18030168749945562"
+        },
+        {
+          "platform": "facebook",
+          "status": "error",
+          "error": "400 Client Error: Bad Request for url: https://graph.facebook.com/v21.0/1607468742823166/photos"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "error",
+          "error": "400 Client Error: Bad Request for url: https://graph.facebook.com/v21.0/1607468742823166/photos"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18087742841418703"
+        }
+      ]
     }
   ]
 }
