@@ -1,30 +1,33 @@
 {
-  "topic_id": "1738fb66c41996cf",
-  "topic_title": "Antes de corregir la conducta de un niño, mira la emoción que está cuidando",
-  "framework": "escena_real",
-  "photo_id": "unsplash:W1wxJLvev88",
-  "source": "Reflexión Licel",
+  "topic_id": "3a8ad9f07d2942e6",
+  "topic_title": "En vez de «tú nunca me escuchas», prueba nombrar lo que necesitas hoy",
+  "framework": "antes_despues_pnl",
+  "series_key": "cambia_frase",
+  "episode_number": 1,
+  "cover_style": "editorial_cream",
+  "photo_id": "unsplash:Z44qEGdwaIo",
+  "source": "Serie: Cambia esta frase",
   "source_url": "",
   "files": [
-    "media/20261226_170119_1738fb66c41996cf_01.jpg",
-    "media/20261226_170119_1738fb66c41996cf_02.jpg",
-    "media/20261226_170119_1738fb66c41996cf_03.jpg",
-    "media/20261226_170119_1738fb66c41996cf_04.jpg",
-    "media/20261226_170119_1738fb66c41996cf_05.jpg"
+    "media/20261226_210218_3a8ad9f07d2942e6_01.jpg",
+    "media/20261226_210218_3a8ad9f07d2942e6_02.jpg",
+    "media/20261226_210218_3a8ad9f07d2942e6_03.jpg",
+    "media/20261226_210218_3a8ad9f07d2942e6_04.jpg",
+    "media/20261226_210218_3a8ad9f07d2942e6_05.jpg"
   ],
   "video_carousel_files": [
-    "media/20261226_170119_1738fb66c41996cf_01.mp4",
-    "media/20261226_170119_1738fb66c41996cf_02.mp4",
-    "media/20261226_170119_1738fb66c41996cf_03.mp4",
-    "media/20261226_170119_1738fb66c41996cf_04.mp4",
-    "media/20261226_170119_1738fb66c41996cf_05.mp4"
+    "media/20261226_210218_3a8ad9f07d2942e6_01.mp4",
+    "media/20261226_210218_3a8ad9f07d2942e6_02.mp4",
+    "media/20261226_210218_3a8ad9f07d2942e6_03.mp4",
+    "media/20261226_210218_3a8ad9f07d2942e6_04.mp4",
+    "media/20261226_210218_3a8ad9f07d2942e6_05.mp4"
   ],
-  "story_file": "media/20261226_170119_1738fb66c41996cf_story.jpg",
-  "story_video_file": "media/20261226_170119_1738fb66c41996cf_story.mp4",
+  "story_file": "media/20261226_210218_3a8ad9f07d2942e6_story.jpg",
+  "story_video_file": "media/20261226_210218_3a8ad9f07d2942e6_story.mp4",
   "reel_video_file": null,
-  "instagram_caption": "Exigimos obediencia cuando lo que hay detrás de un grito es puro desconcierto. Detrás de cada portazo hay un mensaje que pide paciencia, no autoridad inflexible.\n\n¿Qué te cuesta más tolerar en las rabietas de quienes amas?\n\nGuarda esta publicación para volver a ella cuando necesites pausa.\n\n#LicelCoach #Familia #PazMental",
-  "threads_text": "Queremos hijos obedientes pero nos cuesta ser refugio. Cuando un niño explota, no necesita un sermón; necesita un adulto con la serenidad para sostener la tormenta.",
-  "x_text": "Antes de castigar la conducta de un niño, mira qué emoción intenta proteger. No hay autoridad real sin la calma previa.",
-  "tiktok_caption": "Cuando corriges la conducta pero ignoras la emoción, solo acumulas distancia en casa. #LicelCoach #Familia #PazMental",
-  "created_at": "2026-12-26T17:01:26.218699+00:00"
+  "instagram_caption": "Cargamos el día entero por fuera y al cruzar la puerta volcamos el desgaste sobre quienes más amamos. El reproche automático solo busca defensa, no encuentro.\n\nNombrar nuestro dolor baja las armas y permite que el otro escuche sin sentirse juzgado. No es hablar bonito; es hablar con verdad.\n\n¿Qué frase repetida en casa te pesa más hoy?\n\nGuarda esta publicación para volver a ella cuando necesites Paz en Casa.\n\n#LicelCoach #PazEnCasa",
+  "threads_text": "Cargamos el día entero por fuera y llegamos a casa a desatar el nudo con reproches. Decir «tú nunca» es cerrar la puerta; decir «hoy necesito» es abrirla.",
+  "x_text": "Tu pareja no está cansada de tus defectos. Está cansada de que uses el reproche como escudo.",
+  "tiktok_caption": "El poder de cambiar una sola frase en casa. #LicelCoach #PazEnCasa",
+  "created_at": "2026-12-26T21:02:25.215256+00:00"
 }
