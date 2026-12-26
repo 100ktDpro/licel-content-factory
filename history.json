@@ -790,6 +790,41 @@
           "id": "17982523259934422"
         }
       ]
+    },
+    {
+      "id": "f20665bc8d86e2e8",
+      "title": "Cómo sostener a tu familia sin olvidarte de ti en el intento",
+      "photo_id": "unsplash:uTMrfbmHMdU",
+      "source": "Reflexión Licel",
+      "url": "",
+      "published_at": "2026-12-26T13:07:05.986794+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18042491537855512"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "17974553502210532"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1817604499826964"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1769686618228294"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18002766009025895"
+        }
+      ]
     }
   ]
 }
