@@ -351,12 +351,17 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
                 except Exception as exc:
                     results.append({"platform": "instagram_reel", "status": "error", "error": str(exc)})
 
+    free_guide_url = str(config.get("content", {}).get("free_guide_url", "")).strip()
+
     if should_run("facebook"):
         fb_page_name = platforms_cfg.get("facebook", {}).get("page_name", "Licel Terreros")
+        fb_caption = pending.get("instagram_caption", "")
+        if free_guide_url and free_guide_url not in fb_caption:
+            fb_caption = f"{fb_caption}\n\nGuía gratuita «15 cambios de frase para Paz en Casa»:\n{free_guide_url}"
         try:
             res = facebook.publish(
                 image_urls=image_urls,
-                caption=pending.get("instagram_caption", ""),
+                caption=fb_caption,
                 page_name_hint=fb_page_name,
             )
             results.append(res)
@@ -374,9 +379,16 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
                     results.append({"platform": "facebook_story", "status": "error", "error": str(exc)})
 
     if should_run("threads"):
+        th_text = pending.get("threads_text", "").strip()
+        if free_guide_url and free_guide_url not in th_text:
+            suffix = f"\n\nGuía gratis Paz en Casa:\n{free_guide_url}"
+            max_base = 500 - len(suffix)
+            if max_base > 60:
+                base = th_text[:max_base].rsplit(" ", 1)[0].rstrip(".,;:") if len(th_text) > max_base else th_text
+                th_text = f"{base}{suffix}"
         try:
             res = threads.publish(
-                text=pending.get("threads_text", ""),
+                text=th_text,
                 image_urls=image_urls,
                 attach_image=bool(platforms_cfg.get("threads", {}).get("attach_image", True)),
             )
