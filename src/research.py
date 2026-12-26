@@ -26,6 +26,9 @@ class ResearchItem:
     url: str
     source: str
     published_at: str
+    series_key: str = ""
+    series_label: str = ""
+    episode_number: int = 0
 
 
 def _strip_html(text: str) -> str:
@@ -164,41 +167,71 @@ def _fallback_item(config: dict[str, Any]) -> ResearchItem:
     )
 
 
+def _pick_next_series_item(
+    series_list: list[dict[str, Any]],
+    history: dict[str, Any],
+    seen_ids: set[Any],
+    seen_titles: set[str],
+    now: datetime,
+) -> ResearchItem | None:
+    if not series_list:
+        return None
+    published = history.get("published", [])
+    start_idx = len(published) % len(series_list)
+
+    for offset in range(len(series_list)):
+        series = series_list[(start_idx + offset) % len(series_list)]
+        s_key = str(series.get("key", "")).strip()
+        s_label = str(series.get("label", s_key)).upper().strip()
+        s_name = str(series.get("name", s_label)).strip()
+        topics = series.get("topics", [])
+
+        ep_count = sum(1 for entry in published if entry.get("series_key") == s_key)
+        for idx, topic_title in enumerate(topics):
+            tid = _make_id(f"series-{s_key}-{idx}", topic_title)
+            if tid not in seen_ids and topic_title.lower().strip() not in seen_titles:
+                return ResearchItem(
+                    id=tid,
+                    title=topic_title,
+                    summary=(
+                        f"Episodio de la serie «{s_name}» de Licel (Paz en Casa): "
+                        "coaching ontológico y PNL práctico para pareja, familia, límites y calma interior."
+                    ),
+                    url="",
+                    source=f"Serie: {s_name}",
+                    published_at=now.isoformat(),
+                    series_key=s_key,
+                    series_label=s_label,
+                    episode_number=ep_count + 1,
+                )
+    return None
+
+
 def find_next_topic(
     config: dict[str, Any],
     history_path: Path,
     allow_fallback: bool = True,
 ) -> ResearchItem:
-    """Fetch configured RSS/Atom feeds and pick the freshest unseen item."""
+    """Rotate numbered coaching series (3 out of 4 runs) with fresh RSS news (1 out of 4 runs)."""
     history = load_history(history_path)
     seen_ids = {entry.get("id") for entry in history.get("published", [])}
     seen_titles = {entry.get("title", "").lower().strip() for entry in history.get("published", [])}
 
     research_cfg = config.get("research", {})
+    series_list = research_cfg.get("series", [])
     pillars = research_cfg.get("pillars", [])
     feeds = research_cfg.get("feeds", [])
     max_age_hours = int(research_cfg.get("max_age_hours", 72))
     now = datetime.now(timezone.utc)
 
-    # Alternate evergreen coaching pillars with RSS news so content stays timeless & on-brand.
+    # Prioritize Licel's numbered series (3 of every 4 posts); blend 1 RSS news post every 4th run.
     published_count = len(history.get("published", []))
-    prefer_pillar = bool(pillars) and (published_count % 2 == 0)
+    prefer_series = bool(series_list) and (published_count % 4 != 3)
 
-    if prefer_pillar:
-        for idx, pillar_title in enumerate(pillars):
-            pid = _make_id(f"pillar-{idx}", pillar_title)
-            if pid not in seen_ids and pillar_title.lower().strip() not in seen_titles:
-                return ResearchItem(
-                    id=pid,
-                    title=pillar_title,
-                    summary=(
-                        "Reflexión práctica desde el coaching ontológico y la PNL para "
-                        "fortalecer la paz mental, la pareja, la familia y el equilibrio personal."
-                    ),
-                    url="",
-                    source="Reflexión Licel",
-                    published_at=now.isoformat(),
-                )
+    if prefer_series:
+        series_item = _pick_next_series_item(series_list, history, seen_ids, seen_titles, now)
+        if series_item is not None:
+            return series_item
 
     candidates: list[ResearchItem] = []
 
@@ -229,7 +262,11 @@ def find_next_topic(
         candidates.sort(key=lambda x: x.published_at or "", reverse=True)
         return candidates[0]
 
-    # If RSS feeds have no fresh unseen news, always use the next unseen Licel pillar!
+    # If RSS feeds have no fresh unseen news, fall back to numbered series first, then legacy pillars.
+    series_item = _pick_next_series_item(series_list, history, seen_ids, seen_titles, now)
+    if series_item is not None:
+        return series_item
+
     for idx, pillar_title in enumerate(pillars):
         pid = _make_id(f"pillar-{idx}", pillar_title)
         if pid not in seen_ids and pillar_title.lower().strip() not in seen_titles:

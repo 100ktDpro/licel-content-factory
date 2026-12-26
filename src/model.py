@@ -93,6 +93,9 @@ class ContentPack:
     threads_text: str
     x_text: str
     tiktok_caption: str
+    series_key: str = ""
+    series_label: str = ""
+    episode_number: int = 0
 
 
 def _extract_json(raw_text: str) -> dict[str, Any]:
@@ -128,12 +131,26 @@ def _build_prompt(item: ResearchItem, config: dict[str, Any], framework: dict[st
     brand = config.get("brand", {})
     content_cfg = config.get("content", {})
     n_slides = max(3, int(content_cfg.get("slides", 5)))
-    cta_soft = content_cfg.get("cta_soft", "Guarda esta publicación para volver a ella cuando necesites pausa.")
+    cta_soft = content_cfg.get("cta_soft", "Guarda esta publicación para volver a ella cuando necesites Paz en Casa.")
+    signature_term = brand.get("signature_term", "Paz en Casa")
     lang = brand.get("language", "es")
     niche = brand.get("niche", "coaching ontológico y familia")
     tone = brand.get("tone", "cálido, sabio, sereno y directo")
     taste_guide = _load_taste_guide()
     learnings_text = _load_learnings()
+
+    series_tag = (
+        f"{item.series_label} · EP. {item.episode_number:02d}"
+        if item.series_label and item.episode_number > 0
+        else ""
+    )
+    series_block = (
+        f"\nSERIE EDITORIAL DE HOY: {series_tag}\n"
+        f"- Usa exactamente '{series_tag}' en el campo 'tag' del slide 1 (cover).\n"
+        f"- Integra con naturalidad el concepto propio de Licel: «{signature_term}» (en el cierre o caption).\n"
+        if series_tag
+        else f"\nCONCEPTO PROPIO DE LICEL: «{signature_term}» (intégralo con naturalidad si encaja en el cierre o caption).\n"
+    )
 
     taste_block = f"\nGUÍA DE GUSTO EDITORIAL (taste.md — cúmplela al pie de la letra):\n{taste_guide}\n" if taste_guide else ""
     learnings_block = (
@@ -149,7 +166,7 @@ La comunicación es TODO: el lector debe sentir que lee a una mujer sabia, seren
 Idioma: {lang} (español natural, cálido y elegante)
 Nicho: {niche}
 Tono: {tone}
-{taste_block}{learnings_block}
+{series_block}{taste_block}{learnings_block}
 Formato editorial de HOY: {framework['name']}
 Cómo construirlo: {framework['guide']}
 
@@ -416,10 +433,16 @@ def generate_content(
     if not raw_slides:
         raw_slides = _fallback_content(item, config, framework)["slides"]
 
+    series_tag = (
+        f"{item.series_label} · EP. {item.episode_number:02d}"
+        if item.series_label and item.episode_number > 0
+        else ""
+    )
+
     total = len(raw_slides)
     slides = [
         Slide(
-            tag=str(s.get("tag", "PAUSA")).upper()[:26],
+            tag=(series_tag if idx == 0 and series_tag else str(s.get("tag", "PAUSA")).upper())[:30],
             headline=str(s.get("headline", item.title)).strip(),
             body=str(s.get("body", "")).strip(),
             role=_normalize_role(s.get("role"), idx, total),
@@ -438,4 +461,7 @@ def generate_content(
         threads_text=str(data.get("threads_text", "")).strip()[:500],
         x_text=str(data.get("x_text", "")).strip()[:280],
         tiktok_caption=str(data.get("tiktok_caption", "")).strip(),
+        series_key=item.series_key,
+        series_label=item.series_label,
+        episode_number=item.episode_number,
     )

@@ -2,6 +2,7 @@
   "brand": {
     "name": "Licel",
     "handle": "@licel.coach",
+    "signature_term": "Paz en Casa",
     "language": "es",
     "niche": "coaching ontológico, PNL, equilibrio emocional, relaciones de pareja, familia y crianza consciente para adultos y empresarios",
     "tone": "cálido, sabio, sereno, cercano y profundo; con fe discreta y respetuosa (sin fanatismo); humano y concreto; cero clichés motivacionales ni tono agresivo de ventas"
@@ -22,6 +23,89 @@
         "url": "https://news.google.com/rss/search?q=estres+liderazgo+equilibrio+vida+trabajo&hl=es-419&gl=US&ceid=US:es-419"
       }
     ],
+    "series": [
+      {
+        "key": "conversaciones",
+        "label": "CONVERSACIONES",
+        "name": "Conversaciones que evitas",
+        "topics": [
+          "El silencio incómodo después de una pelea no cura nada: solo entierra el rencor",
+          "Cuando en casa todos hablan de pendientes pero nadie pregunta cómo estás",
+          "Por qué tu pareja se defiende antes de que termines la frase",
+          "La conversación sobre el dinero que postergas y que ya está enfriando tu matrimonio",
+          "Cómo pedir perdón sin agregar un «pero tú también» al final",
+          "Cuando tu hijo adolescente cierra la puerta: qué está intentando decirte sin palabras",
+          "No es falta de amor: es que llevan meses hablando solo como socios de logística",
+          "Tres preguntas de sobremesa que devuelven cercanía en menos de diez minutos",
+          "Por qué discutir por Whatsapp casi siempre empeora lo que en persona se resolvería",
+          "Cuando guardas un reclamo semanas y explotas por un vaso fuera de lugar",
+          "Cómo hablar con tu pareja cuando sientes que cargas todo el peso emocional de la casa",
+          "Escuchar sin preparar tu defensa: el hábito más raro y más sanador en pareja",
+          "Lo que pasa en tu matrimonio cuando ambos compiten por ver quién está más cansado",
+          "Cómo retomar una conversación difícil al día siguiente sin orgullo ni frialdad",
+          "Tu hijo no necesita un sermón de cuarenta minutos: necesita sentirse seguro para contarte",
+          "La diferencia entre hablar de lo que pasó y acusar a quien amas",
+          "Cuando la paz en casa se confunde con no tocar ningún tema incómodo",
+          "Cómo decir «me dolió» sin convertirlo en un ataque",
+          "Por qué el tono de voz pesa más que el argumento perfecto",
+          "Una conversación honesta a tiempo ahorra años de distancia silenciosa"
+        ]
+      },
+      {
+        "key": "cambia_frase",
+        "label": "PNL EN CASA",
+        "name": "Cambia esta frase",
+        "topics": [
+          "En vez de «tú nunca me escuchas», prueba nombrar lo que necesitas hoy",
+          "En vez de «no llores por eso», prueba validar lo que tu hijo siente antes de corregir",
+          "En vez de «siempre es lo mismo contigo», prueba hablar de este momento concreto",
+          "En vez de «no tengo tiempo», prueba decir «hoy mi prioridad es esto»",
+          "En vez de «yo puedo solo con todo», prueba pedir ayuda antes de quebrarte",
+          "En vez de «¿por qué me pasa esto a mí?», prueba «¿qué decisión me toca hoy?»",
+          "En vez de «no pasa nada», prueba decir «ahora estoy cansado, hablemos en una hora»",
+          "En vez de «tienes que entenderme», prueba «¿puedo contarte cómo lo viví yo?»",
+          "En vez de «estás exagerando», prueba «veo que esto te importa mucho, cuéntame»",
+          "En vez de «hago todo por ustedes y nadie lo valora», prueba pedir reconocimiento con calma",
+          "En vez de «deja el celular ya», prueba proponer quince minutos juntos sin pantallas",
+          "En vez de «no te preocupes», prueba «estoy aquí contigo mientras lo resolvemos»",
+          "En vez de «otra vez fallaste», prueba «¿qué aprendimos para que la próxima salga mejor?»",
+          "En vez de «tengo que ser fuerte siempre», prueba darte permiso de descansar sin culpa",
+          "En vez de «no me entiendes», prueba explicar qué gesto concreto te haría sentir apoyado",
+          "En vez de «así soy yo», prueba «hoy puedo responder distinto a como reaccionaba antes»",
+          "En vez de «todo depende de mí», prueba soltar lo que no está en tus manos",
+          "En vez de «¿por qué no haces caso?», prueba preguntar qué está dificultando el acuerdo",
+          "En vez de «mañana vemos», prueba cerrar un acuerdo pequeño y real hoy",
+          "En vez de «perdón por molestar», prueba expresar tu necesidad con dignidad y respeto"
+        ]
+      },
+      {
+        "key": "limites",
+        "label": "LÍMITES",
+        "name": "Límites sin culpa",
+        "topics": [
+          "Decir que sí para evitar un mal gesto hoy te cuesta tu paz de toda la semana",
+          "Poner un límite a un familiar querido no es falta de amor: es cuidar el vínculo",
+          "El agotamiento del empresario que resuelve crisis ajenas y posterga su propia salud",
+          "Por qué la culpa aparece justo cuando empiezas a respetarte",
+          "No puedes dar paz en casa si vives en guerra contigo mismo",
+          "Soltar la necesidad de quedar bien con todos es el principio de la madurez emocional",
+          "Cuando confundes servir con borrarte a ti mismo",
+          "Cómo decir «no puedo esta vez» sin inventar excusas largas",
+          "La diferencia entre acompañar a un adulto que amas y cargar sus consecuencias",
+          "Tu agenda llena de favores dice más de tu miedo al rechazo que de tu generosidad",
+          "Descansar sin pedir permiso: el límite que más cuesta a quienes sostienen a otros",
+          "Cuando te cuesta poner límites a tus hijos porque trabajas muchas horas fuera",
+          "Una fe serena también sabe decir no a lo que te roba la paz del hogar",
+          "Tres señales de que estás diciendo sí por compromiso y no por convicción",
+          "Respetar tu tiempo enseña a los tuyos a respetar el suyo",
+          "No eres egoísta por cuidar tu energía antes de cuidar a los demás",
+          "Cómo sostener un límite firme sin levantar la voz ni perder la ternura",
+          "Cuando intentas salvar a todos y terminas sin fuerzas para quienes viven bajo tu techo",
+          "Elegir tus batallas en casa: no todo merece tu energía ni tu enojo",
+          "Paz en Casa empieza el día que dejas de negociar tu bienestar por aprobación"
+        ]
+      }
+    ],
     "pillars": [
       "Las 3 conversaciones que evitas en casa y que están drenando tu paz",
       "Cuando por fuera todo se ve exitoso, pero por dentro cargas demasiado",
@@ -32,42 +116,17 @@
       "Por qué tu lenguaje interno define cómo tratas a las personas que amas",
       "El descanso no es un premio cuando terminas todo: es una decisión de respeto",
       "Cómo poner límites con amor a tu familia sin cargar culpa",
-      "Lo que aprendí guiando salas llenas de adultos: todos buscan ser vistos",
-      "Cómo transformar una discusión repetida en un acuerdo real",
-      "Fe serena en tiempos difíciles: hacer tu parte y dejar de pelear con lo que no controlas",
-      "La diferencia entre resolverle la vida a tu hijo y acompañarlo a crecer",
-      "Cuando llegas a casa en cuerpo presente pero con la cabeza en el trabajo",
-      "Tres frases cotidianas que enfrían una relación sin darte cuenta",
-      "Cómo pedir lo que necesitas en pareja sin sonar a reclamo",
-      "El cansancio emocional que no se quita durmiendo un fin de semana",
-      "Por qué te cuesta tanto decir que no a quienes más quieres",
-      "Cómo sostener a tu familia sin olvidarte de ti en el intento",
-      "Antes de corregir la conducta de un niño, mira la emoción que está cuidando",
-      "Cuando el silencio en pareja deja de ser calma y se vuelve distancia",
-      "A veces no necesitas más consejos: necesitas una pregunta honesta",
-      "Cómo dejar de cargar problemas que no te corresponde resolver",
-      "La culpa silenciosa de los padres que trabajan mucho",
-      "De reaccionar en automático a responder con serenidad: un ejercicio simple de PNL",
-      "Lo que tu hijo aprende más de cómo manejas tu calma que de tus discursos",
-      "Cómo perdonar sin minimizar el daño que sentiste",
-      "Por qué el perfeccionismo te quita presencia con las personas que importan",
-      "Tres señales de que estás tomando decisiones desde el miedo y no desde la paz",
-      "Cómo tener una conversación difícil con tu pareja sin que termine en pelea",
-      "Cuando Dios guarda silencio, no siempre es ausencia: a veces es pausa para escuchar",
-      "La paz del hogar empieza por bajar el volumen de tu propia exigencia",
-      "No confundas estar ocupado con estar construyendo una vida que te guste",
-      "Qué hacer en los primeros 30 segundos después de sentir rabia o frustración",
-      "Cómo reconstruir la confianza en casa con gestos pequeños y constantes",
-      "A cualquier edad puedes cambiar la forma en que hablas contigo y con los tuyos"
+      "Lo que aprendí guiando salas llenas de adultos: todos buscan ser vistos"
     ]
   },
   "content": {
     "slides": 5,
     "include_source": false,
-    "cta_soft": "Guarda esta publicación para volver a ella cuando necesites pausa."
+    "cta_soft": "Guarda esta publicación para volver a ella cuando necesites Paz en Casa."
   },
   "visual": {
     "theme": "warm-editorial",
+    "alternate_cover_styles": true,
     "width": 1080,
     "height": 1350,
     "colors": {
@@ -98,7 +157,8 @@
     },
     "facebook": {
       "enabled": true,
-      "page_name": "Licel Terreros"
+      "page_name": "Licel Terreros",
+      "publish_story": true
     },
     "threads": {
       "enabled": true,

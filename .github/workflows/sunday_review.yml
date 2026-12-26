@@ -37,6 +37,6 @@ jobs:
         run: |
           git config user.name "content-factory-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add learnings.json reports/
-          git commit -m "sunday: actualizar learnings.json y reporte semanal [skip ci]" || exit 0
+          git add learnings.json reports/ queue.json
+          git commit -m "sunday: actualizar learnings.json, reporte y ganador reempaquetado [skip ci]" || exit 0
           git push

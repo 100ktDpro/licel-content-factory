@@ -1,16 +1,17 @@
-"""Sunday Routine: pull real Instagram metrics, rank winners, and update learnings.json."""
+"""Sunday Routine: pull real Instagram metrics, test series/cover styles, update learnings.json, and repackage #1 winner."""
 
 from __future__ import annotations
 
 import json
 import os
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 import requests
 
-from src.model import _call_gemini
+from src.model import _call_gemini, _load_taste_guide
 
 ROOT = Path(__file__).resolve().parent.parent
 GRAPH_BASE = "https://graph.facebook.com/v21.0"
@@ -21,7 +22,7 @@ def _fetch_recent_media(ig_user_id: str, access_token: str, days: int = 14) -> l
         f"{GRAPH_BASE}/{ig_user_id}/media",
         params={
             "fields": "id,caption,media_type,timestamp,like_count,comments_count,permalink",
-            "limit": 35,
+            "limit": 40,
             "access_token": access_token,
         },
         timeout=30,
@@ -64,6 +65,29 @@ def _fetch_optional_insights(media_id: str, access_token: str) -> dict[str, int]
         return {}
 
 
+def _load_history_index() -> dict[str, dict[str, Any]]:
+    """Map Instagram media_id -> history metadata (series_key, cover_style, framework)."""
+    history_path = ROOT / "history.json"
+    if not history_path.exists():
+        return {}
+    try:
+        entries = json.loads(history_path.read_text(encoding="utf-8")).get("published", [])
+    except Exception:
+        return {}
+
+    index: dict[str, dict[str, Any]] = {}
+    for entry in entries:
+        for res in entry.get("results", []):
+            mid = res.get("id")
+            if mid and str(res.get("platform", "")).startswith("instagram"):
+                index[str(mid)] = {
+                    "series_key": entry.get("series_key") or "general",
+                    "cover_style": entry.get("cover_style") or "photo_dark",
+                    "framework": entry.get("framework") or "general",
+                }
+    return index
+
+
 def _score_post(post: dict[str, Any]) -> int:
     likes = int(post.get("like_count", 0))
     comments = int(post.get("comments_count", 0))
@@ -72,7 +96,100 @@ def _score_post(post: dict[str, Any]) -> int:
     return likes + comments * 3 + saved * 4 + shares * 5
 
 
-def _distill_learnings(ranked: list[dict[str, Any]]) -> dict[str, Any]:
+def _aggregate_tests(ranked: list[dict[str, Any]]) -> dict[str, dict[str, dict[str, Any]]]:
+    """Compute average score by series_key and cover_style (How to test your posts)."""
+    by_series: dict[str, list[int]] = defaultdict(list)
+    by_cover: dict[str, list[int]] = defaultdict(list)
+    for p in ranked:
+        by_series[str(p.get("series_key") or "general")].append(int(p["score"]))
+        by_cover[str(p.get("cover_style") or "photo_dark")].append(int(p["score"]))
+
+    def summarize(groups: dict[str, list[int]]) -> dict[str, dict[str, Any]]:
+        out: dict[str, dict[str, Any]] = {}
+        for k, scores in sorted(groups.items(), key=lambda kv: sum(kv[1]) / max(1, len(kv[1])), reverse=True):
+            out[k] = {"count": len(scores), "avg_score": round(sum(scores) / max(1, len(scores)), 2)}
+        return out
+
+    return {"by_series": summarize(by_series), "by_cover_style": summarize(by_cover)}
+
+
+def _repackage_winner_to_queue(winner: dict[str, Any]) -> bool:
+    """Scale what works: repackage the #1 weekly winner into a fresh 5-slide carousel in queue.json."""
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key or not winner or int(winner.get("score", 0)) <= 0:
+        return False
+
+    queue_path = ROOT / "queue.json"
+    existing: list[dict[str, Any]] = []
+    if queue_path.exists():
+        try:
+            existing = json.loads(queue_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing = []
+
+    repack_id = f"repack_{winner.get('id', 'winner')}"
+    if any(item.get("topic_id") == repack_id for item in existing):
+        print("[sunday] El ganador semanal ya estaba reempaquetado en queue.json.")
+        return False
+
+    taste_guide = _load_taste_guide()
+    preferred = os.getenv("GEMINI_MODEL", "gemini-flash-latest").strip() or "gemini-flash-latest"
+    prompt = f"""Eres la directora editorial de Licel (@licel.coach, concepto propio «Paz en Casa»).
+La publicación #1 más exitosa de esta semana fue:
+- Titular/inicio: {winner.get('headline')}
+- Puntaje: {winner.get('score')} (likes={winner.get('like_count')}, comentarios={winner.get('comments_count')})
+
+Aplica la regla "Repackage, Don't Just Repurpose": toma esta MISMA idea ganadora y créale un carrusel NUEVO de 5 tarjetas desde un ángulo fresco (por ejemplo, contraste «En vez de... / Prueba...» en PNL o «3 señales silenciosas»). No repitas las mismas frases literales.
+
+Guía de gusto:
+{taste_guide}
+
+Devuelve ÚNICAMENTE un JSON estricto con esta estructura:
+{{
+  "slides": [
+    {{"role": "cover", "tag": "PAZ EN CASA · REMIX", "headline": "Titular nuevo con filo (máx 11 palabras)", "body": "Subtítulo breve (máx 18 palabras)"}},
+    {{"role": "body", "tag": "ETIQUETA", "headline": "...", "body": "..."}},
+    {{"role": "body", "tag": "ETIQUETA", "headline": "...", "body": "..."}},
+    {{"role": "body", "tag": "ETIQUETA", "headline": "...", "body": "..."}},
+    {{"role": "close", "tag": "PAZ EN CASA", "headline": "Pregunta o frase final memorable", "body": "Guarda esta publicación para volver cuando necesites Paz en Casa."}}
+  ],
+  "instagram_caption": "Caption cálido de 4-5 líneas + pregunta + 3 hashtags sobrios.",
+  "threads_text": "Post conversacional breve (máx 380 caracteres).",
+  "x_text": "Idea memorable (máx 240 caracteres).",
+  "tiktok_caption": "Descripción breve + 3 hashtags."
+}}
+"""
+    try:
+        data, used = _call_gemini(prompt, api_key, preferred)
+        slides = data.get("slides", [])
+        if not isinstance(slides, list) or len(slides) < 3:
+            return False
+        existing.append(
+            {
+                "topic_id": repack_id,
+                "topic_title": str(slides[0].get("headline", winner.get("headline", ""))),
+                "framework": "repackage_winner",
+                "series_key": winner.get("series_key") or "repackage",
+                "series_label": "PAZ EN CASA",
+                "episode_number": 0,
+                "source": "Reempaquetado del ganador semanal",
+                "source_url": "",
+                "slides": slides,
+                "instagram_caption": str(data.get("instagram_caption", "")).strip(),
+                "threads_text": str(data.get("threads_text", "")).strip()[:500],
+                "x_text": str(data.get("x_text", "")).strip()[:280],
+                "tiktok_caption": str(data.get("tiktok_caption", "")).strip(),
+            }
+        )
+        queue_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"[sunday] Ganador semanal reempaquetado en queue.json con IA ({used}).")
+        return True
+    except Exception as exc:
+        print(f"[sunday] Aviso: no se pudo reempaquetar ganador ({exc}).")
+        return False
+
+
+def _distill_learnings(ranked: list[dict[str, Any]], tests: dict[str, Any]) -> dict[str, Any]:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     preferred = os.getenv("GEMINI_MODEL", "gemini-flash-latest").strip() or "gemini-flash-latest"
     now_iso = datetime.now(timezone.utc).isoformat()
@@ -84,39 +201,37 @@ def _distill_learnings(ranked: list[dict[str, Any]]) -> dict[str, Any]:
         return {
             "updated_at": now_iso,
             "posts_analyzed": len(ranked),
+            "tests": tests,
             "top_hooks": [p["headline"] for p in top_posts[:3] if p.get("headline")],
             "winning_topics": ["pareja y escucha sin ego", "padres ocupados y presencia", "límites sin culpa"],
             "avoid": ["titulares genéricos o abstractos"],
-            "weekly_note": "Mantener ganchos concretos de espejo emocional y preguntas directas al final.",
+            "weekly_note": "Mantener ganchos concretos de espejo emocional y el sello Paz en Casa.",
         }
 
     summary_payload = {
+        "tests_by_series_and_cover": tests,
         "top_posts": [
             {
                 "headline": p["headline"],
+                "series": p.get("series_key"),
+                "cover_style": p.get("cover_style"),
                 "score": p["score"],
                 "likes": p.get("like_count", 0),
                 "comments": p.get("comments_count", 0),
                 "saved": p.get("insights", {}).get("saved", 0),
                 "shares": p.get("insights", {}).get("shares", 0),
-                "media_type": p.get("media_type"),
             }
             for p in top_posts
         ],
         "lower_posts": [
-            {
-                "headline": p["headline"],
-                "score": p["score"],
-                "likes": p.get("like_count", 0),
-                "comments": p.get("comments_count", 0),
-            }
+            {"headline": p["headline"], "score": p["score"]}
             for p in bottom_posts
         ],
     }
 
-    prompt = f"""Eres estratega editorial analizando los resultados reales de @licel.coach (coaching ontológico, PNL, pareja, familia y paz mental).
+    prompt = f"""Eres estratega editorial analizando los resultados reales de @licel.coach (concepto propio «Paz en Casa»).
 
-Datos de los últimos días en Instagram:
+Datos reales de los últimos días en Instagram:
 {json.dumps(summary_payload, ensure_ascii=False, indent=2)}
 
 Devuelve ÚNICAMENTE un JSON estricto con esta estructura:
@@ -132,12 +247,14 @@ Devuelve ÚNICAMENTE un JSON estricto con esta estructura:
         print(f"[sunday] Aprendizajes destilados con IA ({used}).")
         parsed["updated_at"] = now_iso
         parsed["posts_analyzed"] = len(ranked)
+        parsed["tests"] = tests
         return parsed
     except Exception as exc:
         print(f"[sunday] Aviso: fallo IA al resumir ({exc}); guardando resumen directo.")
         return {
             "updated_at": now_iso,
             "posts_analyzed": len(ranked),
+            "tests": tests,
             "top_hooks": [p["headline"] for p in top_posts[:3] if p.get("headline")],
             "winning_topics": ["pareja y escucha sin ego", "padres ocupados y presencia", "límites sin culpa"],
             "avoid": ["titulares genéricos o abstractos"],
@@ -145,7 +262,12 @@ Devuelve ÚNICAMENTE un JSON estricto con esta estructura:
         }
 
 
-def _write_markdown_report(ranked: list[dict[str, Any]], learnings: dict[str, Any]) -> Path:
+def _write_markdown_report(
+    ranked: list[dict[str, Any]],
+    tests: dict[str, Any],
+    learnings: dict[str, Any],
+    repackaged: bool,
+) -> Path:
     report_path = ROOT / "reports" / "weekly_report.md"
     report_path.parent.mkdir(parents=True, exist_ok=True)
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -154,21 +276,28 @@ def _write_markdown_report(ranked: list[dict[str, Any]], learnings: dict[str, An
         f"# Reporte Semanal — `@licel.coach` ({date_str})",
         "",
         f"- **Publicaciones analizadas (últimos 14 días):** {len(ranked)}",
+        f"- **Ganador reempaquetado en `queue.json`:** {'Sí' if repackaged else 'No'}",
         f"- **Nota editorial para la próxima semana:** {learnings.get('weekly_note', '')}",
         "",
         "## Top 5 publicaciones",
         "",
-        "| # | Titular / Inicio | Tipo | Likes | Comentarios | Guardados | Compartidos | Puntaje |",
-        "| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |",
+        "| # | Titular / Inicio | Serie | Portada | Likes | Com. | Guard. | Puntaje |",
+        "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: |",
     ]
 
     for idx, p in enumerate(ranked[:5], start=1):
         ins = p.get("insights", {})
-        hl = p["headline"].replace("|", " ")[:68]
+        hl = p["headline"].replace("|", " ")[:58]
         lines.append(
-            f"| {idx} | {hl} | {p.get('media_type', '')} | {p.get('like_count', 0)} | "
-            f"{p.get('comments_count', 0)} | {ins.get('saved', 0)} | {ins.get('shares', 0)} | **{p['score']}** |"
+            f"| {idx} | {hl} | {p.get('series_key', '-')} | {p.get('cover_style', '-')} | "
+            f"{p.get('like_count', 0)} | {p.get('comments_count', 0)} | {ins.get('saved', 0)} | **{p['score']}** |"
         )
+
+    lines.extend(["", "## Testeo por Serie y Estilo de Portada", "", "| Categoría | Publicaciones | Puntaje promedio |", "| :--- | ---: | ---: |"])
+    for key, stats in tests.get("by_series", {}).items():
+        lines.append(f"| Serie: `{key}` | {stats['count']} | {stats['avg_score']} |")
+    for key, stats in tests.get("by_cover_style", {}).items():
+        lines.append(f"| Portada: `{key}` | {stats['count']} | {stats['avg_score']} |")
 
     lines.extend(["", "## Patrones ganadores (`learnings.json`)", ""])
     for h in learnings.get("top_hooks", []):
@@ -193,30 +322,38 @@ def main() -> int:
     print("[sunday] Consultando publicaciones recientes de @licel.coach...")
     recent = _fetch_recent_media(ig_user_id, access_token, days=14)
     print(f"[sunday] Encontradas {len(recent)} publicaciones.")
+    hist_index = _load_history_index()
 
     enriched: list[dict[str, Any]] = []
     for item in recent:
         caption = str(item.get("caption", "")).strip()
         first_line = caption.splitlines()[0].strip() if caption else "(sin texto)"
-        insights = _fetch_optional_insights(str(item.get("id", "")), access_token)
+        mid = str(item.get("id", ""))
+        meta = hist_index.get(mid, {})
+        insights = _fetch_optional_insights(mid, access_token)
         row = {
-            "id": item.get("id"),
+            "id": mid,
             "headline": first_line[:110],
             "media_type": item.get("media_type"),
             "timestamp": item.get("timestamp"),
             "like_count": int(item.get("like_count", 0)),
             "comments_count": int(item.get("comments_count", 0)),
+            "series_key": meta.get("series_key", "general"),
+            "cover_style": meta.get("cover_style", "photo_dark"),
+            "framework": meta.get("framework", "general"),
             "insights": insights,
         }
         row["score"] = _score_post(row)
         enriched.append(row)
 
     enriched.sort(key=lambda x: x["score"], reverse=True)
-    learnings = _distill_learnings(enriched)
+    tests = _aggregate_tests(enriched)
+    learnings = _distill_learnings(enriched, tests)
+    repackaged = _repackage_winner_to_queue(enriched[0]) if enriched else False
 
     learnings_path = ROOT / "learnings.json"
     learnings_path.write_text(json.dumps(learnings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    report_path = _write_markdown_report(enriched, learnings)
+    report_path = _write_markdown_report(enriched, tests, learnings, repackaged)
 
     print(f"[sunday] Guardado {learnings_path.relative_to(ROOT)} y {report_path.relative_to(ROOT)}.")
     return 0

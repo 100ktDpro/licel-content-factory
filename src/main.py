@@ -71,6 +71,9 @@ def _pop_queued_pack(queue_path: Path) -> ContentPack | None:
         threads_text=str(raw.get("threads_text", "")).strip()[:500],
         x_text=str(raw.get("x_text", "")).strip()[:280],
         tiktok_caption=str(raw.get("tiktok_caption", "")).strip(),
+        series_key=str(raw.get("series_key", "")),
+        series_label=str(raw.get("series_label", "")),
+        episode_number=int(raw.get("episode_number", 0) or 0),
     )
 
 
@@ -132,13 +135,26 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
 
     print("3/3 Renderizando tarjetas minimalistas...")
     history_for_photos = load_history(history_path)
+    published_so_far = len(history_for_photos.get("published", []))
     used_photo_ids = {
         str(entry["photo_id"])
         for entry in history_for_photos.get("published", [])
         if entry.get("photo_id") is not None
     }
     cover_image, photo_id = fetch_cover_image(pack.topic_title, used_photo_ids=used_photo_ids)
-    rendered_paths = render_pack(pack, config, media_dir, cover_image=cover_image)
+
+    # Pattern interrupt: alternate dark photo cover <-> clean editorial cream cover on the grid.
+    alternate_covers = bool(config.get("visual", {}).get("alternate_cover_styles", True))
+    use_cream_cover = alternate_covers and (published_so_far % 2 == 1)
+    cover_style = "editorial_cream" if use_cream_cover else ("photo_dark" if cover_image is not None else "editorial_cream")
+    print(f"    Estilo de portada: {cover_style}")
+
+    rendered_paths = render_pack(
+        pack,
+        config,
+        media_dir,
+        cover_image=None if use_cream_cover else cover_image,
+    )
     rel_files = [p.resolve().relative_to(ROOT.resolve()).as_posix() for p in rendered_paths]
     for p in rel_files:
         print(f"    Generado: {p}")
@@ -226,6 +242,9 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         "topic_id": pack.topic_id,
         "topic_title": pack.topic_title,
         "framework": pack.framework,
+        "series_key": pack.series_key,
+        "episode_number": pack.episode_number,
+        "cover_style": cover_style,
         "photo_id": photo_id,
         "source": pack.source_name,
         "source_url": pack.source_url,
@@ -389,6 +408,10 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
             {
                 "id": pending.get("topic_id"),
                 "title": pending.get("topic_title"),
+                "framework": pending.get("framework"),
+                "series_key": pending.get("series_key"),
+                "episode_number": pending.get("episode_number"),
+                "cover_style": pending.get("cover_style"),
                 "photo_id": pending.get("photo_id"),
                 "source": pending.get("source"),
                 "url": pending.get("source_url"),
