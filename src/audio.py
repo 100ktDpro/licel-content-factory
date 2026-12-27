@@ -1,84 +1,186 @@
-"""Dynamic royalty-free background audio with non-repeating rotation.
+"""Dynamic royalty-free background music: Jamendo API -> Freesound CC0 -> custom MP3 -> synthesized piano.
 
-- If custom .mp3/.m4a/.wav tracks exist in assets/music/, rotates through them in order
-  without repeating consecutive posts.
-- Otherwise, synthesizes 6 distinct warm piano-arpeggio + soft pad moods (100% copyright-free).
+Tracks used audio IDs via history.json so songs never repeat consecutively.
 """
 
 from __future__ import annotations
 
 import math
+import os
+import random
 import struct
 import wave
 from pathlib import Path
+from typing import Any
+
+import requests
 
 SAMPLE_RATE = 44100
+JAMENDO_TRACKS_URL = "https://api.jamendo.com/v3.0/tracks/"
+FREESOUND_SEARCH_URL = "https://freesound.org/apiv2/search/text/"
 
-# Six distinct musical moods: (name, tempo_bpm, chords_hz)
+# Calm, warm instrumental tags suited to Licel's coaching & Paz en Casa brand.
+JAMENDO_TAG_ROTATION = [
+    "piano",
+    "acoustic",
+    "ambient",
+    "chillout",
+    "relaxation",
+    "classical",
+]
+
+FREESOUND_QUERIES = [
+    "calm piano music",
+    "warm acoustic guitar melody",
+    "soft ambient peaceful music",
+    "gentle lo-fi chill loop",
+]
+
+# Six distinct musical moods for offline fallback: (name, tempo_bpm, chords_hz)
 MOODS: list[tuple[str, float, list[list[float]]]] = [
     (
         "piano_amanecer",
         78.0,
         [
-            [261.63, 329.63, 392.00, 523.25],  # C
-            [220.00, 261.63, 329.63, 440.00],  # Am
-            [174.61, 220.00, 261.63, 349.23],  # F
-            [196.00, 246.94, 293.66, 392.00],  # G
+            [261.63, 329.63, 392.00, 523.25],
+            [220.00, 261.63, 329.63, 440.00],
+            [174.61, 220.00, 261.63, 349.23],
+            [196.00, 246.94, 293.66, 392.00],
         ],
     ),
     (
         "brisa_tarde",
         84.0,
         [
-            [293.66, 369.99, 440.00, 587.33],  # D
-            [246.94, 293.66, 369.99, 493.88],  # Bm
-            [196.00, 246.94, 293.66, 392.00],  # G
-            [220.00, 277.18, 329.63, 440.00],  # A
+            [293.66, 369.99, 440.00, 587.33],
+            [246.94, 293.66, 369.99, 493.88],
+            [196.00, 246.94, 329.63, 392.00],
+            [220.00, 277.18, 329.63, 440.00],
         ],
     ),
     (
         "calma_hogar",
         72.0,
         [
-            [196.00, 246.94, 293.66, 392.00],  # G
-            [164.81, 196.00, 246.94, 329.63],  # Em
-            [261.63, 329.63, 392.00, 493.88],  # Cmaj7
-            [293.66, 369.99, 440.00, 587.33],  # D
+            [196.00, 246.94, 293.66, 392.00],
+            [164.81, 196.00, 246.94, 329.63],
+            [261.63, 329.63, 392.00, 493.88],
+            [293.66, 369.99, 440.00, 587.33],
         ],
     ),
     (
         "luz_serena",
         88.0,
         [
-            [220.00, 277.18, 329.63, 440.00],  # A
-            [185.00, 220.00, 277.18, 369.99],  # F#m
-            [293.66, 369.99, 440.00, 554.37],  # Dmaj7
-            [164.81, 207.65, 246.94, 329.63],  # E
+            [220.00, 277.18, 329.63, 440.00],
+            [185.00, 220.00, 277.18, 369.99],
+            [293.66, 369.99, 440.00, 554.37],
+            [164.81, 207.65, 246.94, 329.63],
         ],
     ),
     (
         "reflexion_suave",
         68.0,
         [
-            [174.61, 220.00, 261.63, 329.63],  # Fmaj7
-            [261.63, 329.63, 392.00, 493.88],  # Cmaj7
-            [293.66, 349.23, 440.00, 523.25],  # Dm7
-            [196.00, 246.94, 293.66, 392.00],  # G
+            [174.61, 220.00, 261.63, 329.63],
+            [261.63, 329.63, 392.00, 493.88],
+            [293.66, 349.23, 440.00, 523.25],
+            [196.00, 246.94, 293.66, 392.00],
         ],
     ),
     (
         "pausa_noche",
         74.0,
         [
-            [164.81, 196.00, 246.94, 293.66],  # Em7
-            [261.63, 329.63, 392.00, 493.88],  # Cmaj7
-            [196.00, 246.94, 293.66, 369.99],  # Gmaj7
-            [293.66, 369.99, 440.00, 587.33],  # D
+            [164.81, 196.00, 246.94, 293.66],
+            [261.63, 329.63, 392.00, 493.88],
+            [293.66, 369.99, 440.00, 587.33],
+            [196.00, 246.94, 293.66, 369.99],
         ],
     ),
 ]
 
 ARPEGGIO_PATTERN = [0, 1, 2, 3, 2, 1, 3, 2]
+
+
+def _fetch_jamendo(
+    client_id: str,
+    output_dir: Path,
+    rotation_index: int,
+    used_ids: set[str],
+) -> tuple[Path | None, str | None]:
+    tag = JAMENDO_TAG_ROTATION[rotation_index % len(JAMENDO_TAG_ROTATION)]
+    resp = requests.get(
+        JAMENDO_TRACKS_URL,
+        params={
+            "client_id": client_id,
+            "format": "json",
+            "limit": 25,
+            "tags": tag,
+            "vocalinstrumental": "instrumental",
+            "audioformat": "mp32",
+            "order": "popularity_week",
+        },
+        timeout=20,
+    )
+    resp.raise_for_status()
+    tracks: list[dict[str, Any]] = resp.json().get("results", [])
+    valid = [t for t in tracks if t.get("audio") and int(t.get("duration", 0)) >= 35]
+    if not valid:
+        return None, None
+
+    fresh = [t for t in valid if f"jamendo:{t.get('id')}" not in used_ids] or valid
+    chosen = random.choice(fresh[:10])
+    track_id = f"jamendo:{chosen.get('id')}"
+    audio_url = str(chosen.get("audio"))
+    title = str(chosen.get("name", ""))
+    artist = str(chosen.get("artist_name", ""))
+
+    mp3_resp = requests.get(audio_url, timeout=30)
+    mp3_resp.raise_for_status()
+    out_mp3 = output_dir / f"_temp_jamendo_{chosen.get('id')}.mp3"
+    out_mp3.parent.mkdir(parents=True, exist_ok=True)
+    out_mp3.write_bytes(mp3_resp.content)
+    print(f"[audio] Pista real Jamendo ({tag}): '{title}' - {artist} ({track_id})")
+    return out_mp3, track_id
+
+
+def _fetch_freesound(
+    api_key: str,
+    output_dir: Path,
+    rotation_index: int,
+    used_ids: set[str],
+) -> tuple[Path | None, str | None]:
+    query = FREESOUND_QUERIES[rotation_index % len(FREESOUND_QUERIES)]
+    resp = requests.get(
+        FREESOUND_SEARCH_URL,
+        params={
+            "query": query,
+            "filter": 'license:"Creative Commons 0" duration:[30 TO 300]',
+            "fields": "id,name,previews,duration",
+            "page_size": 15,
+            "token": api_key,
+        },
+        timeout=20,
+    )
+    resp.raise_for_status()
+    results: list[dict[str, Any]] = resp.json().get("results", [])
+    valid = [r for r in results if r.get("previews", {}).get("preview-hq-mp3")]
+    if not valid:
+        return None, None
+
+    fresh = [r for r in valid if f"freesound:{r.get('id')}" not in used_ids] or valid
+    chosen = random.choice(fresh[:8])
+    sound_id = f"freesound:{chosen.get('id')}"
+    mp3_url = str(chosen["previews"]["preview-hq-mp3"])
+
+    mp3_resp = requests.get(mp3_url, timeout=30)
+    mp3_resp.raise_for_status()
+    out_mp3 = output_dir / f"_temp_freesound_{chosen.get('id')}.mp3"
+    out_mp3.parent.mkdir(parents=True, exist_ok=True)
+    out_mp3.write_bytes(mp3_resp.content)
+    print(f"[audio] Pista CC0 Freesound: '{chosen.get('name')}' ({sound_id})")
+    return out_mp3, sound_id
 
 
 def _synthesize_piano_arpeggio_wav(
@@ -89,7 +191,7 @@ def _synthesize_piano_arpeggio_wav(
 ) -> Path:
     total_samples = int(SAMPLE_RATE * duration_s)
     beat_s = 60.0 / tempo_bpm
-    step_s = beat_s * 0.5  # eighth-note gentle arpeggio
+    step_s = beat_s * 0.5
     chord_s = step_s * len(ARPEGGIO_PATTERN)
     fade_in = int(SAMPLE_RATE * 0.9)
     fade_out = int(SAMPLE_RATE * 1.6)
@@ -106,14 +208,12 @@ def _synthesize_piano_arpeggio_wav(
             chord_idx = int(t // chord_s) % len(chords)
             freqs = chords[chord_idx]
 
-            # 1) Soft warm bass pad (very gentle foundation)
             root = freqs[0] * 0.5
             pad = (
                 math.sin(2.0 * math.pi * root * t) * 0.35
                 + math.sin(2.0 * math.pi * freqs[1] * 0.5 * t) * 0.16
             ) * (0.85 + 0.15 * math.sin(2.0 * math.pi * 0.25 * t))
 
-            # 2) Soft felt-piano arpeggio note with natural exponential decay
             step_idx = int(t // step_s)
             note_age = t - step_idx * step_s
             note_freq = freqs[ARPEGGIO_PATTERN[step_idx % len(ARPEGGIO_PATTERN)]]
@@ -125,7 +225,6 @@ def _synthesize_piano_arpeggio_wav(
                 + math.sin(2.0 * math.pi * (note_freq * 3.0) * t) * 0.05 * math.exp(-9.0 * note_age)
             ) * attack * decay
 
-            # 3) Subtle melody accent on bar downbeat
             bar_age = t % chord_s
             top_note = freqs[-1] * 2.0
             shimmer = (
@@ -155,8 +254,32 @@ def get_background_audio(
     output_dir: Path,
     duration_s: float = 32.0,
     rotation_index: int = 0,
-) -> Path:
-    """Rotate custom tracks from assets/music without repeating, or synthesize 6 varied moods."""
+    used_audio_ids: set[str] | None = None,
+) -> tuple[Path, str | None, bool]:
+    """Return (audio_path, audio_id, is_temp_file).
+
+    Priority: Jamendo API -> Freesound CC0 API -> custom assets/music/ -> synthesized piano.
+    """
+    used = {str(x) for x in (used_audio_ids or set())}
+
+    jamendo_id = os.getenv("JAMENDO_CLIENT_ID", "").strip()
+    if jamendo_id:
+        try:
+            path, aid = _fetch_jamendo(jamendo_id, output_dir, rotation_index, used)
+            if path is not None:
+                return path, aid, True
+        except Exception as exc:
+            print(f"[audio] Aviso Jamendo ({exc}); probando siguiente fuente.")
+
+    freesound_key = os.getenv("FREESOUND_API_KEY", "").strip()
+    if freesound_key:
+        try:
+            path, aid = _fetch_freesound(freesound_key, output_dir, rotation_index, used)
+            if path is not None:
+                return path, aid, True
+        except Exception as exc:
+            print(f"[audio] Aviso Freesound ({exc}); probando siguiente fuente.")
+
     custom_tracks: list[Path] = []
     if assets_dir.exists():
         custom_tracks = sorted(
@@ -166,10 +289,10 @@ def get_background_audio(
     if custom_tracks:
         chosen = custom_tracks[rotation_index % len(custom_tracks)]
         print(f"[audio] Usando pista personalizada ({rotation_index % len(custom_tracks) + 1}/{len(custom_tracks)}): {chosen.name}")
-        return chosen
+        return chosen, f"local:{chosen.name}", False
 
     name, bpm, chords = MOODS[rotation_index % len(MOODS)]
     out_wav = output_dir / f"_ambient_{name}.wav"
     _synthesize_piano_arpeggio_wav(out_wav, chords, tempo_bpm=bpm, duration_s=duration_s)
     print(f"[audio] Melodía piano/ambiente generada: {name} ({bpm:.0f} BPM, {duration_s:.0f}s)")
-    return out_wav
+    return out_wav, f"synth:{name}", True

@@ -197,17 +197,24 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         and reels_today < int(ig_cfg.get("reel_max_per_day", 1))
     )
 
+    audio_id: str | None = None
     if (want_video_carousel or want_story_video or want_reel) and ffmpeg_available():
         temp_audio: Path | None = None
         try:
             audio_rotation_idx = len(history_for_photos.get("published", []))
-            audio_path = get_background_audio(
+            used_audio_ids = {
+                str(entry["audio_id"])
+                for entry in history_for_photos.get("published", [])
+                if entry.get("audio_id") is not None
+            }
+            audio_path, audio_id, is_temp = get_background_audio(
                 assets_music_dir,
                 media_dir,
                 duration_s=32.0,
                 rotation_index=audio_rotation_idx,
+                used_audio_ids=used_audio_ids,
             )
-            if audio_path.name.startswith("_ambient_"):
+            if is_temp:
                 temp_audio = audio_path
 
             if want_video_carousel:
@@ -246,6 +253,7 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         "episode_number": pack.episode_number,
         "cover_style": cover_style,
         "photo_id": photo_id,
+        "audio_id": audio_id,
         "source": pack.source_name,
         "source_url": pack.source_url,
         "files": rel_files,
@@ -425,6 +433,7 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
                 "episode_number": pending.get("episode_number"),
                 "cover_style": pending.get("cover_style"),
                 "photo_id": pending.get("photo_id"),
+                "audio_id": pending.get("audio_id"),
                 "source": pending.get("source"),
                 "url": pending.get("source_url"),
                 "published_at": datetime.now(timezone.utc).isoformat(),
