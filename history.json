@@ -1103,6 +1103,46 @@
           "id": "18132615574925354"
         }
       ]
+    },
+    {
+      "id": "3d8b0dd285e8c91c",
+      "title": "En vez de «siempre es lo mismo contigo», prueba hablar de este momento concreto",
+      "framework": "antes_despues_pnl",
+      "series_key": "cambia_frase",
+      "episode_number": 3,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:o4WVRtZi_iE",
+      "audio_id": "jamendo:2235126",
+      "source": "Serie: Cambia esta frase",
+      "url": "",
+      "published_at": "2026-12-27T22:07:32.801825+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "17904189267398952"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18128758246726509"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1819124273008320"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1895680841627103"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "17934943125434213"
+        }
+      ]
     }
   ]
 }
