@@ -1063,6 +1063,46 @@
           "id": "17971703832215402"
         }
       ]
+    },
+    {
+      "id": "0fe8436056510089",
+      "title": "Cuando en casa todos hablan de pendientes pero nadie pregunta cómo estás",
+      "framework": "escena_real",
+      "series_key": "conversaciones",
+      "episode_number": 2,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:HHqs_5BE_bU",
+      "audio_id": "local:aqui_entrenas.mp3",
+      "source": "Serie: Conversaciones que evitas",
+      "url": "",
+      "published_at": "2026-12-27T18:07:31.716026+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18118136858618675"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18122329721085212"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1818959439691470"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "2062545861093747"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18132615574925354"
+        }
+      ]
     }
   ]
 }
