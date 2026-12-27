@@ -19,14 +19,14 @@ SAMPLE_RATE = 44100
 JAMENDO_TRACKS_URL = "https://api.jamendo.com/v3.0/tracks/"
 FREESOUND_SEARCH_URL = "https://freesound.org/apiv2/search/text/"
 
-# Calm, warm instrumental tags suited to Licel's coaching & Paz en Casa brand.
+# Warm lo-fi & modern chill instrumental tags suited to Licel's Paz en Casa editorial brand.
 JAMENDO_TAG_ROTATION = [
-    "piano",
-    "acoustic",
-    "ambient",
+    "lofi",
     "chillout",
-    "relaxation",
-    "classical",
+    "lofi+piano",
+    "acoustic",
+    "lofi+chill",
+    "ambient",
 ]
 
 FREESOUND_QUERIES = [
