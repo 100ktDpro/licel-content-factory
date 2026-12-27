@@ -258,9 +258,25 @@ def get_background_audio(
 ) -> tuple[Path, str | None, bool]:
     """Return (audio_path, audio_id, is_temp_file).
 
-    Priority: Jamendo API -> Freesound CC0 API -> custom assets/music/ -> synthesized piano.
+    Blends custom brand tracks in assets/music/ (1 of every 3 posts, rotating
+    sequentially so they never repeat back-to-back) with dynamic royalty-free
+    lo-fi from Jamendo API -> Freesound CC0 -> custom fallback -> synthesized piano.
     """
     used = {str(x) for x in (used_audio_ids or set())}
+
+    custom_tracks: list[Path] = []
+    if assets_dir.exists():
+        custom_tracks = sorted(
+            p for p in assets_dir.iterdir()
+            if p.is_file() and p.suffix.lower() in {".mp3", ".m4a", ".wav"}
+        )
+
+    # Rotate custom Licel brand tracks regularly (1 of every 3 posts) alongside Jamendo lo-fi.
+    if custom_tracks and (rotation_index % 3 == 0):
+        idx = (rotation_index // 3) % len(custom_tracks)
+        chosen = custom_tracks[idx]
+        print(f"[audio] Pista propia de marca ({idx + 1}/{len(custom_tracks)}): {chosen.name}")
+        return chosen, f"local:{chosen.name}", False
 
     jamendo_id = os.getenv("JAMENDO_CLIENT_ID", "").strip()
     if jamendo_id:
@@ -280,15 +296,10 @@ def get_background_audio(
         except Exception as exc:
             print(f"[audio] Aviso Freesound ({exc}); probando siguiente fuente.")
 
-    custom_tracks: list[Path] = []
-    if assets_dir.exists():
-        custom_tracks = sorted(
-            p for p in assets_dir.iterdir()
-            if p.is_file() and p.suffix.lower() in {".mp3", ".m4a", ".wav"}
-        )
     if custom_tracks:
-        chosen = custom_tracks[rotation_index % len(custom_tracks)]
-        print(f"[audio] Usando pista personalizada ({rotation_index % len(custom_tracks) + 1}/{len(custom_tracks)}): {chosen.name}")
+        idx = rotation_index % len(custom_tracks)
+        chosen = custom_tracks[idx]
+        print(f"[audio] Usando pista personalizada ({idx + 1}/{len(custom_tracks)}): {chosen.name}")
         return chosen, f"local:{chosen.name}", False
 
     name, bpm, chords = MOODS[rotation_index % len(MOODS)]
