@@ -191,7 +191,7 @@ Genera un objeto JSON estricto (sin texto fuera del JSON) con esta estructura ex
       "body": "Desarrollo humano, concreto y con ritmo en 1-2 frases (máximo 30 palabras)"
     }}
   ],
-  "instagram_caption": "Caption editorial de 4-6 líneas (con saltos de línea naturales) que profundice el tema sin repetir literal las tarjetas + una pregunta serena para comentar + '{cta_soft}' + exactamente 3 hashtags sobrios.",
+  "instagram_caption": "Caption editorial de 4-6 líneas (con saltos de línea naturales y 2-3 emojis sobrios y cálidos como 🤍, 🌿, 💬, ✨ para dar ritmo) que profundice el tema sin repetir literal las tarjetas + una pregunta serena para comentar + exactamente 3 hashtags sobrios.",
   "threads_text": "Pensamiento cercano y directo para Threads, como si Licel conversara con un café en mano (máximo 380 caracteres).",
   "x_text": "Una sola idea memorable y bien escrita para X (máximo 240 caracteres, sin hashtags innecesarios).",
   "tiktok_caption": "Descripción breve y cálida + 3 hashtags sobrios."
@@ -203,7 +203,7 @@ REGLAS DE CALIDAD (OBLIGATORIAS):
    - Los slides del medio deben tener "role": "body": cortos, directos, con tensión emocional real y un giro claro (contraste "En vez de... / Prueba..." cuando aplique).
    - El último slide ({n_slides}) debe tener "role": "close": una pregunta que duela un poquito con ternura o una frase memorable para guardar y compartir.
 2. Estilo "picante con elegancia": di verdades que casi nadie se atreve a decir en voz alta, pero con la calma, respeto y autoridad de una coach ontológica de 65 años. Nunca seas tibia ni plana, nunca seas vulgar ni agresiva.
-3. PROHIBIDO usar frases vacías o de IA: nada de "en un mundo cada vez más acelerado", "es importante recordar", "el primer paso es", "tú puedes lograrlo", "nunca es tarde", "transforma tu vida hoy", ni emojis excesivos (0 o máximo 1 en el caption, 0 en las tarjetas).
+3. PROHIBIDO usar frases vacías o de IA: nada de "en un mundo cada vez más acelerado", "es importante recordar", "el primer paso es", "tú puedes lograrlo", "nunca es tarde", "transforma tu vida hoy", ni emojis dentro de las tarjetas (0 en las tarjetas; 2-4 sobrios y cálidos en el caption para dar ritmo).
 4. Escribe con ejemplos reales de la vida adulta: llegar cansado a casa, discutir con la pareja, mirar el celular mientras habla un hijo, sostener una empresa y sonreír por fuera mientras se carga miedo por dentro.
 5. NUNCA menciones nombres de medios, bancos, marcas, periódicos ni programas externos (ej. BBVA, El País, Infobae, Google News, Aprendemos juntos, etc.). Reescribe la idea 100% desde la voz y experiencia propia de Licel.
 6. Si cabe de forma natural, aporta serenidad espiritual / fe respetuosa sin sermonear.
@@ -451,6 +451,26 @@ def generate_content(
         for idx, s in enumerate(raw_slides)
     ]
 
+    # Guarantee clear PAZ lead-magnet CTA on closing slide & Instagram caption (never dropped by LLM).
+    cta_soft = str(config.get("content", {}).get("cta_soft", "")).strip()
+    if slides and cta_soft:
+        slides[-1].body = "Escríbeme PAZ por mensaje privado y recibe tu guía gratuita."
+
+    ig_caption = str(data.get("instagram_caption", "")).strip()
+    if cta_soft and "mensaje privado" not in ig_caption.lower():
+        cta_block = (
+            "🎁 ¿Quieres mi guía gratuita «15 cambios de frase para recuperar Paz en Casa»?\n"
+            "📩 Escríbeme la palabra PAZ por mensaje privado y te la envío al instante. 🤍"
+        )
+        # Insert CTA block cleanly right before trailing hashtags if present
+        hashtag_match = re.search(r"(\n+#\S+.*)$", ig_caption, flags=re.DOTALL)
+        if hashtag_match:
+            before = ig_caption[: hashtag_match.start()].rstrip()
+            tags = hashtag_match.group(1).lstrip("\n")
+            ig_caption = f"{before}\n\n{cta_block}\n\n{tags}"
+        else:
+            ig_caption = f"{ig_caption}\n\n{cta_block}"
+
     return ContentPack(
         topic_id=item.id,
         topic_title=item.title,
@@ -458,7 +478,7 @@ def generate_content(
         source_url=item.url,
         framework=framework["key"],
         slides=slides,
-        instagram_caption=str(data.get("instagram_caption", "")).strip(),
+        instagram_caption=ig_caption,
         threads_text=str(data.get("threads_text", "")).strip()[:500],
         x_text=str(data.get("x_text", "")).strip()[:280],
         tiktok_caption=str(data.get("tiktok_caption", "")).strip(),

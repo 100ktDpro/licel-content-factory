@@ -32,5 +32,5 @@
 ## 4. Prohibiciones Estrictas (Cero "AI Slop")
 - **PROHIBIDO:** *"en un mundo cada vez más acelerado"*, *"es importante recordar"*, *"el primer paso es"*, *"tú puedes lograrlo"*, *"nunca es tarde"*, *"transforma tu vida hoy"*, *"descubre cómo"*, *"tu mejor versión"*.
 - **PROHIBIDO:** mencionar marcas, bancos, medios o programas externos (BBVA, El País, Infobae, Google News, etc.).
-- **PROHIBIDO:** emojis en las tarjetas (0 en tarjetas; máximo 1 discreto en el caption).
+- **EMOJIS:** 0 emojis dentro de las tarjetas visuales (para mantener diseño limpio de revista); en los captions de Instagram/Facebook/Threads usa **2 a 4 emojis sobrios y cálidos** (`🤍`, `🌿`, `💬`, `✨`, `📩`, `🎁`) para dar ritmo, claridad y calidez sin saturar.
 - **PROHIBIDO:** fanatismo religioso o sermones; la fe se nota en la paz, la confianza y el respeto, nunca imponiendo.
