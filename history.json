@@ -938,6 +938,51 @@
           "id": "18459245374126633"
         }
       ]
+    },
+    {
+      "id": "043686e40dae7b54",
+      "title": "El silencio incómodo después de una pelea no cura nada: solo entierra el rencor",
+      "framework": "tres_senales",
+      "series_key": "conversaciones",
+      "episode_number": 1,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:A_zjBMsM3Fk",
+      "audio_id": "synth:luz_serena",
+      "source": "Serie: Conversaciones que evitas",
+      "url": "",
+      "published_at": "2026-12-27T01:06:47.002984+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18131971994513428"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18031630928864920"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "18143694208745012"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1818176983103049"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1050107704103370"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18142410091732438"
+        }
+      ]
     }
   ]
 }
