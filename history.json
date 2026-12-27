@@ -983,6 +983,46 @@
           "id": "18142410091732438"
         }
       ]
+    },
+    {
+      "id": "a3b42f135a61055a",
+      "title": "En vez de «no llores por eso», prueba validar lo que tu hijo siente antes de corregir",
+      "framework": "pregunta_pausa",
+      "series_key": "cambia_frase",
+      "episode_number": 2,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:bOLcDzk2q4Y",
+      "audio_id": "jamendo:2207004",
+      "source": "Serie: Cambia esta frase",
+      "url": "",
+      "published_at": "2026-12-27T13:06:18.143526+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18153226921567651"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18151785478579465"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1818691609718253"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1750214580025347"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18424485016083579"
+        }
+      ]
     }
   ]
 }
