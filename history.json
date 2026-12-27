@@ -1023,6 +1023,46 @@
           "id": "18424485016083579"
         }
       ]
+    },
+    {
+      "id": "3c825acb4996bf5e",
+      "title": "Poner un límite a un familiar querido no es falta de amor: es cuidar el vínculo",
+      "framework": "sabiduria_de_sala",
+      "series_key": "limites",
+      "episode_number": 2,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:SVoqT1Nh518",
+      "audio_id": "local:gracias_licel_coach.mp3",
+      "source": "Serie: Límites sin culpa",
+      "url": "",
+      "published_at": "2026-12-27T16:08:39.741554+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "17898005283619398"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18019315430764702"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1818857883034959"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1161210276675384"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "17971703832215402"
+        }
+      ]
     }
   ]
 }
