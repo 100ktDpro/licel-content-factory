@@ -1,19 +1,48 @@
 {
+  "updated_at": "2026-12-28T09:50:30.097679+00:00",
+  "posts_analyzed": 40,
+  "tests": {
+    "by_series": {
+      "general": {
+        "count": 30,
+        "avg_score": 1.1
+      },
+      "conversaciones": {
+        "count": 3,
+        "avg_score": 0.33
+      },
+      "limites": {
+        "count": 4,
+        "avg_score": 0.0
+      },
+      "cambia_frase": {
+        "count": 3,
+        "avg_score": 0.0
+      }
+    },
+    "by_cover_style": {
+      "photo_dark": {
+        "count": 39,
+        "avg_score": 0.87
+      },
+      "editorial_cream": {
+        "count": 1,
+        "avg_score": 0.0
+      }
+    }
+  },
   "top_hooks": [
-    "Aseveraciones contraintuitivas que redefinen virtudes aparentes (ej. bondad vs. desgaste)",
-    "Frases directas y provocadoras sobre el ego en conflictos (ej. ganar la pelea con argumentos)",
-    "Validación de diálogos internos de control y autoexigencia (ej. 'si aflojamos la rienda...')"
+    "A veces el cuerpo no pide vacaciones, pide dejar de cargar con lo que no nos corresponde.",
+    "Decir que sí por miedo a incomodar no es amor, es supervivencia malentendida. El cuerpo siempre termina cobran",
+    "Nos convencemos de que si aflojamos un poco la rienda, todo se va a desmoronar."
   ],
   "winning_topics": [
-    "Límites personales y el costo oculto de complacer para mantener una falsa paz",
-    "Gestión de discusiones de pareja: priorizar el vínculo sobre tener la razón",
-    "Conversaciones difíciles y postergadas en la dinámica familiar"
+    "pareja y escucha sin ego",
+    "padres ocupados y presencia",
+    "límites sin culpa"
   ],
   "avoid": [
-    "Inicios lentos o autorreferenciales basados en credenciales ('A mis 65 años...', 'En mis años acompañando...')",
-    "Temas abstractos o metodológicos alejados del conflicto emocional (como 'sistemas simples vs. herramientas complejas')"
+    "titulares genéricos o abstractos"
   ],
-  "weekly_note": "Abre cada carrusel atacando directo el dolor o dilema del lector; deja tus credenciales para el cierre y enfoca los ganchos en límites y pareja.",
-  "updated_at": "2026-12-24T18:35:34.304702+00:00",
-  "posts_analyzed": 24
+  "weekly_note": "Seguir priorizando escenas cotidianas y contrastes emocionales claros."
 }
