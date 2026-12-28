@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qué Decir Cuando Todo Se Pone Difícil — Licel.coach</title>
+  <meta name="description" content="App interactiva de 7 días + Botiquín de respuestas para tu casa y tu negocio — por Licel.coach." />
+  <style>
+    :root {
+      --bg: #F7F3ED;
+      --card: #FFFDF9;
+      --ink: #231F1D;
+      --ink-soft: #534A45;
+      --ink-muted: #82766E;
+      --gold: #C69363;
+      --gold-dark: #9E6C3E;
+      --border: #E5DCD0;
+      --ok-bg: #F1F7F2;
+      --ok-ink: #245335;
+      --danger-bg: #FDF3F1;
+      --danger-ink: #8E3F33;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "DejaVu Serif", "Times New Roman", serif;
+      letter-spacing: -0.015em;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Strip */
+    .strip {
+      background: var(--ink);
+      color: #E7DDD3;
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 13px;
+      border-bottom: 1px solid #3A322E;
+    }
+    .strip strong { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      background: var(--ink);
+      color: #F7F3ED;
+      padding: 36px 0 44px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 700px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: left; }
+      .hero-photo-wrap { order: -1; display: flex; align-items: center; gap: 14px; }
+      .hero-photo { width: 84px !important; height: 84px !important; border-radius: 50% !important; }
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .eyebrow-dark {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: clamp(29px, 5vw, 40px);
+      line-height: 1.14;
+      margin: 0 0 14px 0;
+      color: #F7F3ED;
+    }
+    .hero-sub {
+      font-size: 16.5px;
+      color: #DED5CC;
+      margin: 0 0 22px 0;
+    }
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 2px solid rgba(198, 147, 99, 0.55);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+    .hero-caption {
+      font-size: 12.5px;
+      color: #BFB4A9;
+      margin-top: 8px;
+    }
+
+    /* CTA Buttons */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 15px 26px;
+      border-radius: 999px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 10px 24px rgba(198, 147, 99, 0.28);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .cta-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .price-line {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: #CFC4B9;
+    }
+    .price-line s { color: #8E8278; margin-right: 6px; }
+    .price-line strong { color: #FFFFFF; }
+
+    /* Sections */
+    section.block {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section.block:last-of-type { border-bottom: none; }
+    h2 {
+      font-size: clamp(23px, 3.6vw, 30px);
+      line-height: 1.22;
+      margin: 0 0 14px 0;
+    }
+    p { margin: 0 0 14px 0; color: var(--ink-soft); font-size: 15.5px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(35, 31, 29, 0.04);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .bullet-list li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .bullet-list li strong { color: var(--gold-dark); }
+
+    /* Preview Card */
+    .preview-box {
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .dont-box {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14.5px;
+      margin: 8px 0 12px 0;
+    }
+    .do-box {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid #C5DDC8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Offer Box */
+    .offer-box {
+      background: var(--ink);
+      color: #F7F3ED;
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+    .offer-box h2 { color: #F7F3ED; }
+    .offer-box p { color: #D7CEC5; max-width: 560px; margin: 0 auto 18px auto; }
+    .big-price {
+      font-family: Georgia, serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin: 12px 0 6px 0;
+    }
+    .big-price small { font-size: 16px; color: #D7CEC5; font-family: sans-serif; font-weight: 600; }
+    .alt-pay {
+      margin-top: 16px;
+      font-size: 13.5px;
+      color: #CFC4B9;
+    }
+    .alt-pay a { color: var(--gold); font-weight: 700; }
+
+    /* About */
+    .about-row {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .about-img {
+      width: 110px;
+      height: 110px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    @media (max-width: 560px) {
+      .about-row { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* FAQ */
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 15px;
+    }
+    details p {
+      margin: 10px 0 0 0;
+      font-size: 14.5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 16px 40px 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="strip">
+    Precio de lanzamiento: <strong>$19 USD</strong> (pago único · acceso inmediato)
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Por Licel · @licel.coach</div>
+        <h1>Qué Decir Cuando Todo Se Pone Difícil</h1>
+        <p class="hero-sub">
+          App interactiva de 7 días + Botiquín de respuestas para tu casa y tu negocio.
+          Ultra práctico, aterrizado y diseñado para que sientas resultados desde el primer día.
+        </p>
+        <a class="cta-btn buy-trigger" href="#comprar">
+          Quiero acceso inmediato por $19 USD →
+        </a>
+        <div class="price-line">
+          <s>$27 USD</s> <strong>$19 USD hoy</strong> · Pago único · Garantía de 7 días
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img src="img/licel-estudio.jpg?v=2" alt="Licel Coach" class="hero-photo" />
+        <div class="hero-caption">
+          <strong>Licel Terreros</strong><br/>Coaching Ontológico &amp; PNL
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROBLEMA REAL -->
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow-dark">El momento exacto que todos conocemos</div>
+      <h2>El problema no es que no sepas. Es que en el segundo tenso te bloqueas o explotas.</h2>
+      <p>
+        Pasa en tu casa y pasa en tu negocio: un cliente que exige fuera de lo acordado, un socio que no cumple,
+        una discusión con tu pareja, un familiar que invade tus límites o un WhatsApp pesado a las 10 de la noche.
+      </p>
+      <ul class="bullet-list">
+        <li><strong>O te callas</strong> para evitar pleito — y te pasas días rumiando rabia y desgaste.</li>
+        <li><strong>O cedes por culpa</strong> — dices «sí» cuando querías decir «no» y luego te resientes.</li>
+        <li><strong>O contestas en caliente</strong> — tienes razón en el fondo, pero pierdes por el tono.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow-dark">Qué recibes al entrar hoy</div>
+      <h2>Una herramienta de bolsillo para usar en 5 minutos (no un curso largo que nunca terminas)</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="eyebrow-dark">01 · Logro en 2 minutos</div>
+          <h3>Diagnóstico interactivo</h3>
+          <p style="margin:0;">
+            6 preguntas rápidas que revelan tu <strong>Patrón Bajo Presión</strong> y te entregan al instante
+            tu Regla #1 de Licel para aplicar hoy mismo.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow-dark">02 · 5 minutos al día</div>
+          <h3>Reto interactivo de 7 días</h3>
+          <p style="margin:0;">
+            Un paso concreto diario con ejemplos de <strong>casa y negocio</strong>, barra de progreso real
+            y espacio privado para tus notas en tu celular.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow-dark">03 · Tu salvavidas diario</div>
+          <h3>Botiquín «¿Qué digo ahora?»</h3>
+          <p style="margin:0;">
+            <strong>12 situaciones reales</strong> (6 de casa y pareja + 6 de negocio, clientes y socios) con
+            Pausa PNL de 20 segundos, qué NO decir y la frase exacta lista para copiar.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow-dark">04 · Bonus incluido</div>
+          <h3>Versión PDF descargable</h3>
+          <p style="margin:0;">
+            Guarda o imprime todo el método y tus propias respuestas en PDF para tenerlo siempre contigo,
+            incluso sin conexión.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA PREVIA REAL -->
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow-dark">Así se ve por dentro</div>
+      <h2>Una muestra real del Botiquín (en 10 segundos sabes qué responder)</h2>
+      <div class="preview-box">
+        <div class="eyebrow-dark" style="margin-bottom:4px;">💼 Negocio · Situación #7</div>
+        <h3 style="margin:0 0 10px 0;">Un cliente pide rebaja o exige algo fuera de lo acordado</h3>
+        <div style="font-size:12px; font-weight:700; color:var(--danger-ink); text-transform:uppercase;">Qué NO decir</div>
+        <div class="dont-box">«Bueno, por esta vez te lo incluyo gratis…» (te desgasta y te quita autoridad)</div>
+        <div style="font-size:12px; font-weight:700; color:var(--ok-ink); text-transform:uppercase;">Qué SÍ decir (con botón para copiar)</div>
+        <div class="do-box">«Con gusto podemos sumar ese cambio. Como está fuera del alcance inicial, te paso la cotización adicional para que me confirmes si avanzamos.»</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section class="block" id="comprar">
+    <div class="wrap">
+      <div class="offer-box">
+        <div class="eyebrow">Acceso inmediato · Pago único</div>
+        <h2>Qué Decir Cuando Todo Se Pone Difícil</h2>
+        <p>
+          App interactiva de 7 días + Diagnóstico personalizado + Botiquín de 12 situaciones (Casa y Negocio) + Manual PDF incluido.
+        </p>
+        <div style="color:#9E9288; font-size:15px;">Precio regular: <s>$27 USD</s></div>
+        <div class="big-price">$19 <small>USD</small></div>
+        <div style="font-size:13.5px; color:#D7CEC5; margin-bottom:20px;">
+          Sin suscripciones · Acceso de por vida desde tu celular · Garantía de 7 días
+        </div>
+        <a class="cta-btn buy-trigger" id="mainCheckoutBtn" href="#">
+          Acceder ahora por $19 USD →
+        </a>
+        <div class="alt-pay">
+          ¿Prefieres pagar por <strong>Yape o transferencia</strong>?
+          <a href="https://wa.me/519777708564?text=Hola%20Licel%2C%20quiero%20adquirir%20la%20app%20Qu%C3%A9%20Decir%20Cuando%20Todo%20Se%20Pone%20Dif%C3%ADcil%20(%2419%20USD)%20por%20Yape%20o%20transferencia" target="_blank" rel="noopener">
+            Escríbeme aquí por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE LICEL -->
+  <section class="block">
+    <div class="wrap">
+      <div class="card">
+        <div class="eyebrow-dark">Quién creó este método</div>
+        <div class="about-row">
+          <img src="img/licel-cercana.jpg" alt="Licel Terreros" class="about-img" />
+          <div>
+            <h3 style="margin:0 0 6px 0;">Licel Terreros · @licel.coach</h3>
+            <p style="margin:0;">
+              Coach Ontológica y mentora en PNL. Durante años he acompañado a empresarios, comerciantes,
+              emprendedores, parejas y padres a salir del desgaste silencioso y aprender a conversar con
+              calma, claridad y firmeza. Esta app condensa lo más práctico que enseño en mis sesiones.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow-dark">Preguntas frecuentes</div>
+      <h2>Todo claro antes de entrar</h2>
+
+      <details>
+        <summary>¿Tengo que descargar algo de App Store o Google Play?</summary>
+        <p>No. Apenas completas tu pago entras directo desde el navegador de tu celular o computadora, y puedes guardarla en tu pantalla de inicio en 2 toques para abrirla como cualquier app.</p>
+      </details>
+
+      <details>
+        <summary>¿Sirve tanto para mi negocio como para mi vida en casa?</summary>
+        <p>Sí. Tanto los 7 días como el Botiquín de 12 situaciones están divididos en ejemplos reales de <strong>casa/pareja/hijos</strong> y de <strong>negocio/clientes/socios/equipo</strong>.</p>
+      </details>
+
+      <details>
+        <summary>¿Cuánto tiempo necesito al día?</summary>
+        <p>Solo 5 minutos al día. Está diseñado para gente ocupada que necesita aplicar hoy mismo y notar resultados desde el primer día.</p>
+      </details>
+
+      <details>
+        <summary>¿Qué garantía tengo si siento que no es para mí?</summary>
+        <p>Tienes <strong>7 días de garantía total</strong>. Si la pruebas y sientes que no te aporta valor real, nos escribes por WhatsApp y te devolvemos el 100% sin preguntas incómodas.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    Licel · @licel.coach · Coaching Ontológico &amp; PNL<br/>
+    ¿Dudas antes de comprar? <a href="https://wa.me/519777708564?text=Hola%20Licel%2C%20tengo%20una%20consulta%20sobre%20la%20app%20Qu%C3%A9%20Decir%20Cuando%20Todo%20Se%20Pone%20Dif%C3%ADcil" style="color:#9E6C3E; font-weight:700;">Escríbeme por WhatsApp</a>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE PAGO STRIPE (pega aquí tu Stripe Payment Link de $19 USD)
+    // En Stripe, configura "After payment -> Redirect to URL":
+    // https://100ktdpro.github.io/licel-content-factory/resources/app-que-decir.html
+    // =========================================================================
+    const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/8x25kF5CQ7wCgDU4GU9fW00";
+
+    const WHATSAPP_FALLBACK =
+      "https://wa.me/519777708564?text=Hola%20Licel%2C%20quiero%20acceder%20a%20la%20app%20Qu%C3%A9%20Decir%20Cuando%20Todo%20Se%20Pone%20Dif%C3%ADcil%20(%2419%20USD)";
+
+    const checkoutUrl = STRIPE_PAYMENT_LINK.trim() || WHATSAPP_FALLBACK;
+    document.getElementById("mainCheckoutBtn").href = checkoutUrl;
+    if (STRIPE_PAYMENT_LINK.trim()) {
+      document.querySelectorAll(".buy-trigger").forEach(el => { el.href = checkoutUrl; });
+    }
+  </script>
+</body>
+</html>
