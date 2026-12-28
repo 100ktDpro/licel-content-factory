@@ -1268,6 +1268,46 @@
           "id": "18098498492680411"
         }
       ]
+    },
+    {
+      "id": "beb0f4a356bd21e8",
+      "title": "Por qué la culpa aparece justo cuando empiezas a respetarte",
+      "framework": "sabiduria_de_sala",
+      "series_key": "limites",
+      "episode_number": 4,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:b34iR2Qx4kQ",
+      "audio_id": "jamendo:2277262",
+      "source": "Serie: Límites sin culpa",
+      "url": "",
+      "published_at": "2026-12-28T18:06:14.889735+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18082878947454469"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18255204979310329"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1820066322914115"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1879969306541353"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "17982790695160031"
+        }
+      ]
     }
   ]
 }
