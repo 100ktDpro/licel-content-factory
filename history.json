@@ -1228,6 +1228,46 @@
           "id": "18150795886590647"
         }
       ]
+    },
+    {
+      "id": "e54813334c441974",
+      "title": "En vez de «no tengo tiempo», prueba decir «hoy mi prioridad es esto»",
+      "framework": "pregunta_pausa",
+      "series_key": "cambia_frase",
+      "episode_number": 4,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:yThrpEPLDtI",
+      "audio_id": "jamendo:1648178",
+      "source": "Serie: Cambia esta frase",
+      "url": "",
+      "published_at": "2026-12-28T16:05:06.342572+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18420904933093438"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18183154024454371"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1819963989591015"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "3241400626064985"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18098498492680411"
+        }
+      ]
     }
   ]
 }
