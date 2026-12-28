@@ -1143,6 +1143,51 @@
           "id": "17934943125434213"
         }
       ]
+    },
+    {
+      "id": "eb3f856a56dd40c9",
+      "title": "El agotamiento del empresario que resuelve crisis ajenas y posterga su propia salud",
+      "framework": "verdad_con_ternura",
+      "series_key": "limites",
+      "episode_number": 3,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:GNPq-2lWp0Q",
+      "audio_id": "jamendo:1877711",
+      "source": "Serie: Límites sin culpa",
+      "url": "",
+      "published_at": "2026-12-28T01:06:43.674841+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18184898566449659"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "17919636162281571"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "18003317307109839"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1819250042995743"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1204240915629912"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18401098282231838"
+        }
+      ]
     }
   ]
 }
