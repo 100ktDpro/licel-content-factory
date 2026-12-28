@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#231F1D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Qué Decir" />
+  <title>Qué Decir Cuando Todo Se Pone Difícil — App Interactiva | Licel.coach</title>
+  <style>
+    :root {
+      --bg: #F7F3ED;
+      --card: #FFFDF9;
+      --ink: #231F1D;
+      --ink-soft: #574E49;
+      --ink-muted: #867A71;
+      --gold: #C69363;
+      --gold-dark: #9E6C3E;
+      --border: #E6DDD1;
+      --danger-bg: #FDF3F1;
+      --danger-ink: #8E3F33;
+      --ok-bg: #F1F7F2;
+      --ok-ink: #2E6340;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(35, 31, 29, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 88px 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    h1, h2, h3, .serif {
+      font-family: Georgia, "DejaVu Serif", "Times New Roman", serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Top App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(35, 31, 29, 0.96);
+      backdrop-filter: blur(10px);
+      color: #F7F3ED;
+      padding: 12px 16px;
+      border-bottom: 1px solid #3A332F;
+    }
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .brand-text {
+      min-width: 0;
+    }
+    .brand-title {
+      font-family: Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #F7F3ED;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--gold);
+    }
+    .progress-pill {
+      background: #352E2A;
+      border: 1px solid #4A403A;
+      color: #F7F3ED;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 24px 16px;
+    }
+
+    .panel { display: none; animation: fadeIn 0.22s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .hero-card {
+      background: var(--ink);
+      color: #F7F3ED;
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .eyebrow-dark {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+    .hero-card h1 {
+      font-size: 24px;
+      line-height: 1.2;
+      margin: 0 0 10px 0;
+      color: #F7F3ED;
+    }
+    .hero-card p {
+      margin: 0;
+      color: #D7CEC5;
+      font-size: 14.5px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 20px;
+      margin: 0 0 8px 0;
+      line-height: 1.25;
+    }
+    .card h3 {
+      font-size: 16.5px;
+      margin: 0 0 8px 0;
+      line-height: 1.3;
+    }
+    .muted { color: var(--ink-soft); font-size: 14.5px; }
+    .small { font-size: 13px; color: var(--ink-muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--ink);
+      color: #F7F3ED;
+      width: 100%;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+      width: 100%;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid #D5C8B8;
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 13px;
+      width: auto;
+    }
+    .btn-done {
+      background: var(--ok-ink);
+      color: #FFFFFF;
+      width: 100%;
+    }
+
+    /* Diagnostic Quiz */
+    .q-block {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-block:last-of-type { border-bottom: none; padding-bottom: 4px; }
+    .q-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .q-opts {
+      display: grid;
+      gap: 8px;
+    }
+    .q-opt {
+      text-align: left;
+      background: #FAF6F0;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .q-opt.selected {
+      background: var(--ink);
+      color: #F7F3ED;
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .result-box {
+      background: #FFFDF9;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 12px;
+    }
+    .result-badge {
+      display: inline-block;
+      background: #F4E7D7;
+      color: var(--gold-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    /* 7-Day Progress & Selector */
+    .progress-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .bar-bg {
+      height: 10px;
+      background: #EAE1D5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .day-chips {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .day-chip {
+      border: 1.5px solid var(--border);
+      background: #FAF6F0;
+      border-radius: 12px;
+      padding: 8px 2px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .day-chip.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #F7F3ED;
+    }
+    .day-chip.completed {
+      border-color: #7DB08D;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+    .day-chip.completed.active {
+      background: var(--ok-ink);
+      color: #FFFFFF;
+      border-color: var(--ok-ink);
+    }
+
+    .callout {
+      background: #FAF5ED;
+      border-left: 4px solid var(--gold-dark);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (max-width: 600px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+    .mini-box {
+      background: #FAF6F0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13.8px;
+    }
+    .mini-box strong { display: block; margin-bottom: 4px; color: var(--ink); }
+
+    textarea.note-input {
+      width: 100%;
+      min-height: 86px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #FFFDF9;
+      color: var(--ink);
+      resize: vertical;
+      margin: 8px 0 12px 0;
+    }
+    textarea.note-input:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+    }
+
+    /* Botiquín */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--ink);
+      color: #F7F3ED;
+      border-color: var(--ink);
+    }
+
+    .kit-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .kit-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 15px 16px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .kit-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .tag-casa { background: #F4E7D7; color: #8B5B2B; }
+    .tag-negocio { background: #E7EEF4; color: #2D5373; }
+    .kit-title {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+    .kit-chevron {
+      font-size: 18px;
+      color: var(--ink-muted);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+    .kit-item.open .kit-chevron { transform: rotate(180deg); }
+    .kit-body {
+      display: none;
+      padding: 0 16px 16px 16px;
+      border-top: 1px solid #EFE7DC;
+    }
+    .kit-item.open .kit-body { display: block; }
+
+    .step-chip {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin: 12px 0 5px 0;
+    }
+    .dont-box {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    .do-box {
+      background: var(--ok-bg);
+      color: #1F452C;
+      border: 1px solid #C6DEC9;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* Breathing Timer */
+    .breath-bar {
+      background: #231F1D;
+      color: #F7F3ED;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .breath-status {
+      font-size: 14px;
+      color: #E7DED4;
+    }
+    .breath-status strong { color: var(--gold); }
+
+    /* About Licel */
+    .about-flex {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .about-photo {
+      width: 96px;
+      height: 96px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    @media (max-width: 520px) {
+      .about-flex { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 253, 249, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) 8px;
+    }
+    .bottom-nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn.active {
+      background: #F3E9DC;
+      color: var(--ink);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #F7F3ED;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print Mode (Bonus PDF) */
+    @media print {
+      .topbar, .bottom-nav, .breath-bar, .filter-row, .btn, .no-print { display: none !important; }
+      body { background: #FFFFFF; padding: 0; }
+      .panel { display: block !important; page-break-after: always; }
+      .kit-body { display: block !important; }
+      .card, .kit-item { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <img src="img/licel-estudio.jpg" alt="Licel Coach" class="avatar-sm" />
+        <div class="brand-text">
+          <div class="brand-title">Qué Decir Cuando Todo Se Pone Difícil</div>
+          <div class="brand-sub">App Interactiva · @licel.coach</div>
+        </div>
+      </div>
+      <div class="progress-pill" id="topProgressPill">0 / 7 días</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TAB 1: DIAGNÓSTICO -->
+    <section id="panel-inicio" class="panel active">
+      <div class="hero-card">
+        <div class="eyebrow">Bienvenido/a a tu herramienta de bolsillo</div>
+        <h1>Empieza hoy en 2 minutos</h1>
+        <p>
+          No necesitas teoría larga. Descubre tu patrón automático bajo presión y llévate hoy mismo
+          tu primera frase práctica para usar en casa o en tu negocio.
+        </p>
+      </div>
+
+      <div id="diagResultContainer"></div>
+
+      <div class="card" id="diagQuizCard">
+        <div class="eyebrow-dark">Diagnóstico rápido · 6 preguntas</div>
+        <h2>¿Cómo reaccionas cuando la conversación se tensa?</h2>
+        <p class="muted" style="margin-bottom:16px;">
+          Elige la opción que más se parece a lo que de verdad te pasa (no la que “debería” ser).
+        </p>
+
+        <div id="quizQuestions"></div>
+
+        <button class="btn btn-primary" id="calcDiagBtn" type="button">
+          Ver mi diagnóstico y mi Regla #1 →
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: RETO 7 DÍAS -->
+    <section id="panel-reto" class="panel">
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <div>
+            <div class="eyebrow-dark" style="margin-bottom:2px;">Reto práctico · 5 minutos al día</div>
+            <strong id="progressLabel" style="font-size:15.5px;">0 de 7 días completados</strong>
+          </div>
+          <span class="small" id="progressPct">0%</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="progressBarFill"></div></div>
+        <div class="day-chips" id="dayChips"></div>
+      </div>
+
+      <div id="dayContent"></div>
+    </section>
+
+    <!-- TAB 3: BOTIQUÍN -->
+    <section id="panel-botiquin" class="panel">
+      <div class="breath-bar">
+        <div class="breath-status" id="breathText">
+          <strong>¿Estás en un momento tenso ahora?</strong><br/>
+          Activa la Pausa PNL de 20 segundos antes de contestar.
+        </div>
+        <button class="btn btn-gold btn-sm" id="breathBtn" type="button">Iniciar pausa 20s</button>
+      </div>
+
+      <div class="eyebrow-dark">Botiquín de emergencia · 12 situaciones reales</div>
+      <h2 style="margin:0 0 10px 0; font-size:21px;">¿Qué digo ahora?</h2>
+
+      <div class="filter-row">
+        <button class="filter-pill active" data-filter="all" type="button">Todas (12)</button>
+        <button class="filter-pill" data-filter="casa" type="button">🏠 Casa y pareja (6)</button>
+        <button class="filter-pill" data-filter="negocio" type="button">💼 Negocio y trabajo (6)</button>
+      </div>
+
+      <div id="kitList"></div>
+    </section>
+
+    <!-- TAB 4: BONUS PDF + LICEL -->
+    <section id="panel-extras" class="panel">
+      <div class="card">
+        <div class="eyebrow-dark">Tu versión descargable incluida</div>
+        <h2>Guarda tu manual completo en PDF</h2>
+        <p class="muted">
+          Incluye tus 7 días, tus notas privadas y las 12 fichas del Botiquín listas para leer sin internet o imprimir.
+        </p>
+        <button class="btn btn-primary" type="button" onclick="window.print()">
+          🖨️ Guardar / Imprimir mi Manual en PDF
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow-dark">Úsala como app real en tu celular</div>
+        <h3>Guárdala en tu pantalla de inicio (10 segundos)</h3>
+        <div class="split-grid">
+          <div class="mini-box">
+            <strong>📱 En iPhone (Safari)</strong>
+            Toca el botón <strong>Compartir</strong> (cuadro con flecha hacia arriba) y elige <strong>«Agregar a inicio»</strong>.
+          </div>
+          <div class="mini-box">
+            <strong>🤖 En Android (Chrome)</strong>
+            Toca los <strong>3 puntos arriba a la derecha</strong> y elige <strong>«Agregar a la pantalla principal»</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow-dark">Quién te acompaña</div>
+        <div class="about-flex">
+          <img src="img/licel-cercana.jpg" alt="Licel Terreros Coach" class="about-photo" />
+          <div>
+            <h3 style="margin-bottom:4px;">Licel · @licel.coach</h3>
+            <p class="muted" style="margin:0;">
+              Coach Ontológica y mentora en PNL. Acompaño a empresarios, emprendedores, parejas y familias
+              a transformar sus conversaciones difíciles en acuerdos claros, respeto y paz real.
+            </p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:14px;">
+          <strong>¿Quieres trabajar tu caso puntual 1 a 1 con Licel?</strong><br/>
+          Si estás atravesando una decisión fuerte en tu familia o en tu negocio y quieres acompañamiento directo y confidencial, escríbeme por WhatsApp.
+        </div>
+        <a class="btn btn-gold" href="https://wa.me/519777708564?text=Hola%20Licel%2C%20ya%20estoy%20usando%20la%20app%20Qu%C3%A9%20Decir%20Cuando%20Todo%20Se%20Pone%20Dif%C3%ADcil%20y%20quiero%20informaci%C3%B3n%20sobre%20sesiones%201%20a%201" target="_blank" rel="noopener">
+          Escribir a Licel por WhatsApp →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="inicio" type="button">
+        <span class="ico">🎯</span><span>Diagnóstico</span>
+      </button>
+      <button class="nav-btn" data-tab="reto" type="button">
+        <span class="ico">📅</span><span>7 Días</span>
+      </button>
+      <button class="nav-btn" data-tab="botiquin" type="button">
+        <span class="ico">🧰</span><span>Botiquín</span>
+      </button>
+      <button class="nav-btn" data-tab="extras" type="button">
+        <span class="ico">📄</span><span>PDF y Licel</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "licel_quedecir_v1";
+
+    const QUIZ = [
+      {
+        q: "1. Cuando alguien te habla en un tono que te molesta (en casa o en el trabajo), ¿qué sale primero en ti?",
+        opts: [
+          { label: "Me callo para evitar pleito, pero me quedo rumiando horas.", type: "calla" },
+          { label: "Contesto rápido a la defensiva y luego me arrepiento del tono.", type: "caliente" },
+          { label: "Termino cediendo para que no se enojen conmigo.", type: "cede" },
+          { label: "Resuelvo todo yo mismo/a y siento que nadie me entiende.", type: "carga" }
+        ]
+      },
+      {
+        q: "2. Cuando un cliente, socio o familiar te pide algo que no te conviene:",
+        opts: [
+          { label: "Digo «sí» por compromiso y después me da rabia haber aceptado.", type: "cede" },
+          { label: "No respondo en el momento y lo dejo en visto por incomodidad.", type: "calla" },
+          { label: "Me molesto y respondo más seco o duro de lo que quería.", type: "caliente" },
+          { label: "Lo hago igual porque pienso «si no lo hago yo, nadie lo hace bien».", type: "carga" }
+        ]
+      },
+      {
+        q: "3. Después de una discusión tensa, ¿qué pensamiento te persigue más?",
+        opts: [
+          { label: "«¿Por qué no dije lo que realmente pensaba en ese momento?»", type: "calla" },
+          { label: "«Perdí la calma otra vez; pude haberlo dicho mejor.»", type: "caliente" },
+          { label: "«¿Se habrá molestado conmigo? Mejor escribo para suavizarlo.»", type: "cede" },
+          { label: "«Todo depende de mí y nadie valora cuánto cargo encima.»", type: "carga" }
+        ]
+      },
+      {
+        q: "4. Frente a una conversación pendiente importante (cobrar, corregir o aclarar algo en pareja):",
+        opts: [
+          { label: "La postergo semanas esperando el «momento perfecto».", type: "calla" },
+          { label: "La aguanto hasta que un detalle pequeño me hace explotar.", type: "caliente" },
+          { label: "La inicio pidiendo disculpas o dando mil explicaciones.", type: "cede" },
+          { label: "Prefiero absorber el problema yo para no desgastarme hablando.", type: "carga" }
+        ]
+      },
+      {
+        q: "5. Cuando recibes un mensaje pesado por WhatsApp en un mal momento:",
+        opts: [
+          { label: "Lo leo con el estómago apretado y contesto en caliente.", type: "caliente" },
+          { label: "Me da ansiedad y cedo rápido para cerrar el tema ya.", type: "cede" },
+          { label: "Lo cierro, no digo nada y me arruina el resto del día.", type: "calla" },
+          { label: "Me pongo a resolverlo de inmediato aunque esté agotado/a.", type: "carga" }
+        ]
+      },
+      {
+        q: "6. ¿Qué cambio te daría más alivio en los próximos 7 días?",
+        opts: [
+          { label: "Atreverme a decir lo que pienso sin tragarme las cosas.", type: "calla" },
+          { label: "Mantener la calma y hablar firme sin subir el tono.", type: "caliente" },
+          { label: "Decir «no» con respeto y sin cargar culpa después.", type: "cede" },
+          { label: "Poner acuerdos claros para dejar de cargar con todo solo/a.", type: "carga" }
+        ]
+      }
+    ];
+
+    const PROFILES = {
+      calla: {
+        name: "El que calla y acumula",
+        summary: "Evitas el conflicto inmediato para mantener la paz aparente, pero pagas un precio altísimo por dentro: desgaste silencioso, distancia y estallidos tardíos.",
+        rule: "Regla #1 de Licel para ti: Hablar a tiempo es más barato emocionalmente que callar por meses. Hoy elige UNA sola incomodidad pequeña y nómbrala en 1 frase sin acusar.",
+        kitHint: "Empieza revisando en el Botiquín: «Un familiar opina o invade mis límites» o «Un socio no cumple su parte»."
+      },
+      cede: {
+        name: "El que cede por culpa",
+        summary: "Tienes un corazón generoso, pero dices «sí» cuando por dentro querías decir «no». Eso te deja agotado/a y genera resentimiento silencioso con quienes más ayudas.",
+        rule: "Regla #1 de Licel para ti: Un «no» claro, amable y corto cuida la relación mucho más que un «sí» resentido. No des más de una razón al negarte.",
+        kitHint: "Empieza revisando en el Botiquín: «Me piden un favor y estoy agotado/a» o «Un cliente pide rebaja o exige fuera de lo acordado»."
+      },
+      caliente: {
+        name: "El que responde en caliente",
+        summary: "Tienes carácter y claridad, pero cuando sientes injusticia o presión, tu tono sale antes que tu estrategia. Muchas veces tienes razón en el fondo, pero pierdes por la forma.",
+        rule: "Regla #1 de Licel para ti: Nunca negocies ni corrijas en los primeros 20 segundos de rabia. Usa la Pausa PNL del Botiquín antes de responder cualquier mensaje o comentario tenso.",
+        kitHint: "Empieza revisando en el Botiquín: «Estoy a punto de explotar» o «Me llega un WhatsApp agresivo fuera de hora»."
+      },
+      carga: {
+        name: "El que carga con todos",
+        summary: "Eres la columna de tu casa o de tu negocio. Resuelves, sostienes y absorbes problemas, pero terminas exhausto/a sintiendo que nadie nota tu esfuerzo.",
+        rule: "Regla #1 de Licel para ti: Deja de esperar que adivinen cuánto pesas. Pide acuerdos concretos y delega sin culpa: tu familia y tu negocio te necesitan entero/a, no agotado/a.",
+        kitHint: "Empieza revisando en el Botiquín: «Un socio no cumple su parte» o «Me piden un favor y estoy agotado/a»."
+      }
+    };
+
+    const DAYS = [
+      {
+        day: 1,
+        title: "Frena el piloto automático",
+        subtitle: "La regla de los 15 segundos antes de contestar",
+        truth: "El 80% de las peleas en casa y los roces con clientes no nacen del problema real, sino de la primera frase que soltamos en los primeros 5 segundos de tensión.",
+        casa: "Antes de responderle a tu pareja o hijo cuando algo te molesta, exhala lento 4 segundos y di: «Dame un minuto para responderte bien».",
+        negocio: "Si recibes un WhatsApp exigente o duro de un cliente/socio, no contestes en el minuto 1. Léelo, suelta los hombros y responde 10 minutos después con cabeza fría.",
+        action: "Hoy atrapa UNA sola reacción automática (en persona o por WhatsApp). Aplica 15 segundos de pausa antes de responder y anota qué cambió.",
+        phrase: "«Prefiero responderte con calma para que esto salga bien; dame unos minutos y lo vemos.»"
+      },
+      {
+        day: 2,
+        title: "Separa el hecho del juicio",
+        subtitle: "Cómo señalar algo sin que el otro se cierre",
+        truth: "Cuando empiezas con «tú siempre…», «tú nunca…» o «no te importa…», el cerebro del otro deja de escucharte y solo se prepara para defenderse.",
+        casa: "En vez de «Nunca me ayudas en nada», prueba: «Hoy llegué agotado/a y necesito que te encargues de la cena o de los niños».",
+        negocio: "En vez de «Ustedes nunca entregan a tiempo», prueba: «El pedido llegó 2 días después de lo acordado; definamos qué ajustamos para el viernes».",
+        action: "Piensa en una queja que tienes hoy. Escríbela abajo cambiando el juicio («siempre/nunca») por un hecho concreto + una petición clara.",
+        phrase: "«Esto fue lo que pasó [hecho concreto]. Lo que necesito acordar contigo a partir de hoy es [pedido claro].»"
+      },
+      {
+        day: 3,
+        title: "Decir «no» sin dar diez excusas",
+        subtitle: "Mientras más te justificas, más puertas abres para que insistan",
+        truth: "Cuando das cinco explicaciones para decir «no», el otro siente que tu decisión es negociable. La claridad amable no necesita discurso largo.",
+        casa: "«Me encantaría ir, pero este fin de semana necesitamos descansar en casa. Nos vemos la próxima.»",
+        negocio: "«Gracias por pensar en mí; en este momento no puedo tomar ese pedido en esas condiciones. Si cambian los plazos, con gusto lo revisamos.»",
+        action: "Hoy di al menos UN «no» limpio (grande o pequeño) en máximo dos frases, sin pedir perdón por cuidar tu tiempo.",
+        phrase: "«Gracias por proponérmelo; esta vez no puedo hacerlo. Te aviso si más adelante se abre espacio.»"
+      },
+      {
+        day: 4,
+        title: "El límite con calma",
+        subtitle: "Firmeza sin gritar ni pedir perdón",
+        truth: "Gritar no es autoridad; gritar es haber perdido el control. Un límite dicho en voz baja, mirándole a los ojos y sin justificarte tiene diez veces más peso.",
+        casa: "«Quiero escucharte, pero no en ese tono. Cuando bajemos el volumen, seguimos conversando.»",
+        negocio: "«Valoro mucho tu negocio, pero no trabajo con faltas de respeto. Revisemos la solución con calma.»",
+        action: "Identifica una raya que últimamente dejaste cruzar (horario, tono de voz o condiciones). Redacta tu frase de límite abajo y léela en voz alta 2 veces.",
+        phrase: "«Te respeto y espero el mismo trato. Así sí podemos resolverlo.»"
+      },
+      {
+        day: 5,
+        title: "Desactiva una discusión en vivo",
+        subtitle: "El cambio de pregunta con PNL",
+        truth: "En una pelea todos preguntan «¿quién tuvo la culpa?» (pasado = guerra). Quien lidera la conversación pregunta «¿cómo lo resolvemos hoy?» (futuro = acuerdo).",
+        casa: "Cuando el tema empiece a dar vueltas, corta con: «No quiero ganar esta discusión; quiero que estemos bien. ¿Qué propones que hagamos distinto?»",
+        negocio: "Cuando un cliente o colaborador se trabe en el reclamo: «Entiendo tu molestia. De aquí en adelante, ¿qué solución concreta te dejaría tranquilo/a?»",
+        action: "Usa hoy una pregunta orientada a solución en vez de buscar culpables. Observa cómo cambia la cara de la otra persona.",
+        phrase: "«Ya vimos lo que falló. ¿Qué paso concreto damos hoy para resolverlo bien?»"
+      },
+      {
+        day: 6,
+        title: "La conversación postergada",
+        subtitle: "Guion de 3 bloques para hablar lo que llevas tiempo callando",
+        truth: "Lo que no hablas no desaparece: se convierte en distancia, mal humor o pérdida de dinero. Hoy le pones fecha a esa charla.",
+        casa: "Bloque 1 (Valor): «Me importas y quiero cuidar nuestra paz.» · Bloque 2 (Verdad): «Esto me está desgastando.» · Bloque 3 (Acuerdo): «Propongo que probemos esto esta semana.»",
+        negocio: "Bloque 1 (Marco): «Valoro trabajar contigo.» · Bloque 2 (Hecho): «Con las condiciones actuales no es sostenible.» · Bloque 3 (Propuesta): «Estas son las 2 opciones para continuar.»",
+        action: "Escribe abajo el borrador de 3 líneas para ESA conversación pendiente (en tu casa o negocio) y agenda hoy la hora en que la tendrás.",
+        phrase: "«Valoro nuestra relación, por eso prefiero hablarte claro hoy y llegar a un acuerdo que funcione para ambos.»"
+      },
+      {
+        day: 7,
+        title: "Tu Código de Paz y Firmeza",
+        subtitle: "Sella tu cambio y llévatelo para siempre",
+        truth: "Ya comprobaste en 7 días que no necesitas cambiar a los demás para cambiar el clima de tu casa y tu negocio: cuando cambia tu lenguaje, cambia el juego entero.",
+        casa: "Elige tus 2 frases favoritas del Botiquín para tener siempre listas en casa.",
+        negocio: "Elige tus 2 frases favoritas del Botiquín para clientes, socios o equipo.",
+        action: "Escribe abajo tu compromiso de una sola línea: ¿qué no vas a volver a permitir y cómo vas a responder de hoy en adelante?",
+        phrase: "«Elijo responder con calma, hablar con verdad y cuidar mi paz sin perder mi firmeza.»"
+      }
+    ];
+
+    const KIT = [
+      {
+        cat: "casa",
+        title: "Mi pareja me habla mal o se cierra en silencio",
+        pause: "Inhala en 4 segundos, exhala en 6. Baja el volumen de tu voz un 20% antes de hablar.",
+        dont: "«¿Ves? Contigo nunca se puede hablar, siempre te cierras igual.»",
+        say: "«Veo que ambos estamos cargados ahora y no quiero que nos hiramos. Tomemos 30 minutos y lo conversamos con calma a las [hora].»",
+        backup: "«Te quiero y por eso no voy a discutir a gritos. Cuando estés listo/a para hablar con respeto, aquí estoy.»"
+      },
+      {
+        cat: "casa",
+        title: "Un familiar opina o invade mis límites",
+        pause: "Afloja la mandíbula y recuerda: no tienes que convencerlo de que tienes razón.",
+        dont: "Dar un discurso de 10 minutos justificándote o contestar con ironía.",
+        say: "«Gracias por preocuparte y compartir tu punto de vista. En casa ya tomamos esta decisión y estamos tranquilos con ella.»",
+        backup: "«Agradezco tu intención, pero este tema ya está decidido. Cambiemos de conversación para disfrutar el momento.»"
+      },
+      {
+        cat: "casa",
+        title: "Me piden un favor en casa y estoy agotado/a",
+        pause: "Pregúntate en 5 segundos: ¿si digo «sí» ahora, voy a estar de mal humor toda la noche?",
+        dont: "«Bueno, ya qué, siempre termino haciendo todo yo…»",
+        say: "«Hoy llegué sin batería y necesito descansar. Puedo ayudarte mañana por la tarde o vemos otra manera de resolverlo hoy.»",
+        backup: "«De verdad hoy no me da la energía. Prefiero decírtelo claro ahora que hacerlo de mala gana.»"
+      },
+      {
+        cat: "casa",
+        title: "Mi hijo/a contesta mal o sube el tono",
+        pause: "No compitas en volumen: quien grita más pierde el liderazgo en ese segundo.",
+        dont: "«¡A mí no me contestas así! ¡Eres un malcriado!»",
+        say: "«Entiendo que estés molesto/a, pero en esta casa no nos hablamos así. Respira, baja el tono y te escucho.»",
+        backup: "«Cuando puedas decírmelo con respeto, retomamos el tema. Yo no voy a discutir contigo a gritos.»"
+      },
+      {
+        cat: "casa",
+        title: "Estoy a punto de explotar o llorar de rabia",
+        pause: "Apoya ambos pies firmes en el piso, suelta las manos y exhala largo 3 veces seguidas.",
+        dont: "Seguir hablando mientras te tiembla la voz solo para «no quedarte callado/a».",
+        say: "«En este momento estoy demasiado cargado/a para hablar bien. Necesito 15 minutos a solas y vuelvo para cerrarlo contigo.»",
+        backup: "«No estoy huyendo del tema; estoy cuidando no decir algo de lo que después me arrepienta.»"
+      },
+      {
+        cat: "casa",
+        title: "Quiero retomar una conversación después de una pelea",
+        pause: "Define tu objetivo en 1 frase: ¿quieres tener razón o recuperar la paz?",
+        dont: "«Bueno, ¿ya se te pasó el enojo?»",
+        say: "«No me gusta cómo quedamos ayer. Me importa más nuestra paz que tener la razón; ¿podemos hablar 10 minutos para entendernos?»",
+        backup: "«Asumo mi parte en el tono que usé. Quiero escuchar qué fue lo que más te dolió para hacerlo distinto.»"
+      },
+      {
+        cat: "negocio",
+        title: "Un cliente pide rebaja o exige fuera de lo acordado",
+        pause: "Respira 5 segundos: bajar tu precio por incomodidad nunca genera respeto, solo desgaste.",
+        dont: "«Bueno, por esta vez te lo dejo más barato / te lo incluyo gratis…»",
+        say: "«Con gusto podemos sumar ese cambio. Como está fuera del alcance inicial, te paso la cotización adicional para que me confirmes si avanzamos.»",
+        backup: "«El precio refleja exactamente la calidad y el tiempo que garantizamos. Si prefieres ajustar el presupuesto, podemos reducir el alcance para que encaje.»"
+      },
+      {
+        cat: "negocio",
+        title: "Necesito cobrar un pago atrasado sin incomodidad",
+        pause: "Recuerda: cobrar tu trabajo cumplido no es pedir un favor, es cerrar un acuerdo profesional.",
+        dont: "«Disculpa que te moleste otra vez, es que necesitaba saber si de casualidad…»",
+        say: "«Hola [Nombre], espero que estés muy bien. Te escribo para confirmar la fecha de pago de la factura pendiente del [fecha] por [monto]. Quedo atento/a.»",
+        backup: "«Para mantener activo el servicio y nuestras entregas según cronograma, necesitamos regularizar el saldo antes del [día]. Te dejo aquí los datos.»"
+      },
+      {
+        cat: "negocio",
+        title: "Un socio o familiar en el negocio no cumple su parte",
+        pause: "Separa a la persona del rol: puedes quererlo mucho y exigir orden en el negocio.",
+        dont: "Indirectas en reuniones o aguantar callado hasta explotar.",
+        say: "«Valoro mucho construir esto juntos. Necesito revisar contigo estos 2 pendientes que no salieron esta semana para acordar cómo los vamos a cumplir.»",
+        backup: "«Si esta responsabilidad no encaja con tu tiempo actual, redefinamos roles por escrito para que el negocio ni nuestra relación se desgasten.»"
+      },
+      {
+        cat: "negocio",
+        title: "Un empleado o colaborador responde a la defensiva",
+        pause: "Mantén tono sereno y postura relajada; no entres en pulso de ego.",
+        dont: "«Aquí el que manda soy yo y se hace como digo.»",
+        say: "«No estoy buscando un culpable, estoy buscando que el resultado salga bien. Escucho tu punto y luego definimos el estándar para la próxima entrega.»",
+        backup: "«Entiendo lo que pasó esta vez. De aquí en adelante, el acuerdo concreto es [estándar]. ¿Tienes todo lo necesario para cumplirlo?»"
+      },
+      {
+        cat: "negocio",
+        title: "Me llega un WhatsApp agresivo o urgente fuera de hora",
+        pause: "No contestes desde la cama ni caminando. Usa la Pausa PNL de 20 segundos.",
+        dont: "Responder un audio largo enojado o justificándote a las 10 de la noche.",
+        say: "«Recibí tu mensaje. Mañana a primera hora ([hora]) lo reviso con todo el detalle y te llamo para darle solución.»",
+        backup: "«Entiendo la urgencia. Para resolverlo bien y no a medias, lo atendemos en horario laboral mañana a las [hora].»"
+      },
+      {
+        cat: "negocio",
+        title: "Tengo que decir «no» a una propuesta que no me conviene",
+        pause: "Recuerda: cada «sí» a un mal trato es un «no» a un buen cliente y a tu paz.",
+        dont: "Desaparecer sin contestar o inventar excusas enredadas.",
+        say: "«Muchas gracias por la propuesta y la confianza. En esta etapa no encaja con nuestras prioridades, así que prefiero declinar ahora y no hacerte perder tiempo.»",
+        backup: "«Aprecio que insistas, pero mi decisión es firme en este momento. Te deseo mucho éxito con el proyecto.»"
+      }
+    ];
+
+    // State
+    let state = {
+      answers: {},
+      profile: null,
+      completedDays: [],
+      notes: {},
+      activeDay: 1,
+      activeTab: "inicio",
+      kitFilter: "all"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    // Navigation
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("panel-" + tab).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Render Diagnostic
+    function renderQuiz() {
+      const host = document.getElementById("quizQuestions");
+      host.innerHTML = QUIZ.map((item, qi) => `
+        <div class="q-block">
+          <div class="q-title">${item.q}</div>
+          <div class="q-opts">
+            ${item.opts.map((opt, oi) => `
+              <button type="button" class="q-opt ${state.answers[qi] === oi ? "selected" : ""}" data-qi="${qi}" data-oi="${oi}">
+                ${opt.label}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      host.querySelectorAll(".q-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qi = Number(btn.dataset.qi);
+          const oi = Number(btn.dataset.oi);
+          state.answers[qi] = oi;
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      renderDiagResult();
+    }
+
+    function renderDiagResult() {
+      const box = document.getElementById("diagResultContainer");
+      const quizCard = document.getElementById("diagQuizCard");
+      if (!state.profile || !PROFILES[state.profile]) {
+        box.innerHTML = "";
+        quizCard.style.display = "block";
+        return;
+      }
+      const p = PROFILES[state.profile];
+      box.innerHTML = `
+        <div class="result-box" style="margin-bottom:16px;">
+          <span class="result-badge">Tu patrón bajo presión</span>
+          <h2 style="margin:4px 0 8px 0;">${p.name}</h2>
+          <p class="muted" style="margin:0 0 12px 0;">${p.summary}</p>
+          <div class="callout">
+            <strong>${p.rule}</strong>
+          </div>
+          <p class="small" style="margin:10px 0 14px 0;">💡 ${p.kitHint}</p>
+          <div style="display:grid; gap:8px;">
+            <button class="btn btn-primary" type="button" onclick="switchTab('reto')">Empezar el Día 1 ahora (5 min) →</button>
+            <button class="btn btn-outline" type="button" onclick="switchTab('botiquin')">Abrir el Botiquín «¿Qué digo ahora?»</button>
+            <button class="btn btn-outline btn-sm" style="margin:4px auto 0 auto;" type="button" id="retakeBtn">Volver a hacer el diagnóstico</button>
+          </div>
+        </div>
+      `;
+      quizCard.style.display = "none";
+      document.getElementById("retakeBtn").addEventListener("click", () => {
+        state.profile = null;
+        saveState();
+        renderDiagResult();
+      });
+    }
+
+    document.getElementById("calcDiagBtn").addEventListener("click", () => {
+      if (Object.keys(state.answers).length < QUIZ.length) {
+        showToast("Responde las 6 preguntas para ver tu resultado");
+        return;
+      }
+      const tally = { calla: 0, cede: 0, caliente: 0, carga: 0 };
+      QUIZ.forEach((item, qi) => {
+        const type = item.opts[state.answers[qi]].type;
+        tally[type]++;
+      });
+      const winner = Object.entries(tally).sort((a, b) => b[1] - a[1])[0][0];
+      state.profile = winner;
+      saveState();
+      renderDiagResult();
+      showToast("¡Listo! Ya tienes tu diagnóstico y tu Regla #1");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Render 7-Day Challenge
+    function updateProgressUI() {
+      const count = state.completedDays.length;
+      const pct = Math.round((count / 7) * 100);
+      document.getElementById("topProgressPill").textContent = `${count} / 7 días`;
+      document.getElementById("progressLabel").textContent = `${count} de 7 días completados`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+    }
+
+    function renderDays() {
+      updateProgressUI();
+      const chips = document.getElementById("dayChips");
+      chips.innerHTML = DAYS.map(d => {
+        const done = state.completedDays.includes(d.day);
+        const active = state.activeDay === d.day;
+        return `
+          <button type="button" class="day-chip ${done ? "completed" : ""} ${active ? "active" : ""}" data-day="${d.day}">
+            ${done ? "✓" : "D" + d.day}
+          </button>
+        `;
+      }).join("");
+
+      chips.querySelectorAll(".day-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeDay = Number(btn.dataset.day);
+          saveState();
+          renderDays();
+        });
+      });
+
+      const d = DAYS.find(x => x.day === state.activeDay) || DAYS[0];
+      const done = state.completedDays.includes(d.day);
+      const savedNote = state.notes[d.day] || "";
+
+      const celebration = state.completedDays.length === 7 ? `
+        <div class="callout" style="background:#F1F7F2; border-left-color:#2E6340; margin-bottom:14px;">
+          <strong>🎉 ¡Completaste los 7 días!</strong> Ya tienes instalado un nuevo estándar de calma y firmeza. Mantén el Botiquín a mano cada semana y, si quieres dar el siguiente paso 1 a 1 con Licel, ve a la pestaña <em>PDF y Licel</em>.
+        </div>
+      ` : "";
+
+      document.getElementById("dayContent").innerHTML = `
+        ${celebration}
+        <div class="card">
+          <div class="eyebrow-dark">Día 0${d.day} de 07 · 5 minutos</div>
+          <h2>${d.title}</h2>
+          <p class="small" style="margin-top:-2px; margin-bottom:12px;">${d.subtitle}</p>
+
+          <div class="callout">
+            <strong>La verdad directa:</strong> ${d.truth}
+          </div>
+
+          <div class="split-grid">
+            <div class="mini-box">
+              <strong>🏠 En tu casa</strong>
+              ${d.casa}
+            </div>
+            <div class="mini-box">
+              <strong>💼 En tu negocio</strong>
+              ${d.negocio}
+            </div>
+          </div>
+
+          <div class="step-chip" style="color:var(--gold-dark);">Frase lista para usar hoy</div>
+          <div class="do-box" style="margin-bottom:12px;">
+            ${d.phrase}
+            <div style="margin-top:8px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyText(${JSON.stringify(d.phrase).replace(/"/g, '&quot;')})">📋 Copiar frase</button>
+            </div>
+          </div>
+
+          <div class="step-chip" style="color:var(--ink);">Tu micro-acción de hoy</div>
+          <p class="muted" style="margin:0 0 10px 0;">${d.action}</p>
+
+          <label class="small" for="dayNote"><strong>Tu nota privada del Día ${d.day}</strong> (se guarda solo en tu celular):</label>
+          <textarea id="dayNote" class="note-input" placeholder="Escribe aquí qué frase vas a usar hoy o qué cambió cuando la probaste...">${savedNote.replace(/</g, "&lt;")}</textarea>
+
+          <button type="button" id="toggleDayDone" class="btn ${done ? "btn-done" : "btn-primary"}">
+            ${done ? "✓ Día " + d.day + " completado (toca para desmarcar)" : "✓ Marcar Día " + d.day + " como completado"}
+          </button>
+        </div>
+      `;
+
+      document.getElementById("dayNote").addEventListener("input", (e) => {
+        state.notes[d.day] = e.target.value;
+        saveState();
+      });
+
+      document.getElementById("toggleDayDone").addEventListener("click", () => {
+        if (state.completedDays.includes(d.day)) {
+          state.completedDays = state.completedDays.filter(x => x !== d.day);
+        } else {
+          state.completedDays.push(d.day);
+          showToast(`¡Excelente! Día ${d.day} completado`);
+          if (d.day < 7) state.activeDay = d.day + 1;
+        }
+        saveState();
+        renderDays();
+      });
+    }
+
+    // Render Botiquín
+    function renderKit() {
+      const host = document.getElementById("kitList");
+      const items = state.kitFilter === "all" ? KIT : KIT.filter(x => x.cat === state.kitFilter);
+
+      host.innerHTML = items.map((item, idx) => `
+        <article class="kit-item" data-idx="${idx}">
+          <button class="kit-head" type="button">
+            <div>
+              <span class="kit-tag ${item.cat === "casa" ? "tag-casa" : "tag-negocio"}">
+                ${item.cat === "casa" ? "🏠 Casa y pareja" : "💼 Negocio y trabajo"}
+              </span>
+              <div class="kit-title">${item.title}</div>
+            </div>
+            <span class="kit-chevron">▾</span>
+          </button>
+          <div class="kit-body">
+            <div class="step-chip" style="color:var(--gold-dark);">1. Pausa PNL (20 segundos)</div>
+            <p class="muted" style="margin:0;">${item.pause}</p>
+
+            <div class="step-chip" style="color:var(--danger-ink);">2. Qué NO decir</div>
+            <div class="dont-box">${item.dont}</div>
+
+            <div class="step-chip" style="color:var(--ok-ink);">3. Qué SÍ decir (Frase de Licel)</div>
+            <div class="do-box">${item.say}</div>
+
+            <div class="step-chip" style="color:var(--ink-soft);">4. Si la otra persona insiste</div>
+            <p class="muted" style="margin:0;">${item.backup}</p>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="copyText(${JSON.stringify(item.say).replace(/"/g, '&quot;')})">📋 Copiar frase</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyText(${JSON.stringify(item.backup).replace(/"/g, '&quot;')})">Copiar respuesta de respaldo</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      host.querySelectorAll(".kit-head").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.classList.toggle("open");
+        });
+      });
+    }
+
+    document.querySelectorAll(".filter-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        state.kitFilter = pill.dataset.filter;
+        document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p === pill));
+        renderKit();
+      });
+    });
+
+    // Copy helper
+    window.copyText = function(text) {
+      const clean = text.replace(/^«|»$/g, "");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(clean).then(() => showToast("Frase copiada — lista para usar"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = clean;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Frase copiada — lista para usar");
+      }
+    };
+
+    // 20-second PNL breathing timer
+    let breathTimer = null;
+    document.getElementById("breathBtn").addEventListener("click", () => {
+      const btn = document.getElementById("breathBtn");
+      const txt = document.getElementById("breathText");
+      if (breathTimer) {
+        clearInterval(breathTimer);
+        breathTimer = null;
+        btn.textContent = "Iniciar pausa 20s";
+        txt.innerHTML = "<strong>¿Estás en un momento tenso ahora?</strong><br/>Activa la Pausa PNL de 20 segundos antes de contestar.";
+        return;
+      }
+      let left = 20;
+      btn.textContent = "Detener";
+      const tick = () => {
+        const phase = left > 15 ? "Inhala lento por la nariz…" : left > 10 ? "Sostén y afloja los hombros…" : left > 4 ? "Exhala largo por la boca…" : "Listo: ahora elige tu frase con calma.";
+        txt.innerHTML = `<strong>${left}s</strong> · ${phase}`;
+        if (left <= 0) {
+          clearInterval(breathTimer);
+          breathTimer = null;
+          btn.textContent = "Repetir 20s";
+          showToast("Pausa completada — ya estás en control");
+        }
+        left--;
+      };
+      tick();
+      breathTimer = setInterval(tick, 1000);
+    });
+
+    // Init
+    loadState();
+    renderQuiz();
+    renderDays();
+    renderKit();
+    switchTab(state.activeTab || "inicio");
+  </script>
+</body>
+</html>
