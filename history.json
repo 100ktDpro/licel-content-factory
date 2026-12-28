@@ -1308,6 +1308,46 @@
           "id": "17982790695160031"
         }
       ]
+    },
+    {
+      "id": "c8b9c96d078d52dd",
+      "title": "La conversación sobre el dinero que postergas y que ya está enfriando tu matrimonio",
+      "framework": "escena_real",
+      "series_key": "conversaciones",
+      "episode_number": 4,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:xM4wUnvbCKk",
+      "audio_id": "local:aqui_entrenas.mp3",
+      "source": "Serie: Conversaciones que evitas",
+      "url": "",
+      "published_at": "2026-12-28T22:08:02.619447+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18120029978138664"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "17907552705378293"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1820248409562573"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "2222064365846307"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18131213443903172"
+        }
+      ]
     }
   ]
 }
