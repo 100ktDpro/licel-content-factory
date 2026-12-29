@@ -1433,6 +1433,46 @@
           "id": "17996283861093477"
         }
       ]
+    },
+    {
+      "id": "c6f75ab55ad3979c",
+      "title": "Cómo pedir perdón sin agregar un «pero tú también» al final",
+      "framework": "tres_senales",
+      "series_key": "conversaciones",
+      "episode_number": 5,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:96XdNTU9EXQ",
+      "audio_id": "local:gracias_licel_coach.mp3",
+      "source": "Serie: Conversaciones que evitas",
+      "url": "",
+      "published_at": "2026-12-29T16:05:07.985748+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18122175437116263"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18631574785064446"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1821056699481744"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1187911494040043"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18436728034146783"
+        }
+      ]
     }
   ]
 }
