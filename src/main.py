@@ -245,12 +245,16 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
     elif want_video_carousel or want_story_video or want_reel:
         print("[video] Aviso: ffmpeg no disponible; se publicará en modo imagen.")
 
+    product_url_cfg = str(config.get("content", {}).get("product_url", "")).strip()
+    is_product_post = bool(product_url_cfg) and (published_so_far % 5 == 4)
+
     pending = {
         "topic_id": pack.topic_id,
         "topic_title": pack.topic_title,
         "framework": pack.framework,
         "series_key": pack.series_key,
         "episode_number": pack.episode_number,
+        "is_product_post": is_product_post,
         "cover_style": cover_style,
         "photo_id": photo_id,
         "audio_id": audio_id,
@@ -360,11 +364,19 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
                     results.append({"platform": "instagram_reel", "status": "error", "error": str(exc)})
 
     free_guide_url = str(config.get("content", {}).get("free_guide_url", "")).strip()
+    product_url = str(config.get("content", {}).get("product_url", "")).strip()
+    is_product_post = bool(pending.get("is_product_post", False)) and bool(product_url)
 
     if should_run("facebook"):
         fb_page_name = platforms_cfg.get("facebook", {}).get("page_name", "Licel Terreros")
         fb_caption = pending.get("instagram_caption", "")
-        if free_guide_url and free_guide_url not in fb_caption:
+        if is_product_post:
+            if product_url not in fb_caption:
+                fb_caption = (
+                    f"{fb_caption}\n\n"
+                    f"App Interactiva «Qué Decir Cuando Todo Se Pone Difícil» ($19 USD lanzamiento):\n{product_url}"
+                )
+        elif free_guide_url and free_guide_url not in fb_caption:
             fb_caption = f"{fb_caption}\n\nGuía gratuita «15 cambios de frase para Paz en Casa»:\n{free_guide_url}"
         try:
             res = facebook.publish(
@@ -388,7 +400,14 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
 
     if should_run("threads"):
         th_text = pending.get("threads_text", "").strip()
-        if free_guide_url and free_guide_url not in th_text:
+        if is_product_post:
+            if product_url not in th_text:
+                suffix = f"\n\nApp 7 días «Qué Decir Cuando Todo Se Pone Difícil» ($19):\n{product_url}"
+                max_base = 500 - len(suffix)
+                if max_base > 60:
+                    base = th_text[:max_base].rsplit(" ", 1)[0].rstrip(".,;:") if len(th_text) > max_base else th_text
+                    th_text = f"{base}{suffix}"
+        elif free_guide_url and free_guide_url not in th_text:
             suffix = f"\n\nGuía gratis Paz en Casa:\n{free_guide_url}"
             max_base = 500 - len(suffix)
             if max_base > 60:

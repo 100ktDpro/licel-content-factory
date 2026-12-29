@@ -451,25 +451,48 @@ def generate_content(
         for idx, s in enumerate(raw_slides)
     ]
 
-    # Guarantee clear PAZ lead-magnet CTA on closing slide & Instagram caption (never dropped by LLM).
-    cta_soft = str(config.get("content", {}).get("cta_soft", "")).strip()
-    if slides and cta_soft:
-        slides[-1].body = "Escríbeme PAZ por mensaje privado y recibe tu guía gratuita."
+    # Guarantee clear CTA on closing slide & Instagram caption (never dropped by LLM).
+    # 4 of 5 daily posts push the free PAZ DM guide; 1 of 5 (evening peak) invites directly to the $19 App.
+    content_cfg = config.get("content", {})
+    cta_soft = str(content_cfg.get("cta_soft", "")).strip()
+    product_url = str(content_cfg.get("product_url", "")).strip()
+    is_product_post = bool(product_url) and (framework_index % 5 == 4)
 
     ig_caption = str(data.get("instagram_caption", "")).strip()
-    if cta_soft and "mensaje privado" not in ig_caption.lower():
-        cta_block = (
-            "🎁 ¿Quieres mi guía gratuita «15 cambios de frase para recuperar Paz en Casa»?\n"
-            "📩 Escríbeme la palabra PAZ por mensaje privado y te la envío al instante. 🤍"
-        )
-        # Insert CTA block cleanly right before trailing hashtags if present
-        hashtag_match = re.search(r"(\n+#\S+.*)$", ig_caption, flags=re.DOTALL)
-        if hashtag_match:
-            before = ig_caption[: hashtag_match.start()].rstrip()
-            tags = hashtag_match.group(1).lstrip("\n")
-            ig_caption = f"{before}\n\n{cta_block}\n\n{tags}"
-        else:
-            ig_caption = f"{ig_caption}\n\n{cta_block}"
+
+    if is_product_post:
+        if slides:
+            slides[-1].body = "Si hoy necesitas saber exactamente qué decir en un momento difícil, entra al enlace de mi perfil."
+        if "licel.pages.dev" not in ig_caption.lower() and "qué decir cuando todo se pone difícil" not in ig_caption.lower():
+            cta_block = (
+                "🌿 ¿Te pasa que en el momento tenso te callas para evitar pleito o contestas en caliente?\n"
+                "Creé mi App Interactiva de 7 días + Botiquín de 12 situaciones reales (casa y negocio): «Qué Decir Cuando Todo Se Pone Difícil».\n"
+                "👉 Entra hoy desde el enlace de mi perfil (licel.pages.dev) — acceso inmediato a precio de lanzamiento ($19 USD). 🤍"
+            )
+            hashtag_match = re.search(r"(\n+#\S+.*)$", ig_caption, flags=re.DOTALL)
+            if hashtag_match:
+                before = ig_caption[: hashtag_match.start()].rstrip()
+                tags = hashtag_match.group(1).lstrip("\n")
+                ig_caption = f"{before}\n\n{cta_block}\n\n{tags}"
+            else:
+                ig_caption = f"{ig_caption}\n\n{cta_block}"
+    else:
+        if slides and cta_soft:
+            slides[-1].body = "Escríbeme PAZ por mensaje privado y recibe tu guía gratuita."
+
+        if cta_soft and "mensaje privado" not in ig_caption.lower():
+            cta_block = (
+                "🎁 ¿Quieres mi guía gratuita «15 cambios de frase para recuperar Paz en Casa»?\n"
+                "📩 Escríbeme la palabra PAZ por mensaje privado y te la envío al instante. 🤍"
+            )
+            # Insert CTA block cleanly right before trailing hashtags if present
+            hashtag_match = re.search(r"(\n+#\S+.*)$", ig_caption, flags=re.DOTALL)
+            if hashtag_match:
+                before = ig_caption[: hashtag_match.start()].rstrip()
+                tags = hashtag_match.group(1).lstrip("\n")
+                ig_caption = f"{before}\n\n{cta_block}\n\n{tags}"
+            else:
+                ig_caption = f"{ig_caption}\n\n{cta_block}"
 
     return ContentPack(
         topic_id=item.id,
