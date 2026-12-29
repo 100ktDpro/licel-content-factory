@@ -1473,6 +1473,46 @@
           "id": "18436728034146783"
         }
       ]
+    },
+    {
+      "id": "34bbfc50bddf4d42",
+      "title": "En vez de «yo puedo solo con todo», prueba pedir ayuda antes de quebrarte",
+      "framework": "pregunta_pausa",
+      "series_key": "cambia_frase",
+      "episode_number": 5,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:w9X92ytB4AU",
+      "audio_id": "jamendo:1692533",
+      "source": "Serie: Cambia esta frase",
+      "url": "",
+      "published_at": "2026-12-29T18:07:48.178701+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18147274750617274"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18125773670283903"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1821165962804151"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "2234284567126850"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18157356139510541"
+        }
+      ]
     }
   ]
 }
