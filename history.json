@@ -1513,6 +1513,46 @@
           "id": "18157356139510541"
         }
       ]
+    },
+    {
+      "id": "1ba7fad7c6a2016b",
+      "title": "Soltar la necesidad de quedar bien con todos es el principio de la madurez emocional",
+      "framework": "sabiduria_de_sala",
+      "series_key": "limites",
+      "episode_number": 6,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:Jjs4bO4bJmI",
+      "audio_id": "jamendo:1460440",
+      "source": "Serie: Límites sin culpa",
+      "url": "",
+      "published_at": "2026-12-29T22:06:35.480870+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18098338856700834"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18041446814887260"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1821346342786113"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1555636399789265"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18025332926734659"
+        }
+      ]
     }
   ]
 }
