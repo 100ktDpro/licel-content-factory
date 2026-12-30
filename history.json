@@ -1598,6 +1598,46 @@
           "id": "18152966095575920"
         }
       ]
+    },
+    {
+      "id": "cb50f607a30438f1",
+      "title": "En vez de «¿por qué me pasa esto a mí?», prueba «¿qué decisión me toca hoy?»",
+      "framework": "antes_despues_pnl",
+      "series_key": "cambia_frase",
+      "episode_number": 6,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:rLHtu9BugOc",
+      "audio_id": "jamendo:1989321",
+      "source": "Serie: Cambia esta frase",
+      "url": "",
+      "published_at": "2026-12-30T13:05:46.082805+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18039790685882678"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18506701117109804"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1821987639388650"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1456100409624528"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18134817950301808"
+        }
+      ]
     }
   ]
 }
