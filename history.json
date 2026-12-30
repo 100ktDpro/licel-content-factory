@@ -1638,6 +1638,46 @@
           "id": "18134817950301808"
         }
       ]
+    },
+    {
+      "id": "d464f8264999ef94",
+      "title": "Cuando confundes servir con borrarte a ti mismo",
+      "framework": "verdad_con_ternura",
+      "series_key": "limites",
+      "episode_number": 7,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:sXZ8vvFrTCI",
+      "audio_id": "jamendo:1862234",
+      "source": "Serie: Límites sin culpa",
+      "url": "",
+      "published_at": "2026-12-30T16:06:59.651988+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18134328691864389"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18157533373556410"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1822160732704674"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "40886218624359921"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18079524800784283"
+        }
+      ]
     }
   ]
 }
