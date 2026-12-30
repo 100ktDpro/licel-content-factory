@@ -1553,6 +1553,51 @@
           "id": "18025332926734659"
         }
       ]
+    },
+    {
+      "id": "62ed8fe4239f7cfa",
+      "title": "Cuando tu hijo adolescente cierra la puerta: qué está intentando decirte sin palabras",
+      "framework": "escena_real",
+      "series_key": "conversaciones",
+      "episode_number": 6,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:44yetq2S99M",
+      "audio_id": "local:aqui_entrenas.mp3",
+      "source": "Serie: Conversaciones que evitas",
+      "url": "",
+      "published_at": "2026-12-30T01:09:04.768802+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "17924421327493854"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18050585096827531"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "18014224686006741"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1821463682774379"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1189022150502048"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18152966095575920"
+        }
+      ]
     }
   ]
 }
