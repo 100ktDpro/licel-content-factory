@@ -1718,6 +1718,46 @@
           "id": "17967316377079705"
         }
       ]
+    },
+    {
+      "id": "59a96fda1f0f2b64",
+      "title": "En vez de «no pasa nada», prueba decir «ahora estoy cansado, hablemos en una hora»",
+      "framework": "pregunta_pausa",
+      "series_key": "cambia_frase",
+      "episode_number": 7,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:eaJ0uU3E8gU",
+      "audio_id": "jamendo:1766061",
+      "source": "Serie: Cambia esta frase",
+      "url": "",
+      "published_at": "2026-12-30T22:07:38.293985+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18111653285427402"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18119119832174022"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1822442996009781"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1770796025058717"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18111092135001523"
+        }
+      ]
     }
   ]
 }
