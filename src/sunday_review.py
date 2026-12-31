@@ -196,6 +196,40 @@ Devuelve ÚNICAMENTE un JSON estricto con esta estructura:
         return False
 
 
+def _merge_validated_winners(
+    existing_learnings: dict[str, Any],
+    ranked: list[dict[str, Any]],
+    max_items: int = 10,
+) -> list[dict[str, Any]]:
+    """Maintain a permanent all-time Top 10 memory of validated winning hooks/angles."""
+    by_id: dict[str, dict[str, Any]] = {}
+    for w in existing_learnings.get("validated_winners", []):
+        wid = str(w.get("id", "")).strip()
+        if wid:
+            by_id[wid] = w
+
+    for p in ranked:
+        score = int(p.get("score", 0))
+        if score <= 0:
+            continue
+        pid = str(p.get("id", "")).strip()
+        if not pid:
+            continue
+        prev = by_id.get(pid)
+        if prev is None or score >= int(prev.get("score", 0)):
+            by_id[pid] = {
+                "id": pid,
+                "headline": p.get("headline", ""),
+                "series_key": p.get("series_key", "general"),
+                "avatar_segment": p.get("avatar_segment", "familia"),
+                "score": score,
+                "recorded_at": str(p.get("timestamp", ""))[:10],
+            }
+
+    merged = sorted(by_id.values(), key=lambda x: int(x.get("score", 0)), reverse=True)
+    return merged[:max_items]
+
+
 def _distill_learnings(ranked: list[dict[str, Any]], tests: dict[str, Any]) -> dict[str, Any]:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     preferred = os.getenv("GEMINI_MODEL", "gemini-flash-latest").strip() or "gemini-flash-latest"
@@ -320,6 +354,14 @@ def _write_markdown_report(
         except Exception:
             pass
 
+    validated = learnings.get("validated_winners", [])
+    if validated:
+        lines.extend(["", "## Memoria Histórica de Ganadores Validados (Top 10 Permanente)", ""])
+        for w in validated[:10]:
+            lines.append(
+                f"- **[{w.get('score', 0)} pts · `{w.get('avatar_segment', 'familia')}`]** {w.get('headline', '')}"
+            )
+
     lines.extend(["", "## Patrones ganadores (`learnings.json`)", ""])
     for h in learnings.get("top_hooks", []):
         lines.append(f"- **Gancho:** {h}")
@@ -368,12 +410,20 @@ def main() -> int:
         row["score"] = _score_post(row)
         enriched.append(row)
 
+    learnings_path = ROOT / "learnings.json"
+    existing_learnings: dict[str, Any] = {}
+    if learnings_path.exists():
+        try:
+            existing_learnings = json.loads(learnings_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing_learnings = {}
+
     enriched.sort(key=lambda x: x["score"], reverse=True)
     tests = _aggregate_tests(enriched)
     learnings = _distill_learnings(enriched, tests)
+    learnings["validated_winners"] = _merge_validated_winners(existing_learnings, enriched, max_items=10)
     repackaged = _repackage_winner_to_queue(enriched[0]) if enriched else False
 
-    learnings_path = ROOT / "learnings.json"
     learnings_path.write_text(json.dumps(learnings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     report_path = _write_markdown_report(enriched, tests, learnings, repackaged)
 

@@ -240,7 +240,8 @@
       "publish_story": true,
       "story_video": true,
       "publish_reel": true,
-      "reel_max_per_day": 1
+      "reel_max_per_day": 2,
+      "reel_slots": ["13:00", "20:00"]
     },
     "facebook": {
       "enabled": true,

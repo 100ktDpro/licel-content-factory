@@ -189,20 +189,44 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         story_rel_file = story_path.resolve().relative_to(ROOT.resolve()).as_posix()
         print(f"    Story generada: {story_rel_file}")
 
-    # Build swipeable video carousel, Story video & daily Reel with gentle royalty-free ambient music
-    today_prefix = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    reels_today = sum(
-        1
-        for entry in history_for_photos.get("published", [])
-        if str(entry.get("published_at", "")).startswith(today_prefix)
-        and any(r.get("platform") == "instagram_reel" and r.get("status") == "published" for r in entry.get("results", []))
-    )
+    # Build swipeable video carousel, Story video & strategic peak-hour Reels (13:00 & 20:00 local)
+    sched_cfg = config.get("schedule", {})
+    offset_h = int(sched_cfg.get("timezone_offset_hours", -5))
+    tz_local = timezone(timedelta(hours=offset_h))
+    now_local = datetime.now(timezone.utc).astimezone(tz_local)
+    today_local_str = now_local.strftime("%Y-%m-%d")
+    now_hhmm = now_local.strftime("%H:%M")
+
+    reels_today = 0
+    for entry in history_for_photos.get("published", []):
+        raw_ts = str(entry.get("published_at", "")).replace("Z", "+00:00")
+        if not raw_ts:
+            continue
+        try:
+            dt_loc = datetime.fromisoformat(raw_ts).astimezone(tz_local)
+        except ValueError:
+            continue
+        if dt_loc.strftime("%Y-%m-%d") == today_local_str and any(
+            r.get("platform") == "instagram_reel" and r.get("status") == "published"
+            for r in entry.get("results", [])
+        ):
+            reels_today += 1
+
     want_video_carousel = ig_cfg.get("mode") == "video_carousel" and len(rendered_paths) >= 2
     want_story_video = bool(ig_cfg.get("story_video", False) and story_rel_file)
+    reel_max = int(ig_cfg.get("reel_max_per_day", 2))
+    reel_slots: list[str] = sorted(ig_cfg.get("reel_slots", []))
+    if reel_slots:
+        due_reel_slots = [s for s in reel_slots if s <= now_hhmm]
+        reel_slot_open = reels_today < len(due_reel_slots)
+    else:
+        reel_slot_open = True
+
     want_reel = bool(
         ig_cfg.get("publish_reel", False)
         and len(rendered_paths) >= 2
-        and reels_today < int(ig_cfg.get("reel_max_per_day", 1))
+        and reels_today < reel_max
+        and reel_slot_open
     )
 
     audio_id: str | None = None
