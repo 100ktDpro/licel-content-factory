@@ -1934,6 +1934,48 @@
           "id": "18145995925725650"
         }
       ]
+    },
+    {
+      "id": "258f26930c17a515",
+      "title": "Tres preguntas de sobremesa que devuelven cercanía en menos de diez minutos",
+      "framework": "tres_senales",
+      "series_key": "conversaciones",
+      "episode_number": 8,
+      "avatar_segment": "familia",
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:5G8RFRAppvE",
+      "audio_id": "local:gracias_licel_coach.mp3",
+      "video_id": null,
+      "source": "Serie: Conversaciones que evitas",
+      "url": "",
+      "published_at": "2026-12-31T22:06:13.196491+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18250078504315158"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18141156610777642"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1823841769203237"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "2221743972037558"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18122563610162309"
+        }
+      ]
     }
   ]
 }
