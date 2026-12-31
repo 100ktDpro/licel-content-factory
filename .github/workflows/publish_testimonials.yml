@@ -1,0 +1,71 @@
+name: Publicar Reels y Stories de Testimonios Reales
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish-testimonials:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Publicar ambos testimonios en Instagram Reels (con feed) y Stories
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLIC_MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main
+        run: |
+          python - << 'EOF'
+          import os, time
+          from src.publishers.instagram import publish_reel, publish_story_video
+
+          base = os.environ["PUBLIC_MEDIA_BASE_URL"].rstrip("/")
+
+          items = [
+              (
+                  f"{base}/assets/testimonials/testimonio_1_reel.mp4",
+                  (
+                      "«Hace que encuentres las respuestas tú y logres esa transformación.» 🤍\n\n"
+                      "Esto es lo que pasa cuando dejas de cargar todo en silencio y aprendes a conversar "
+                      "con calma y firmeza en tu casa y en tu negocio.\n\n"
+                      "🌿 Si hoy necesitas saber exactamente qué decir en un momento difícil, entra hoy a mi "
+                      "App Interactiva de 7 Días + Botiquín de 12 situaciones en el enlace de mi perfil "
+                      "(licel.pages.dev) — acceso inmediato a precio de lanzamiento ($19 USD).\n\n"
+                      "📩 O escríbeme la palabra PAZ por mensaje privado si prefieres empezar con mi guía gratuita.\n\n"
+                      "#PazEnCasa #CoachingOntologico #TransformacionReal"
+                  ),
+              ),
+              (
+                  f"{base}/assets/testimonials/testimonio_2_reel.mp4",
+                  (
+                      "«Me siento feliz… y me siento liberada.» 🤍\n\n"
+                      "Detrás de cada conversación que cambia, hay un peso que por fin se suelta. "
+                      "Gracias por confiar tu proceso.\n\n"
+                      "🌿 Empieza hoy mismo en 5 minutos al día con mi App Interactiva «Qué Decir Cuando "
+                      "Todo Se Pone Difícil» (casa y negocio) desde el enlace de mi perfil (licel.pages.dev).\n\n"
+                      "📩 También puedes escribirme PAZ por mensaje privado para recibir mi guía gratuita.\n\n"
+                      "#PazEnCasa #PNL #BienestarEmocional"
+                  ),
+              ),
+          ]
+
+          for idx, (url, caption) in enumerate(items, start=1):
+              print(f"=== Publicando Testimonio #{idx} como Reel (en perfil) ===")
+              r = publish_reel(video_url=url, caption=caption, share_to_feed=True)
+              print("Reel:", r)
+              time.sleep(5)
+              print(f"=== Publicando Testimonio #{idx} como Story ===")
+              s = publish_story_video(video_url=url)
+              print("Story:", s)
+              time.sleep(5)
+          EOF
