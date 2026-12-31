@@ -252,6 +252,10 @@
       "enabled": true,
       "attach_image": true
     },
+    "youtube": {
+      "enabled": true,
+      "privacy_status": "public"
+    },
     "x": {
       "enabled": false
     },

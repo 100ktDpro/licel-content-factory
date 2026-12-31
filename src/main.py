@@ -12,7 +12,7 @@ from typing import Any
 from src.audio import get_background_audio
 from src.images import fetch_cover_image
 from src.model import ContentPack, Slide, generate_content
-from src.publishers import facebook, instagram, threads, tiktok, x
+from src.publishers import facebook, instagram, threads, tiktok, x, youtube
 from src.render import render_pack, render_reel_overlay_png, render_story
 from src.research import find_next_topic, load_history, save_history
 from src.video import (
@@ -513,6 +513,30 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
             results.append(res)
         except Exception as exc:
             results.append({"platform": "threads", "status": "error", "error": str(exc)})
+
+    if should_run("youtube"):
+        reel_rel = pending.get("reel_video_file")
+        if reel_rel:
+            yt_privacy = str(platforms_cfg.get("youtube", {}).get("privacy_status", "public"))
+            yt_prod = _with_src(product_url, "yt") if product_url else "https://licel.pages.dev/?src=yt"
+            yt_guide = _with_src(free_guide_url, "yt") if free_guide_url else "https://licel.pages.dev/guia-paz-en-casa?src=yt"
+            yt_desc = (
+                f"{pending.get('instagram_caption', '').strip()}\n\n"
+                f"📱 App Interactiva 7 Días «Qué Decir Cuando Todo Se Pone Difícil» ($19 USD):\n{yt_prod}\n\n"
+                f"🎁 Guía Gratuita (15 cambios de frase):\n{yt_guide}\n\n"
+                f"💬 Sesiones 1 a 1 con Licel:\nhttps://wa.me/519777708564\n\n"
+                f"#Shorts #PazEnCasa #LicelCoach #CoachingOntologico #PNL"
+            )
+            try:
+                res = youtube.publish_short(
+                    video_path=ROOT / reel_rel,
+                    title=str(pending.get("topic_title", "Paz en Casa · Licel Coach")),
+                    description=yt_desc,
+                    privacy_status=yt_privacy,
+                )
+                results.append(res)
+            except Exception as exc:
+                results.append({"platform": "youtube_shorts", "status": "error", "error": str(exc)})
 
     if should_run("x"):
         try:
