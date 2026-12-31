@@ -13,9 +13,16 @@ from src.audio import get_background_audio
 from src.images import fetch_cover_image
 from src.model import ContentPack, Slide, generate_content
 from src.publishers import facebook, instagram, threads, tiktok, x
-from src.render import render_pack, render_story
+from src.render import render_pack, render_reel_overlay_png, render_story
 from src.research import find_next_topic, load_history, save_history
-from src.video import ffmpeg_available, make_reel_video, make_slide_video, make_story_video
+from src.video import (
+    fetch_pixabay_video,
+    ffmpeg_available,
+    make_cinematic_reel_video,
+    make_reel_video,
+    make_slide_video,
+    make_story_video,
+)
 
 try:
     from dotenv import load_dotenv
@@ -163,6 +170,7 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
     story_video_rel_file: str | None = None
     reel_video_rel_file: str | None = None
     video_carousel_rel_files: list[str] = []
+    video_id: str | None = None
     ig_cfg = config.get("platforms", {}).get("instagram", {})
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     assets_music_dir = ROOT / "assets" / "music"
@@ -234,9 +242,56 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
 
             if want_reel:
                 reel_mp4 = media_dir / f"{stamp}_{pack.topic_id}_reel.mp4"
-                make_reel_video(rendered_paths, audio_path, reel_mp4, seconds_per_slide=3.2)
-                reel_video_rel_file = reel_mp4.resolve().relative_to(ROOT.resolve()).as_posix()
-                print(f"    Reel video con música: {reel_video_rel_file}")
+                used_video_ids = {
+                    str(entry["video_id"])
+                    for entry in history_for_photos.get("published", [])
+                    if entry.get("video_id") is not None
+                }
+                bg_video_path, fetched_vid_id = fetch_pixabay_video(
+                    pack.topic_title,
+                    output_dir=media_dir,
+                    used_video_ids=used_video_ids,
+                )
+                temp_overlays: list[Path] = []
+                try:
+                    if bg_video_path is not None and pack.slides:
+                        brand = config.get("brand", {})
+                        for s_idx, slide in enumerate(pack.slides, start=1):
+                            ov_path = media_dir / f"_temp_ov_{stamp}_{s_idx:02d}.png"
+                            render_reel_overlay_png(
+                                slide=slide,
+                                index=s_idx,
+                                total=len(pack.slides),
+                                brand_name=brand.get("name", "Licel"),
+                                handle=brand.get("handle", "@licel.coach"),
+                                visual_cfg=config.get("visual", {}),
+                                output_path=ov_path,
+                            )
+                            temp_overlays.append(ov_path)
+                        make_cinematic_reel_video(
+                            overlay_pngs=temp_overlays,
+                            bg_video_mp4=bg_video_path,
+                            audio_path=audio_path,
+                            output_mp4=reel_mp4,
+                            seconds_per_slide=3.2,
+                        )
+                        video_id = fetched_vid_id
+                        reel_video_rel_file = reel_mp4.resolve().relative_to(ROOT.resolve()).as_posix()
+                        print(f"    Reel cinematográfico con video real + música: {reel_video_rel_file}")
+                    else:
+                        make_reel_video(rendered_paths, audio_path, reel_mp4, seconds_per_slide=3.2)
+                        reel_video_rel_file = reel_mp4.resolve().relative_to(ROOT.resolve()).as_posix()
+                        print(f"    Reel video con música: {reel_video_rel_file}")
+                except Exception as reel_exc:
+                    print(f"[video] Aviso Reel cinematográfico ({reel_exc}); usando respaldo de tarjetas.")
+                    make_reel_video(rendered_paths, audio_path, reel_mp4, seconds_per_slide=3.2)
+                    reel_video_rel_file = reel_mp4.resolve().relative_to(ROOT.resolve()).as_posix()
+                    print(f"    Reel video con música (respaldo): {reel_video_rel_file}")
+                finally:
+                    for ov in temp_overlays:
+                        ov.unlink(missing_ok=True)
+                    if bg_video_path is not None and bg_video_path.exists():
+                        bg_video_path.unlink(missing_ok=True)
         except Exception as exc:
             print(f"[video] Aviso: fallo generando video con música ({exc}); se continúa con imágenes.")
         finally:
@@ -254,10 +309,12 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
         "framework": pack.framework,
         "series_key": pack.series_key,
         "episode_number": pack.episode_number,
+        "avatar_segment": getattr(pack, "avatar_segment", "familia"),
         "is_product_post": is_product_post,
         "cover_style": cover_style,
         "photo_id": photo_id,
         "audio_id": audio_id,
+        "video_id": video_id,
         "source": pack.source_name,
         "source_url": pack.source_url,
         "files": rel_files,
@@ -367,17 +424,25 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
     product_url = str(config.get("content", {}).get("product_url", "")).strip()
     is_product_post = bool(pending.get("is_product_post", False)) and bool(product_url)
 
+    def _with_src(url: str, src: str) -> str:
+        if not url:
+            return ""
+        sep = "&" if "?" in url else "?"
+        return f"{url}{sep}src={src}"
+
     if should_run("facebook"):
         fb_page_name = platforms_cfg.get("facebook", {}).get("page_name", "Licel Terreros")
         fb_caption = pending.get("instagram_caption", "")
         if is_product_post:
+            fb_prod = _with_src(product_url, "fb")
             if product_url not in fb_caption:
                 fb_caption = (
                     f"{fb_caption}\n\n"
-                    f"App Interactiva «Qué Decir Cuando Todo Se Pone Difícil» ($19 USD lanzamiento):\n{product_url}"
+                    f"App Interactiva «Qué Decir Cuando Todo Se Pone Difícil» ($19 USD lanzamiento):\n{fb_prod}"
                 )
         elif free_guide_url and free_guide_url not in fb_caption:
-            fb_caption = f"{fb_caption}\n\nGuía gratuita «15 cambios de frase para Paz en Casa»:\n{free_guide_url}"
+            fb_guide = _with_src(free_guide_url, "fb")
+            fb_caption = f"{fb_caption}\n\nGuía gratuita «15 cambios de frase para Paz en Casa»:\n{fb_guide}"
         try:
             res = facebook.publish(
                 image_urls=image_urls,
@@ -401,14 +466,16 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
     if should_run("threads"):
         th_text = pending.get("threads_text", "").strip()
         if is_product_post:
+            th_prod = _with_src(product_url, "threads")
             if product_url not in th_text:
-                suffix = f"\n\nApp 7 días «Qué Decir Cuando Todo Se Pone Difícil» ($19):\n{product_url}"
+                suffix = f"\n\nApp 7 días «Qué Decir Cuando Todo Se Pone Difícil» ($19):\n{th_prod}"
                 max_base = 500 - len(suffix)
                 if max_base > 60:
                     base = th_text[:max_base].rsplit(" ", 1)[0].rstrip(".,;:") if len(th_text) > max_base else th_text
                     th_text = f"{base}{suffix}"
         elif free_guide_url and free_guide_url not in th_text:
-            suffix = f"\n\nGuía gratis Paz en Casa:\n{free_guide_url}"
+            th_guide = _with_src(free_guide_url, "threads")
+            suffix = f"\n\nGuía gratis Paz en Casa:\n{th_guide}"
             max_base = 500 - len(suffix)
             if max_base > 60:
                 base = th_text[:max_base].rsplit(" ", 1)[0].rstrip(".,;:") if len(th_text) > max_base else th_text
@@ -450,9 +517,11 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
                 "framework": pending.get("framework"),
                 "series_key": pending.get("series_key"),
                 "episode_number": pending.get("episode_number"),
+                "avatar_segment": pending.get("avatar_segment", "familia"),
                 "cover_style": pending.get("cover_style"),
                 "photo_id": pending.get("photo_id"),
                 "audio_id": pending.get("audio_id"),
+                "video_id": pending.get("video_id"),
                 "source": pending.get("source"),
                 "url": pending.get("source_url"),
                 "published_at": datetime.now(timezone.utc).isoformat(),

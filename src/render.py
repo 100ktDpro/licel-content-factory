@@ -551,3 +551,98 @@ def render_pack(
 
     cleanup_old_media(media_dir, keep_last=keep_last)
     return paths
+
+
+def render_reel_overlay_png(
+    slide: Slide,
+    index: int,
+    total: int,
+    brand_name: str,
+    handle: str,
+    visual_cfg: dict[str, Any],
+    output_path: Path,
+) -> Path:
+    """Render a transparent 1080x1920 RGBA editorial text overlay for cinematic moving-video Reels."""
+    width, height = 1080, 1920
+    c = visual_cfg.get("colors", {})
+    accent_hex = c.get("close_accent", "#D4A373")
+    text_color = (247, 243, 237, 255)
+    muted_color = (224, 216, 207, 245)
+
+    r_a = int(accent_hex[1:3], 16)
+    g_a = int(accent_hex[3:5], 16)
+    b_a = int(accent_hex[5:7], 16)
+    accent_rgba = (r_a, g_a, b_a, 255)
+
+    img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    # Subtle warm dark espresso gradient scrim so white serif text pops cleanly over any moving video.
+    for y in range(height):
+        # Slightly darker in the middle text zone and top/bottom safe zones
+        dist_center = abs(y - height * 0.48) / (height * 0.52)
+        alpha = int(170 - 45 * min(1.0, dist_center))
+        if y < 220 or y > height - 340:
+            alpha = max(alpha, 155)
+        draw.line([(0, y), (width, y)], fill=(28, 23, 20, alpha))
+
+    left = 108
+    right = width - 108
+    max_w = right - left
+    center_x = width // 2
+
+    font_tag = _load_font(SANS_BOLD_CANDIDATES, 26)
+    font_headline = _load_font(SERIF_BOLD_CANDIDATES, 68 if index == 1 else 62)
+    font_body = _load_font(SANS_REGULAR_CANDIDATES, 36)
+    font_brand = _load_font(SERIF_BOLD_CANDIDATES, 34)
+    font_handle = _load_font(SANS_REGULAR_CANDIDATES, 26)
+
+    # Top tag inside safe zone (below IG Reels header)
+    tag_text = f"—  {slide.tag.upper()}  —"
+    tb = draw.textbbox((0, 0), tag_text, font=font_tag)
+    draw.text((center_x - (tb[2] - tb[0]) // 2, 310), tag_text, font=font_tag, fill=accent_rgba)
+
+    headline_lines = _wrap_text(draw, slide.headline, font_headline, max_w)[:6]
+    body_lines = _wrap_text(draw, slide.body, font_body, max_w - 30)[:4]
+
+    h_line_h = int((68 if index == 1 else 62) * 1.24)
+    b_line_h = int(36 * 1.44)
+    block_h = len(headline_lines) * h_line_h + (84 + len(body_lines) * b_line_h if body_lines else 0)
+    y = max(430, (height - block_h) // 2 - 40)
+
+    for line in headline_lines:
+        lb = draw.textbbox((0, 0), line, font=font_headline)
+        lx = center_x - (lb[2] - lb[0]) // 2
+        draw.text((lx + 2, y + 3), line, font=font_headline, fill=(15, 12, 10, 140))
+        draw.text((lx, y), line, font=font_headline, fill=text_color)
+        y += h_line_h
+
+    if body_lines:
+        y += 34
+        draw.line([(center_x - 52, y), (center_x + 52, y)], fill=accent_rgba, width=4)
+        y += 38
+        for line in body_lines:
+            bb = draw.textbbox((0, 0), line, font=font_body)
+            bx = center_x - (bb[2] - bb[0]) // 2
+            draw.text((bx, y), line, font=font_body, fill=muted_color)
+            y += b_line_h
+
+    # Clean progress indicator & signature above IG Reels bottom caption zone (y ~ 1520)
+    sig_y = height - 410
+    nb = draw.textbbox((0, 0), f"{brand_name}  ·  {handle}", font=font_brand)
+    draw.text((center_x - (nb[2] - nb[0]) // 2, sig_y), f"{brand_name}  ·  {handle}", font=font_brand, fill=text_color)
+
+    bar_y = sig_y + 68
+    bar_left = 260
+    bar_right = width - 260
+    gap = 12
+    seg_w = (bar_right - bar_left - gap * (total - 1)) // max(1, total)
+    for i in range(total):
+        x0 = bar_left + i * (seg_w + gap)
+        x1 = x0 + seg_w
+        fill = accent_rgba if i < index else (255, 255, 255, 70)
+        draw.rounded_rectangle([x0, bar_y, x1, bar_y + 7], radius=4, fill=fill)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(output_path, format="PNG")
+    return output_path

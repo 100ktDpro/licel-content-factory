@@ -96,6 +96,7 @@ class ContentPack:
     series_key: str = ""
     series_label: str = ""
     episode_number: int = 0
+    avatar_segment: str = "familia"
 
 
 def _extract_json(raw_text: str) -> dict[str, Any]:
@@ -127,6 +128,33 @@ def _load_learnings() -> str:
         return ""
 
 
+def _load_text_guide(filename: str, max_chars: int = 2400) -> str:
+    path = ROOT / filename
+    if not path.exists():
+        return ""
+    return path.read_text(encoding="utf-8").strip()[:max_chars]
+
+
+def _load_market_trends() -> str:
+    trends_path = ROOT / "market_trends.json"
+    if not trends_path.exists():
+        return ""
+    try:
+        data = json.loads(trends_path.read_text(encoding="utf-8"))
+        return json.dumps(data, ensure_ascii=False, indent=2)[:1600]
+    except Exception:
+        return ""
+
+
+def _detect_avatar_segment(text: str) -> str:
+    low = (text or "").lower()
+    if any(k in low for k in ("negocio", "empresa", "cliente", "socio", "equipo", "trabajo", "jefe", "cobrar", "empresario", "comerciante")):
+        return "negocio"
+    if any(k in low for k in ("pareja", "matrimonio", "esposo", "esposa", "novio", "novia")):
+        return "pareja"
+    return "familia"
+
+
 def _build_prompt(item: ResearchItem, config: dict[str, Any], framework: dict[str, str]) -> str:
     brand = config.get("brand", {})
     content_cfg = config.get("content", {})
@@ -138,6 +166,9 @@ def _build_prompt(item: ResearchItem, config: dict[str, Any], framework: dict[st
     tone = brand.get("tone", "cálido, sabio, sereno y directo")
     taste_guide = _load_taste_guide()
     learnings_text = _load_learnings()
+    avatar_guide = _load_text_guide("avatar.md", max_chars=2400)
+    offers_guide = _load_text_guide("offers.md", max_chars=1400)
+    market_trends = _load_market_trends()
 
     series_tag = (
         f"{item.series_label} · EP. {item.episode_number:02d}"
@@ -153,6 +184,9 @@ def _build_prompt(item: ResearchItem, config: dict[str, Any], framework: dict[st
     )
 
     taste_block = f"\nGUÍA DE GUSTO EDITORIAL (taste.md — cúmplela al pie de la letra):\n{taste_guide}\n" if taste_guide else ""
+    avatar_block = f"\nMAPA DE AVATARES COMPRADORES (avatar.md — habla al dolor real de uno de estos perfiles):\n{avatar_guide}\n" if avatar_guide else ""
+    offers_block = f"\nESCALERA DE OFERTAS ACTIVAS (offers.md):\n{offers_guide}\n" if offers_guide else ""
+    trends_block = f"\nINTELIGENCIA FRESCA DEL MERCADO HISPANO (market_trends.json — úsala como inspiración sin copiar marcas):\n{market_trends}\n" if market_trends else ""
     learnings_block = (
         f"\nAPRENDIZAJES RECIENTES DE LA AUDIENCIA REAL (learnings.json — prioriza lo que más conecta):\n{learnings_text}\n"
         if learnings_text
@@ -166,7 +200,7 @@ La comunicación es TODO: el lector debe sentir que lee a una mujer sabia, seren
 Idioma: {lang} (español natural, cálido y elegante)
 Nicho: {niche}
 Tono: {tone}
-{series_block}{taste_block}{learnings_block}
+{series_block}{taste_block}{avatar_block}{offers_block}{trends_block}{learnings_block}
 Formato editorial de HOY: {framework['name']}
 Cómo construirlo: {framework['guide']}
 
@@ -494,6 +528,10 @@ def generate_content(
             else:
                 ig_caption = f"{ig_caption}\n\n{cta_block}"
 
+    avatar_seg = _detect_avatar_segment(
+        f"{item.title} {slides[0].headline if slides else ''} {ig_caption}"
+    )
+
     return ContentPack(
         topic_id=item.id,
         topic_title=item.title,
@@ -508,4 +546,5 @@ def generate_content(
         series_key=item.series_key,
         series_label=item.series_label,
         episode_number=item.episode_number,
+        avatar_segment=avatar_seg,
     )

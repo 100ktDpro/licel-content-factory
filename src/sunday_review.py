@@ -84,6 +84,7 @@ def _load_history_index() -> dict[str, dict[str, Any]]:
                     "series_key": entry.get("series_key") or "general",
                     "cover_style": entry.get("cover_style") or "photo_dark",
                     "framework": entry.get("framework") or "general",
+                    "avatar_segment": entry.get("avatar_segment") or "familia",
                 }
     return index
 
@@ -97,11 +98,13 @@ def _score_post(post: dict[str, Any]) -> int:
 
 
 def _aggregate_tests(ranked: list[dict[str, Any]]) -> dict[str, dict[str, dict[str, Any]]]:
-    """Compute average score by series_key and cover_style (How to test your posts)."""
+    """Compute average score by series_key, avatar_segment, and cover_style."""
     by_series: dict[str, list[int]] = defaultdict(list)
+    by_avatar: dict[str, list[int]] = defaultdict(list)
     by_cover: dict[str, list[int]] = defaultdict(list)
     for p in ranked:
         by_series[str(p.get("series_key") or "general")].append(int(p["score"]))
+        by_avatar[str(p.get("avatar_segment") or "familia")].append(int(p["score"]))
         by_cover[str(p.get("cover_style") or "photo_dark")].append(int(p["score"]))
 
     def summarize(groups: dict[str, list[int]]) -> dict[str, dict[str, Any]]:
@@ -110,7 +113,11 @@ def _aggregate_tests(ranked: list[dict[str, Any]]) -> dict[str, dict[str, dict[s
             out[k] = {"count": len(scores), "avg_score": round(sum(scores) / max(1, len(scores)), 2)}
         return out
 
-    return {"by_series": summarize(by_series), "by_cover_style": summarize(by_cover)}
+    return {
+        "by_series": summarize(by_series),
+        "by_avatar": summarize(by_avatar),
+        "by_cover_style": summarize(by_cover),
+    }
 
 
 def _repackage_winner_to_queue(winner: dict[str, Any]) -> bool:
@@ -293,11 +300,25 @@ def _write_markdown_report(
             f"{p.get('like_count', 0)} | {p.get('comments_count', 0)} | {ins.get('saved', 0)} | **{p['score']}** |"
         )
 
-    lines.extend(["", "## Testeo por Serie y Estilo de Portada", "", "| Categoría | Publicaciones | Puntaje promedio |", "| :--- | ---: | ---: |"])
+    lines.extend(["", "## Testeo por Serie, Avatar y Estilo de Portada", "", "| Categoría | Publicaciones | Puntaje promedio |", "| :--- | ---: | ---: |"])
     for key, stats in tests.get("by_series", {}).items():
         lines.append(f"| Serie: `{key}` | {stats['count']} | {stats['avg_score']} |")
+    for key, stats in tests.get("by_avatar", {}).items():
+        lines.append(f"| Avatar: `{key}` | {stats['count']} | {stats['avg_score']} |")
     for key, stats in tests.get("by_cover_style", {}).items():
         lines.append(f"| Portada: `{key}` | {stats['count']} | {stats['avg_score']} |")
+
+    trends_path = ROOT / "market_trends.json"
+    if trends_path.exists():
+        try:
+            tdata = json.loads(trends_path.read_text(encoding="utf-8"))
+            hooks = tdata.get("hot_hooks", [])
+            if hooks:
+                lines.extend(["", "## Espía del Mercado Hispano (`market_trends.json`)", ""])
+                for hh in hooks[:5]:
+                    lines.append(f"- **Tendencia / Gancho:** {hh}")
+        except Exception:
+            pass
 
     lines.extend(["", "## Patrones ganadores (`learnings.json`)", ""])
     for h in learnings.get("top_hooks", []):
@@ -339,6 +360,7 @@ def main() -> int:
             "like_count": int(item.get("like_count", 0)),
             "comments_count": int(item.get("comments_count", 0)),
             "series_key": meta.get("series_key", "general"),
+            "avatar_segment": meta.get("avatar_segment", "familia"),
             "cover_style": meta.get("cover_style", "photo_dark"),
             "framework": meta.get("framework", "general"),
             "insights": insights,

@@ -1,16 +1,18 @@
-name: Rutina de Domingo (Aprendizaje Semanal)
+name: Inteligencia de Mercado y Automejora (Miércoles y Domingo)
 
 on:
   schedule:
-    # Cada domingo a las 21:17 UTC-5 (lunes 02:17 UTC)
-    - cron: "17 2 * * 1"
+    # Miércoles 12:17 p.m. UTC-5 (17:17 UTC)
+    - cron: "17 17 * * 3"
+    # Domingo 12:17 p.m. UTC-5 (17:17 UTC)
+    - cron: "17 17 * * 0"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  sunday-review:
+  biweekly-intelligence:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
@@ -25,6 +27,12 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
+      - name: Espía del mercado hispano (market_trends.json)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+        run: python -m src.market_spy
+
       - name: Analizar métricas reales y actualizar learnings.json
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -33,10 +41,10 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
         run: python -m src.sunday_review
 
-      - name: Guardar aprendizajes y reporte semanal
+      - name: Guardar inteligencia de mercado, aprendizajes y reporte
         run: |
           git config user.name "content-factory-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add learnings.json reports/ queue.json
-          git commit -m "sunday: actualizar learnings.json, reporte y ganador reempaquetado [skip ci]" || exit 0
+          git add market_trends.json learnings.json reports/ queue.json
+          git commit -m "intelligence: actualizar espía del mercado, learnings.json y reporte [skip ci]" || exit 0
           git push
