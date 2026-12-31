@@ -1887,6 +1887,53 @@
           "id": "18357716377268549"
         }
       ]
+    },
+    {
+      "id": "d1038aed6358c3a5",
+      "title": "La diferencia entre acompañar a un adulto que amas y cargar sus consecuencias",
+      "framework": "verdad_con_ternura",
+      "series_key": "limites",
+      "episode_number": 9,
+      "avatar_segment": "familia",
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:D6ThGHDzK64",
+      "audio_id": "jamendo:1920058",
+      "video_id": "pixabay_vid:322244",
+      "source": "Serie: Límites sin culpa",
+      "url": "",
+      "published_at": "2026-12-31T18:05:32.248699+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18134131093847747"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18102239360672346"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "17901139998621479"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1823572552563492"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1971048043881244"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18145995925725650"
+        }
+      ]
     }
   ]
 }
