@@ -1,48 +1,55 @@
 {
-  "updated_at": "2026-12-28T09:50:30.097679+00:00",
+  "top_hooks": [
+    "Uso del dolor somático y corporal ante la carga emocional (ej. 'el cuerpo no pide vacaciones')",
+    "Validación de la incomodidad frente al complacer a otros (ej. 'decir que sí por miedo a incomodar')",
+    "Frases directas que confrontan creencias arraigadas sobre la madurez y el aguantar"
+  ],
+  "winning_topics": [
+    "Carga mental y asunción de responsabilidades ajenas en el ámbito familiar",
+    "Establecimiento de límites reales frente al miedo a la desaprobación",
+    "El impacto físico y emocional de callar necesidades personales por buscar paz ficticia"
+  ],
+  "avoid": [
+    "Abusar de portadas o formatos fuera del estilo 'photo_dark'",
+    "Enfoques excesivamente largos o densos al inicio que no logren enganchar desde el dolor cotidiano"
+  ],
+  "weekly_note": "Prioriza contenido de la serie general con estilo visual photo_dark, enfocándote en ganchos sobre el cansancio corporal y la culpa por poner límites en casa.",
+  "updated_at": "2026-12-31T02:50:04.837596+00:00",
   "posts_analyzed": 40,
   "tests": {
     "by_series": {
       "general": {
-        "count": 30,
-        "avg_score": 1.1
-      },
-      "conversaciones": {
-        "count": 3,
-        "avg_score": 0.33
-      },
-      "limites": {
-        "count": 4,
-        "avg_score": 0.0
+        "count": 14,
+        "avg_score": 1.0
       },
       "cambia_frase": {
-        "count": 3,
-        "avg_score": 0.0
+        "count": 7,
+        "avg_score": 0.14
+      },
+      "conversaciones": {
+        "count": 9,
+        "avg_score": 0.11
+      },
+      "limites": {
+        "count": 10,
+        "avg_score": 0.1
+      }
+    },
+    "by_avatar": {
+      "familia": {
+        "count": 40,
+        "avg_score": 0.42
       }
     },
     "by_cover_style": {
       "photo_dark": {
         "count": 39,
-        "avg_score": 0.87
+        "avg_score": 0.44
       },
       "editorial_cream": {
         "count": 1,
         "avg_score": 0.0
       }
     }
-  },
-  "top_hooks": [
-    "A veces el cuerpo no pide vacaciones, pide dejar de cargar con lo que no nos corresponde.",
-    "Decir que sí por miedo a incomodar no es amor, es supervivencia malentendida. El cuerpo siempre termina cobran",
-    "Nos convencemos de que si aflojamos un poco la rienda, todo se va a desmoronar."
-  ],
-  "winning_topics": [
-    "pareja y escucha sin ego",
-    "padres ocupados y presencia",
-    "límites sin culpa"
-  ],
-  "avoid": [
-    "titulares genéricos o abstractos"
-  ],
-  "weekly_note": "Seguir priorizando escenas cotidianas y contrastes emocionales claros."
+  }
 }

@@ -1,0 +1,34 @@
+{
+  "hot_hooks": [
+    "Liderar sin parar te está costando la salud y nadie te lo dice.",
+    "Tus hijos prefieren hablarle a una pantalla antes que a ti.",
+    "Poner límites no te hace mala madre, te devuelve la paz.",
+    "Otra discusión calcada y el mismo silencio frío en casa.",
+    "Si no sabes decir que no en tu negocio, ya no tienes vida."
+  ],
+  "angles_by_avatar": {
+    "negocio": "Desmitificar el liderazgo de sacrificio constante mostrando cómo el desgaste silencioso destruye la rentabilidad y el bienestar del empresario.",
+    "pareja": "Atacar el ciclo destructivo de discusiones vacías y silencios prolongados ofreciendo herramientas de comunicación directa para salir del estancamiento.",
+    "familia": "Liberar a los padres del peso de la culpa y la exigencia de perfección, enseñando a poner límites firmes sin remordimientos."
+  },
+  "suggested_topics": [
+    {
+      "avatar": "negocio",
+      "topic": "Cómo ponerle un freno al equipo y a tus clientes sin sentir culpa"
+    },
+    {
+      "avatar": "pareja",
+      "topic": "Por qué se evitan las conversaciones incómodas y cómo empezar a hablar de verdad"
+    },
+    {
+      "avatar": "familia",
+      "topic": "Estrategias prácticas para decir 'no' a tus hijos sin gritos ni remordimientos"
+    },
+    {
+      "avatar": "negocio",
+      "topic": "El costo oculto de cargar con todo tu negocio solo sobre los hombros"
+    }
+  ],
+  "updated_at": "2026-12-31T02:49:19.011227+00:00",
+  "signals_scanned": 10
+}
