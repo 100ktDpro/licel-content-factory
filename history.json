@@ -1803,6 +1803,48 @@
           "id": "17924457309538364"
         }
       ]
+    },
+    {
+      "id": "repack_18462923002133063",
+      "title": "No necesitas un viaje lejos. Necesitas soltar lo ajeno.",
+      "framework": "repackage_winner",
+      "series_key": "general",
+      "episode_number": 0,
+      "avatar_segment": "familia",
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:xAQdrztRZ9Y",
+      "audio_id": "local:aqui_entrenas.mp3",
+      "video_id": null,
+      "source": "Reempaquetado del ganador semanal",
+      "url": "",
+      "published_at": "2026-12-31T13:05:05.662573+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18126052036753758"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18290609452291197"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1823122135941867"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "2095319737822299"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "17898365136620700"
+        }
+      ]
     }
   ]
 }
