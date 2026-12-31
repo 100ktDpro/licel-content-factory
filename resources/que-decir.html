@@ -206,6 +206,49 @@
       margin-top: 8px;
     }
 
+    /* Testimonials */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 660px) {
+      .testi-grid { grid-template-columns: 1fr; }
+    }
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(35, 31, 29, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .testi-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center 22%;
+      border-bottom: 2px solid rgba(198, 147, 99, 0.35);
+    }
+    .testi-body {
+      padding: 16px 18px 18px 18px;
+    }
+    .testi-quote {
+      font-family: Georgia, "DejaVu Serif", serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0 0 10px 0;
+      font-style: italic;
+    }
+    .testi-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 0.03em;
+    }
+
     /* Offer Box */
     .offer-box {
       background: var(--ink);
@@ -384,6 +427,34 @@
         <div class="dont-box">«Bueno, por esta vez te lo incluyo gratis…» (te desgasta y te quita autoridad)</div>
         <div style="font-size:12px; font-weight:700; color:var(--ok-ink); text-transform:uppercase;">Qué SÍ decir (con botón para copiar)</div>
         <div class="do-box">«Con gusto podemos sumar ese cambio. Como está fuera del alcance inicial, te paso la cotización adicional para que me confirmes si avanzamos.»</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIAS REALES (PRUEBA SOCIAL) -->
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow-dark">Personas reales · Resultados reales</div>
+      <h2>Lo que dicen quienes ya vivieron un proceso con Licel</h2>
+      <div class="testi-grid">
+        <article class="testi-card">
+          <img src="img/testimonio-1.jpg" alt="Testimonio real con Licel Coach" class="testi-img" />
+          <div class="testi-body">
+            <p class="testi-quote">
+              «Estoy realmente muy agradecida porque es una coach maravillosa. Te hace cambiar, sentir esos cambios, hace que encuentres las respuestas tú y logres esa transformación.»
+            </p>
+            <div class="testi-meta">Participante presencial · Coaching con Licel</div>
+          </div>
+        </article>
+        <article class="testi-card">
+          <img src="img/testimonio-2.jpg" alt="Testimonio grupal real con Licel Coach" class="testi-img" />
+          <div class="testi-body">
+            <p class="testi-quote">
+              «Me siento feliz… en el trabajo grupal la he visto crecer y yo también me siento liberada, estoy contenta. Te agradezco mucho la atención.»
+            </p>
+            <div class="testi-meta">Participante de taller grupal · Licel Coach</div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
