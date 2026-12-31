@@ -1758,6 +1758,51 @@
           "id": "18111092135001523"
         }
       ]
+    },
+    {
+      "id": "e686f2de799152df",
+      "title": "Cómo decir «no puedo esta vez» sin inventar excusas largas",
+      "framework": "sabiduria_de_sala",
+      "series_key": "limites",
+      "episode_number": 8,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:W1lkzFvXxIs",
+      "audio_id": "local:gracias_licel_coach.mp3",
+      "source": "Serie: Límites sin culpa",
+      "url": "",
+      "published_at": "2026-12-31T01:08:53.550773+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18098138726229703"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18522272341099847"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "18138208153787555"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1822563949331019"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1202505598820671"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "17924457309538364"
+        }
+      ]
     }
   ]
 }
