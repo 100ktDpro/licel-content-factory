@@ -1845,6 +1845,48 @@
           "id": "17898365136620700"
         }
       ]
+    },
+    {
+      "id": "002c8f7c8dbf70fc",
+      "title": "En vez de «tienes que entenderme», prueba «¿puedo contarte cómo lo viví yo?»",
+      "framework": "antes_despues_pnl",
+      "series_key": "cambia_frase",
+      "episode_number": 8,
+      "avatar_segment": "pareja",
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:F0rP-qS-ZXQ",
+      "audio_id": "jamendo:1270604",
+      "video_id": null,
+      "source": "Serie: Cambia esta frase",
+      "url": "",
+      "published_at": "2026-12-31T16:07:22.831803+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "17993606087888905"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18126460720946117"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1823319119255502"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "2254229078811420"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18357716377268549"
+        }
+      ]
     }
   ]
 }
