@@ -2028,6 +2028,63 @@
           "reason": "Faltan YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET o YOUTUBE_REFRESH_TOKEN"
         }
       ]
+    },
+    {
+      "id": "2b3bcbf2959b0085",
+      "title": "Exhortan a mantener el bienestar emocional para despedir el año",
+      "framework": "sabiduria_de_sala",
+      "series_key": "",
+      "episode_number": 0,
+      "avatar_segment": "negocio",
+      "quality_score": 7.2,
+      "judge_summary": {
+        "passed": false,
+        "avg_score": 7.2,
+        "min_score": 6.5,
+        "weakest_judge": "conversion_profit",
+        "scores": {
+          "negocio": 6.8,
+          "pareja_familia": 7.5,
+          "voz_anti_ia": 8.2,
+          "retencion_viral": 7.0,
+          "conversion_profit": 6.5
+        },
+        "rounds_used": 1
+      },
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:AekoUJBkcII",
+      "audio_id": "jamendo:15664",
+      "video_id": null,
+      "source": "Google News - Inteligencia Emocional",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQV2ZTVlczcVNid2RYanJWVlk4NGt2b2R6Q1lQUkdFdkpaXy15R0xpTTdjb190V25tSUhHREVGeEdtMTlsb2thRDh1aF9VVklmd0s4QkhQZzdUc2tmNDY4Wkttdy1YQXB5QjRqQWN3dGRmejZyVE5UMmgzSW1qX2toek9HcEdONGdIang4RExFUmdHaWh5Tk45S1gzVDV3VXAzNEE0SF9R0gGrAUFVX3lxTE5aZ3hsbkhYRllGQVNuUzhjVV9kX0xfNDBwQWdDQWhlcHFPZDNLMm1RSXpoLUZ5MW5LZjNyTWJzZERrOW04a3lULS1UZllCa2VmT2F4S1F1SHN3NU9IblU3c0FHM1Q5cE9hc21TQXA4NExZb3VrUVo5NjlKQjJPUGxMOFhxTmw2RVk3VkNyd2YwQTRmdU5OOUl6elpsU2tHNTBDLVFWd1dXbHk0Yw?oc=5",
+      "published_at": "2027-01-01T13:07:20.557617+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18520333333102859"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18077384759780735"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1824595415794539"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1685767433347285"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18141336700671364"
+        }
+      ]
     }
   ]
 }
