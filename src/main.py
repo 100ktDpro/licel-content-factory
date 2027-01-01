@@ -297,7 +297,7 @@ def prepare_pack(config: dict[str, Any], allow_fallback: bool = True) -> dict[st
                             bg_video_mp4=bg_video_path,
                             audio_path=audio_path,
                             output_mp4=reel_mp4,
-                            seconds_per_slide=3.2,
+                            seconds_per_slide=3.5,
                         )
                         video_id = fetched_vid_id
                         reel_video_rel_file = reel_mp4.resolve().relative_to(ROOT.resolve()).as_posix()

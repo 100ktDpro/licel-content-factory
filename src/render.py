@@ -577,15 +577,8 @@ def render_reel_overlay_png(
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    # Subtle warm dark espresso gradient scrim so white serif text pops cleanly over any moving video.
-    for y in range(height):
-        # Slightly darker in the middle text zone and top/bottom safe zones
-        dist_center = abs(y - height * 0.48) / (height * 0.52)
-        alpha = int(170 - 45 * min(1.0, dist_center))
-        if y < 220 or y > height - 340:
-            alpha = max(alpha, 155)
-        draw.line([(0, y), (width, y)], fill=(28, 23, 20, alpha))
-
+    # Keep overlay background 100% transparent (the steady dark cinematic tint lives on the video stream
+    # so transitions between slides fade smoothly with ZERO brightness flicker!).
     left = 108
     right = width - 108
     max_w = right - left

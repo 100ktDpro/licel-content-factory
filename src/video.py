@@ -232,17 +232,20 @@ def make_cinematic_reel_video(
     bg_video_mp4: Path,
     audio_path: Path,
     output_mp4: Path,
-    seconds_per_slide: float = 3.2,
+    seconds_per_slide: float = 3.5,
 ) -> Path:
-    """Composite transparent editorial typography overlays over real moving HD video + music (1080x1920)."""
+    """Composite silky-smooth fading editorial typography over steady dark-tinted moving HD video + music (1080x1920)."""
     if not ffmpeg_available():
         raise RuntimeError("ffmpeg no está instalado en este entorno.")
     if not overlay_pngs:
         raise ValueError("No hay overlays para construir el Reel cinematográfico.")
 
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
-    total_duration = len(overlay_pngs) * seconds_per_slide
-    fade_out_start = max(0.0, total_duration - 1.8)
+    n = len(overlay_pngs)
+    total_duration = n * seconds_per_slide
+    fade_out_audio = max(0.0, total_duration - 1.8)
+    txt_fade = 0.35
+    txt_fade_out_st = max(0.1, seconds_per_slide - txt_fade)
 
     cmd: list[str] = [
         "ffmpeg",
@@ -251,25 +254,32 @@ def make_cinematic_reel_video(
         "-i", str(bg_video_mp4),
     ]
     for png in overlay_pngs:
-        cmd.extend(["-i", str(png)])
+        cmd.extend(["-loop", "1", "-t", f"{seconds_per_slide:.2f}", "-i", str(png)])
     cmd.extend(["-stream_loop", "-1", "-i", str(audio_path)])
 
+    # Steady warm-dark cinematic tint applied ONCE to the continuous moving background video (zero flicker!).
     filter_parts: list[str] = [
         "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,"
-        "crop=1080:1920,eq=brightness=-0.04:saturation=0.88,setsar=1[bg0]"
+        "crop=1080:1920,eq=brightness=-0.22:contrast=1.06:saturation=0.80,setsar=1,fps=24[bg]"
     ]
-    for idx in range(len(overlay_pngs)):
-        t0 = idx * seconds_per_slide
-        t1 = (idx + 1) * seconds_per_slide
-        filter_parts.append(
-            f"[bg{idx}][{idx + 1}:v]overlay=0:0:enable='between(t,{t0:.2f},{t1:.2f})'[bg{idx + 1}]"
-        )
 
-    n = len(overlay_pngs)
-    filter_parts.append(f"[bg{n}]format=yuv420p[vout]")
+    # Each transparent text slide glides in and dissolves out smoothly via alpha fade, then concatenates seamlessly.
+    txt_labels: list[str] = []
+    for idx in range(n):
+        in_idx = idx + 1
+        filter_parts.append(
+            f"[{in_idx}:v]format=rgba,fps=24,"
+            f"fade=t=in:st=0:d={txt_fade:.2f}:alpha=1,"
+            f"fade=t=out:st={txt_fade_out_st:.2f}:d={txt_fade:.2f}:alpha=1[t{idx}]"
+        )
+        txt_labels.append(f"[t{idx}]")
+
+    filter_parts.append(f"{''.join(txt_labels)}concat=n={n}:v=1:a=0[txt]")
+    filter_parts.append("[bg][txt]overlay=0:0:shortest=1,format=yuv420p[vout]")
+
     audio_idx = n + 1
     filter_parts.append(
-        f"[{audio_idx}:a]afade=t=in:st=0:d=1.0,afade=t=out:st={fade_out_start:.2f}:d=1.8[aout]"
+        f"[{audio_idx}:a]afade=t=in:st=0:d=1.0,afade=t=out:st={fade_out_audio:.2f}:d=1.8[aout]"
     )
 
     cmd.extend(
@@ -280,7 +290,7 @@ def make_cinematic_reel_video(
             "-t", f"{total_duration:.2f}",
             "-c:v", "libx264",
             "-preset", "veryfast",
-            "-crf", "23",
+            "-crf", "22",
             "-r", "24",
             "-c:a", "aac",
             "-ar", "44100",
