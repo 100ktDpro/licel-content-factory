@@ -473,9 +473,9 @@
     document.querySelectorAll(".buy-trigger").forEach(el => { el.href = STRIPE_PAYMENT_LINK; });
 
     const DEMOS = [
-      { tag: "💼 Negocio · Ficha #10 de 18", title: "Cliente pide rebaja o exige fuera de lo acordado", dont: "«Bueno, por esta vez te lo incluyo gratis…»", say: "«Con gusto sumamos ese cambio. Como va fuera de lo acordado, te paso el costo adicional para confirmar si avanzamos.»" },
+      { tag: "💼 Negocio · Ficha #10 de 18", title: "Un cliente te pide rebaja o te dice «está caro»", dont: "«Bueno, por esta vez te lo dejo más barato…»", say: "«Entiendo que cuides tu presupuesto. Este precio incluye el trabajo completo y garantía. Si quieres invertir menos, podemos quitar una parte para ajustarlo a lo que puedes pagar hoy.»" },
       { tag: "🏠 Casa · Ficha #1 de 18", title: "Mi pareja me habla mal o se cierra en silencio", dont: "«¿Ves? Contigo nunca se puede hablar.»", say: "«Veo que ambos estamos cargados y no quiero que nos lastimemos. Tomemos 30 minutos y lo hablamos con calma a las [hora].»" },
-      { tag: "💼 Negocio · Ficha #11 de 18", title: "Cobrar un pago atrasado sin incomodidad", dont: "«Disculpa que te moleste otra vez…»", say: "«Hola [Nombre], espero estés muy bien. Te escribo para confirmar en qué fecha nos ponemos al día con el pago pendiente del [fecha] por [monto].»" }
+      { tag: "💼 Negocio · Ficha #11 de 18", title: "Cobrar un pago atrasado sin pena ni incomodidad", dont: "«Disculpa que te moleste otra vez…»", say: "«Hola [Nombre], espero estés muy bien. Te escribo para confirmar en qué fecha nos ponemos al día con el pago pendiente del [fecha] por [monto].»" }
     ];
 
     function renderDemo(i) {

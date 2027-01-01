@@ -59,7 +59,7 @@ IMPORTANTE: Sé DURO y HONESTO como un director creativo de élite. Un texto "bo
 Cada uno de los 5 jueces evalúa de forma INDEPENDIENTE del 1.0 al 10.0:
 1. "negocio": Empresario o comerciante escéptico y ocupado. ¿Esto tiene sustancia real para alguien que lidia con clientes, socios, presión o equipo, o suena a frase vacía de autoayuda?
 2. "pareja_familia": Pareja o padre/madre cansado a las 11 p.m. ¿Siente una punzada real de empatía ("esto me pasa a mí") o suena a sermón frío?
-3. "voz_anti_ia": Detector implacable de clichés de IA y guardián de la voz de Licel (65 años, sabia, serena, directa, sin marcas externas, 0 emojis en slides). ¿Suena 100% humano y original?
+3. "voz_anti_ia": Detector implacable de clichés de IA, jerga corporativa fría ("alcance", "estándar", "plan alterno", "sinergia", "tarifa preferencial") o modismos ajenos a LATAM ("a tope"), y guardián de la voz de Licel (65 años, sabia, serena, directa, español latino cotidiano y clarísimo, 0 emojis en slides). Verifica además coherencia lógica 100%: si se plantea una situación concreta, la frase sugerida debe responder EXACTAMENTE a esa situación sin ambigüedad. ¿Una persona común lo entiende a la primera lectura?
 4. "retencion_viral": Estratega de retención en Instagram/YouTube Shorts. ¿El Slide 1 detiene el pulgar en 1 segundo? ¿El ritmo invita a deslizar hasta el final, guardar y compartir?
 5. "conversion_profit": Estratega de conversión. ¿El cierre despierta deseo natural de escribir PAZ o entrar a licel.pages.dev sin sonar agresivo ni vendedor barato?
 
