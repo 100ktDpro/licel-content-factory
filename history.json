@@ -2085,6 +2085,50 @@
           "id": "18141336700671364"
         }
       ]
+    },
+    {
+      "id": "384dc2f137bdefa0",
+      "title": "Por qué discutir por Whatsapp casi siempre empeora lo que en persona se resolvería",
+      "framework": "escena_real",
+      "series_key": "conversaciones",
+      "episode_number": 9,
+      "avatar_segment": "negocio",
+      "quality_score": 0.0,
+      "judge_summary": null,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:vD9Gb_H7RR8",
+      "audio_id": "local:aqui_entrenas.mp3",
+      "video_id": null,
+      "source": "Serie: Conversaciones que evitas",
+      "url": "",
+      "published_at": "2027-01-01T16:06:53.352992+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18179519695460292"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18189437758438685"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1824757775778303"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "2284427212951609"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18119097395160165"
+        }
+      ]
     }
   ]
 }
