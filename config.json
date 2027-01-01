@@ -212,21 +212,21 @@
     "cta_soft": "Escríbeme la palabra PAZ por mensaje privado y te regalo mi guía gratuita «20 cambios de frase para tu casa y tu negocio»."
   },
   "visual": {
-    "theme": "warm-editorial",
+    "theme": "liquid-glass-editorial",
     "alternate_cover_styles": false,
     "width": 1080,
     "height": 1350,
     "colors": {
-      "background": "#F7F3ED",
+      "background": "#E7D5C1",
       "surface": "#FFFDF9",
-      "text": "#231F1D",
-      "muted": "#6E655E",
-      "accent": "#B07D4F",
-      "border": "#E5DDD2",
-      "close_background": "#231F1D",
-      "close_text": "#F7F3ED",
-      "close_muted": "#C9BFB6",
-      "close_accent": "#D4A373"
+      "text": "#1A1613",
+      "muted": "#4B423C",
+      "accent": "#8E5B2D",
+      "border": "#DEC9B3",
+      "close_background": "#16110E",
+      "close_text": "#FFFDF9",
+      "close_muted": "#E2D9D0",
+      "close_accent": "#D49E6A"
     }
   },
   "schedule": {
