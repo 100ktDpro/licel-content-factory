@@ -85,6 +85,7 @@ def _load_history_index() -> dict[str, dict[str, Any]]:
                     "cover_style": entry.get("cover_style") or "photo_dark",
                     "framework": entry.get("framework") or "general",
                     "avatar_segment": entry.get("avatar_segment") or "familia",
+                    "quality_score": float(entry.get("quality_score") or 0.0),
                 }
     return index
 
@@ -313,10 +314,14 @@ def _write_markdown_report(
     report_path.parent.mkdir(parents=True, exist_ok=True)
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
+    judged_scores = [float(p.get("quality_score", 0.0)) for p in ranked if float(p.get("quality_score", 0.0)) > 0]
+    avg_q = f"{sum(judged_scores) / len(judged_scores):.2f}/10" if judged_scores else "Recién activado"
+
     lines = [
         f"# Reporte Semanal — `@licel.coach` ({date_str})",
         "",
         f"- **Publicaciones analizadas (últimos 14 días):** {len(ranked)}",
+        f"- **Calidad promedio del Tribunal (5 Jueces):** {avg_q}",
         f"- **Ganador reempaquetado en `queue.json`:** {'Sí' if repackaged else 'No'}",
         f"- **Nota editorial para la próxima semana:** {learnings.get('weekly_note', '')}",
         "",
@@ -403,6 +408,7 @@ def main() -> int:
             "comments_count": int(item.get("comments_count", 0)),
             "series_key": meta.get("series_key", "general"),
             "avatar_segment": meta.get("avatar_segment", "familia"),
+            "quality_score": float(meta.get("quality_score", 0.0)),
             "cover_style": meta.get("cover_style", "photo_dark"),
             "framework": meta.get("framework", "general"),
             "insights": insights,

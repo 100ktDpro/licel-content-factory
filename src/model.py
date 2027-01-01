@@ -11,6 +11,7 @@ from typing import Any
 
 import requests
 
+from src.judge import run_quality_gate
 from src.research import ResearchItem
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,6 +98,8 @@ class ContentPack:
     series_label: str = ""
     episode_number: int = 0
     avatar_segment: str = "familia"
+    quality_score: float = 0.0
+    judge_summary: dict[str, Any] | None = None
 
 
 def _extract_json(raw_text: str) -> dict[str, Any]:
@@ -444,15 +447,30 @@ def generate_content(
     print(f"    Formato editorial: {framework['name']}")
 
     data: dict[str, Any]
+    quality_score = 0.0
+    judge_summary: dict[str, Any] | None = None
     if api_key:
         try:
             prompt = _build_prompt(item, config, framework)
             data, used_model = _call_gemini(prompt, api_key, model)
             print(f"[model] Borrador generado con IA ({used_model}).")
             try:
-                data = _self_correct(data, api_key, used_model)
+                data, judge_rep = run_quality_gate(
+                    draft=data,
+                    call_gemini_fn=_call_gemini,
+                    api_key=api_key,
+                    preferred_model=used_model,
+                    taste_guide=_load_taste_guide(),
+                    avatar_guide=_load_text_guide("avatar.md", max_chars=1800),
+                )
+                quality_score = round(judge_rep.avg_score, 2)
+                judge_summary = judge_rep.to_summary_dict()
             except Exception as exc:
-                print(f"[model] Aviso en auto-corrección ({exc}); se conserva el borrador.")
+                print(f"[model] Aviso en Tribunal de Jueces ({exc}); aplicando auto-corrección simple.")
+                try:
+                    data = _self_correct(data, api_key, used_model)
+                except Exception as exc2:
+                    print(f"[model] Aviso en auto-corrección ({exc2}); se conserva el borrador.")
         except Exception as exc:
             if not allow_fallback:
                 raise
@@ -547,4 +565,6 @@ def generate_content(
         series_label=item.series_label,
         episode_number=item.episode_number,
         avatar_segment=avatar_seg,
+        quality_score=quality_score,
+        judge_summary=judge_summary,
     )
