@@ -1976,6 +1976,58 @@
           "id": "18122563610162309"
         }
       ]
+    },
+    {
+      "id": "af211787736656b4",
+      "title": "En vez de «estás exagerando», prueba «veo que esto te importa mucho, cuéntame»",
+      "framework": "pregunta_pausa",
+      "series_key": "cambia_frase",
+      "episode_number": 9,
+      "avatar_segment": "familia",
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:9bbNkXrju_s",
+      "audio_id": "jamendo:2311046",
+      "video_id": "pixabay_vid:26771",
+      "source": "Serie: Cambia esta frase",
+      "url": "",
+      "published_at": "2027-01-01T01:07:42.732838+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18121294727156845"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18670056391052127"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "18055474241828563"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1823982552522492"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1957631511927581"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18126426416085462"
+        },
+        {
+          "platform": "youtube_shorts",
+          "status": "skipped",
+          "reason": "Faltan YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET o YOUTUBE_REFRESH_TOKEN"
+        }
+      ]
     }
   ]
 }
