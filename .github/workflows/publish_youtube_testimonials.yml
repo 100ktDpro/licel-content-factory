@@ -1,0 +1,68 @@
+name: Publicar Testimonios en YouTube Shorts
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish-yt-testimonials:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Subir ambos testimonios reales a YouTube Shorts
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python - << 'EOF'
+          from pathlib import Path
+          from src.publishers.youtube import publish_short
+
+          videos = [
+              (
+                  Path("assets/testimonials/testimonio_1_reel.mp4"),
+                  "«Hace que encuentres las respuestas dentro de ti» · Testimonio Real",
+                  (
+                      "«Estoy realmente muy agradecida porque es una coach maravillosa. Te hace cambiar, "
+                      "sentir esos cambios, hace que encuentres las respuestas tú y logres esa transformación.»\n\n"
+                      "📱 App Interactiva 7 Días «Qué Decir Cuando Todo Se Pone Difícil» ($19 USD):\n"
+                      "https://licel.pages.dev/?src=yt\n\n"
+                      "🎁 Guía Gratuita (15 cambios de frase):\n"
+                      "https://licel.pages.dev/guia-paz-en-casa?src=yt\n\n"
+                      "💬 Sesiones 1 a 1 con Licel:\n"
+                      "https://wa.me/519777708564\n\n"
+                      "#Shorts #PazEnCasa #LicelCoach #CoachingOntologico #PNL"
+                  ),
+              ),
+              (
+                  Path("assets/testimonials/testimonio_2_reel.mp4"),
+                  "«Me siento feliz y liberada» · Testimonio Real con Licel",
+                  (
+                      "«Me siento feliz… en el trabajo grupal la he visto crecer y yo también me siento "
+                      "liberada, estoy contenta. Te agradezco mucho la atención.»\n\n"
+                      "📱 App Interactiva 7 Días «Qué Decir Cuando Todo Se Pone Difícil» ($19 USD):\n"
+                      "https://licel.pages.dev/?src=yt\n\n"
+                      "🎁 Guía Gratuita (15 cambios de frase):\n"
+                      "https://licel.pages.dev/guia-paz-en-casa?src=yt\n\n"
+                      "💬 Sesiones 1 a 1 con Licel:\n"
+                      "https://wa.me/519777708564\n\n"
+                      "#Shorts #PazEnCasa #LicelCoach #PNL #BienestarEmocional"
+                  ),
+              ),
+          ]
+
+          for path, title, desc in videos:
+              res = publish_short(video_path=path, title=title, description=desc, privacy_status="public")
+              print("YouTube Short:", res)
+          EOF
