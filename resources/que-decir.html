@@ -269,10 +269,10 @@
               </div>
             </div>
             <div class="mock-card">
-              <div style="font-size:10px; font-weight:800; color:#8E5B2D; text-transform:uppercase;">💼 Negocio · En persona y WhatsApp</div>
-              <div style="font-size:12.5px; font-weight:800; margin:3px 0 6px 0;">Cliente pide rebaja o extra gratis</div>
+              <div style="font-size:10px; font-weight:800; color:#8E5B2D; text-transform:uppercase;">🗣️ Casa y Negocio · En persona y WhatsApp</div>
+              <div style="font-size:12.5px; font-weight:800; margin:3px 0 6px 0;">Cuando alguien te alza la voz</div>
               <div style="background:#ECF7EE; color:#194D2C; border-radius:9px; padding:7px 9px; font-size:11.5px; font-weight:700;">
-                «Con gusto sumamos ese cambio; te paso el costo adicional para confirmar.»
+                «Quiero escucharte y resolver esto, pero no en ese tono. Baja la voz y seguimos.»
               </div>
             </div>
             <div class="mock-badges">
@@ -366,9 +366,9 @@
       <h2>Toca una situación real y mira qué te da la App</h2>
       <div class="glass demo-shell">
         <div class="demo-tabs">
-          <button type="button" class="demo-tab active" data-demo="0">💼 Cliente pide rebaja</button>
-          <button type="button" class="demo-tab" data-demo="1">🏠 Pareja se cierra</button>
-          <button type="button" class="demo-tab" data-demo="2">💼 Cobrar atrasado</button>
+          <button type="button" class="demo-tab active" data-demo="0">🗣️ Te hablan mal</button>
+          <button type="button" class="demo-tab" data-demo="1">💼 Cobrar sin pena</button>
+          <button type="button" class="demo-tab" data-demo="2">🏠 Familiar invasivo</button>
         </div>
         <div id="demoContent"></div>
         <div class="demo-cta-strip">
@@ -473,9 +473,9 @@
     document.querySelectorAll(".buy-trigger").forEach(el => { el.href = STRIPE_PAYMENT_LINK; });
 
     const DEMOS = [
-      { tag: "💼 Negocio · Ficha #10 de 18", title: "Un cliente te pide rebaja o te dice «está caro»", dont: "«Bueno, por esta vez te lo dejo más barato…»", say: "«Entiendo que cuides tu presupuesto. Este precio incluye el trabajo completo y garantía. Si quieres invertir menos, podemos quitar una parte para ajustarlo a lo que puedes pagar hoy.»" },
-      { tag: "🏠 Casa · Ficha #1 de 18", title: "Mi pareja me habla mal o se cierra en silencio", dont: "«¿Ves? Contigo nunca se puede hablar.»", say: "«Veo que ambos estamos cargados y no quiero que nos lastimemos. Tomemos 30 minutos y lo hablamos con calma a las [hora].»" },
-      { tag: "💼 Negocio · Ficha #11 de 18", title: "Cobrar un pago atrasado sin pena ni incomodidad", dont: "«Disculpa que te moleste otra vez…»", say: "«Hola [Nombre], espero estés muy bien. Te escribo para confirmar en qué fecha nos ponemos al día con el pago pendiente del [fecha] por [monto].»" }
+      { tag: "🗣️ Casa y Negocio · Ficha #4 de 18", title: "Cuando alguien te habla mal o te sube el tono", dont: "«¡A mí no me hables así!» (gritando y entrando al pleito)", say: "«Quiero escucharte y resolver esto, pero no en ese tono. Respira, baja la voz y seguimos conversando.»" },
+      { tag: "💼 Negocio · Ficha #11 de 18", title: "Cobrar un pago atrasado sin pena ni incomodidad", dont: "«Disculpa que te moleste otra vez por el pago…»", say: "«Hola [Nombre], espero estés muy bien. Te escribo para confirmar en qué fecha nos ponemos al día con el pago pendiente del [fecha] por [monto].»" },
+      { tag: "🏠 Casa y Familia · Ficha #2 de 18", title: "Un familiar critica tus decisiones o se mete en tu casa", dont: "Aguantar callado/a con rabia o dar mil explicaciones.", say: "«Gracias por preocuparte y darme tu opinión. En casa ya decidimos hacerlo así y estamos muy tranquilos con eso.»" }
     ];
 
     function renderDemo(i) {
