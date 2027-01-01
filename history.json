@@ -2197,6 +2197,63 @@
           "url": "https://youtube.com/shorts/DVJUwXxss8k"
         }
       ]
+    },
+    {
+      "id": "4ed374d3b61b5157",
+      "title": "Tu agenda llena de favores dice más de tu miedo al rechazo que de tu generosidad",
+      "framework": "verdad_con_ternura",
+      "series_key": "limites",
+      "episode_number": 10,
+      "avatar_segment": "negocio",
+      "quality_score": 8.1,
+      "judge_summary": {
+        "passed": true,
+        "avg_score": 8.1,
+        "min_score": 7.5,
+        "weakest_judge": "negocio",
+        "scores": {
+          "negocio": 7.5,
+          "pareja_familia": 9.0,
+          "voz_anti_ia": 8.0,
+          "retencion_viral": 8.5,
+          "conversion_profit": 7.5
+        },
+        "rounds_used": 1
+      },
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:AzsB5a-5340",
+      "audio_id": "jamendo:2237116",
+      "video_id": null,
+      "source": "Serie: Límites sin culpa",
+      "url": "",
+      "published_at": "2027-01-01T22:07:04.805326+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18117149699184482"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18001850037118721"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1825028239084590"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "2407283793433989"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "17887784058651886"
+        }
+      ]
     }
   ]
 }
