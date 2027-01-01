@@ -5,271 +5,261 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>15 cambios de frase para recuperar Paz en Casa — Licel (@licel.coach)</title>
   <style>
-    @page {
-      size: A4;
-      margin: 0;
-    }
-    * {
-      box-sizing: border-box;
-    }
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "DejaVu Sans", "Liberation Sans", Helvetica, Arial, sans-serif;
       color: #231F1D;
-      background: #F7F3ED;
-      line-height: 1.55;
+      background: #EFE9DF;
+      line-height: 1.5;
     }
     .mobile-bar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: #231F1D;
+      z-index: 30;
+      background: rgba(31, 27, 24, 0.86);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       color: #F7F3ED;
-      padding: 12px 16px;
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #3D3632;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     .mobile-bar span {
       font-family: Georgia, "DejaVu Serif", serif;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 14.5px;
+      letter-spacing: 0.01em;
     }
     .mobile-bar a {
-      background: #D4A373;
-      color: #231F1D;
+      background: linear-gradient(180deg, #DCAA76 0%, #C28D58 100%);
+      color: #1F1B18;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 13px;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
     }
     @media print {
+      body { background: #F7F3ED; }
       .mobile-bar { display: none; }
     }
+
     .page {
       width: 210mm;
       min-height: 297mm;
-      padding: 22mm 20mm;
+      padding: 18mm 18mm 20mm 18mm;
       background: #F7F3ED;
       page-break-after: always;
       position: relative;
-      margin: 0 auto;
+      margin: 0 auto 14px auto;
+      box-shadow: 0 12px 36px rgba(31, 27, 24, 0.08);
+    }
+    @media print {
+      .page { margin: 0; box-shadow: none; }
     }
     @media screen and (max-width: 820px) {
       .page {
         width: 100%;
         min-height: auto;
-        padding: 28px 18px 40px 18px;
-        border-bottom: 1px solid #E5DDD2;
+        padding: 24px 16px 34px 16px;
+        margin-bottom: 0;
+        border-bottom: 1px solid #E3D9CC;
+        box-shadow: none;
       }
-      .cover {
-        padding: 24px 16px !important;
-      }
-      .cover-frame {
-        height: auto !important;
-        padding: 28px 20px !important;
-        gap: 28px;
-      }
-      .cover h1 {
-        font-size: 26px !important;
-      }
-      .cover .subtitle {
-        font-size: 15px !important;
-      }
-      h2 {
-        font-size: 22px !important;
-      }
-      .page-footer {
-        position: static !important;
-        margin-top: 24px;
-      }
+      .cover { padding: 20px 16px !important; }
+      .cover-frame { height: auto !important; padding: 22px 18px !important; gap: 22px; }
+      .cover-photo { height: 210px !important; }
+      .cover h1 { font-size: 25px !important; }
+      .cover .subtitle { font-size: 14.5px !important; }
+      h2 { font-size: 21px !important; }
+      .chapter-banner { height: 155px !important; }
+      .page-footer { position: static !important; margin-top: 22px; }
     }
-    .page:last-child {
-      page-break-after: auto;
-    }
+    .page:last-child { page-break-after: auto; }
+
+    /* Cover */
     .cover {
-      background: #231F1D;
+      background: #1F1B18;
       color: #F7F3ED;
+      padding: 18mm 18mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 28mm 22mm;
     }
     .cover-frame {
-      border: 1px solid #3D3632;
-      border-radius: 14px;
-      padding: 24mm 18mm;
-      height: 241mm;
+      border: 1px solid #3D3530;
+      border-radius: 16px;
+      padding: 14mm 14mm;
+      height: 261mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
+    .cover-photo {
+      width: 100%;
+      height: 104mm;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 163, 115, 0.35);
+      margin: 6px 0 8px 0;
+    }
     .eyebrow {
-      font-size: 9.5pt;
-      letter-spacing: 2.5px;
+      font-size: 9pt;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
       color: #D4A373;
       font-weight: 700;
     }
     .eyebrow-dark {
-      font-size: 9pt;
+      font-size: 8.5pt;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #B07D4F;
+      color: #A67242;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .cover h1 {
       font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
-      font-size: 31pt;
-      line-height: 1.18;
-      margin: 14px 0 18px 0;
-      color: #F7F3ED;
+      font-size: 28pt;
+      line-height: 1.15;
+      margin: 8px 0 12px 0;
+      color: #FFFDF9;
       font-weight: 700;
     }
     .cover .subtitle {
-      font-size: 13pt;
+      font-size: 11.5pt;
       color: #D5CCC3;
-      line-height: 1.55;
-      max-width: 145mm;
+      line-height: 1.5;
+      margin: 0;
     }
     .accent-rule {
       width: 44px;
       height: 3px;
       background: #D4A373;
-      margin: 18px 0;
+      margin: 10px 0 0 0;
       border-radius: 2px;
     }
     .cover-footer {
-      border-top: 1px solid #3D3632;
-      padding-top: 14px;
+      border-top: 1px solid #3D3530;
+      padding-top: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10.5pt;
+      font-size: 10pt;
     }
-    .cover-author {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .cover-author { display: flex; align-items: center; gap: 12px; }
     .cover-avatar {
-      width: 64px;
-      height: 64px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid #D4A373;
     }
     .cover-brand {
       font-family: "DejaVu Serif", Georgia, serif;
-      font-size: 15pt;
+      font-size: 14.5pt;
       font-weight: 700;
-      color: #F7F3ED;
+      color: #FFFDF9;
     }
-    .cover-handle {
-      color: #D4A373;
-      font-size: 10.5pt;
-    }
+    .cover-handle { color: #D4A373; font-size: 10pt; }
+
+    /* Interior */
     h2 {
       font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif;
-      font-size: 20pt;
-      color: #231F1D;
-      margin: 4px 0 14px 0;
-      line-height: 1.25;
+      font-size: 18pt;
+      color: #1F1B18;
+      margin: 2px 0 10px 0;
+      line-height: 1.22;
     }
-    p {
-      font-size: 10.5pt;
-      color: #463F3B;
-      margin: 0 0 11px 0;
+    p { font-size: 10pt; color: #4A423D; margin: 0 0 10px 0; }
+
+    .chapter-banner {
+      width: 100%;
+      height: 46mm;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1px solid #E3D9CC;
     }
+
     .quote-box {
       background: #FFFDF9;
       border-left: 4px solid #B07D4F;
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin: 16px 0;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 12px 0;
     }
     .quote-box p {
       font-family: "DejaVu Serif", Georgia, serif;
-      font-size: 11.5pt;
-      color: #231F1D;
+      font-size: 11pt;
+      color: #1F1B18;
       margin: 0;
       font-style: italic;
     }
+
+    .diagram-box {
+      background: #FFFDF9;
+      border: 1px solid #E3D9CC;
+      border-radius: 12px;
+      padding: 14px 14px 10px 14px;
+      margin: 14px 0;
+      text-align: center;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
     .card {
+      background: #FFFDF9;
+      border: 1px solid #E5DDD2;
+      border-radius: 10px;
+      padding: 8.5px 13px;
+      margin-bottom: 7.5px;
+    }
+    .card-num {
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: #A67242;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .before { font-size: 9.3pt; color: #7C6E65; margin-bottom: 3px; }
+    .before strong { color: #9A483B; }
+    .after { font-size: 9.8pt; color: #1F1B18; font-weight: 700; margin-bottom: 2px; }
+    .after strong { color: #245736; }
+    .why { font-size: 8.8pt; color: #5C534D; margin: 0; }
+
+    .exercise-item {
       background: #FFFDF9;
       border: 1px solid #E5DDD2;
       border-radius: 10px;
       padding: 11px 14px;
       margin-bottom: 10px;
     }
-    .card-num {
-      font-size: 8.5pt;
-      font-weight: 700;
-      color: #B07D4F;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .before {
-      font-size: 9.8pt;
-      color: #7D6F66;
-      margin-bottom: 4px;
-    }
-    .before strong {
-      color: #9B4D3F;
-    }
-    .after {
-      font-size: 10.3pt;
-      color: #231F1D;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .after strong {
-      color: #B07D4F;
-    }
-    .why {
-      font-size: 9.2pt;
-      color: #5C534D;
-      margin: 0;
-    }
-    .exercise-item {
-      background: #FFFDF9;
-      border: 1px solid #E5DDD2;
-      border-radius: 10px;
-      padding: 12px 15px;
-      margin-bottom: 11px;
-    }
     .exercise-item h3 {
       font-family: "DejaVu Serif", Georgia, serif;
-      font-size: 11.5pt;
-      margin: 0 0 6px 0;
-      color: #231F1D;
+      font-size: 11pt;
+      margin: 0 0 5px 0;
+      color: #1F1B18;
     }
-    .write-line {
-      border-bottom: 1px dashed #CBBFB1;
-      height: 22px;
-      margin-top: 4px;
-    }
+    .write-line { border-bottom: 1px dashed #CBBFB1; height: 20px; margin-top: 3px; }
+
     .cta-box {
-      background: #231F1D;
+      background: #1F1B18;
       color: #F7F3ED;
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-top: 16px;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      border: 1px solid #3D3530;
     }
-    .cta-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
+    .cta-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
     .cta-avatar {
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid #D4A373;
@@ -277,35 +267,32 @@
     }
     .cta-box h3 {
       font-family: "DejaVu Serif", Georgia, serif;
-      font-size: 14pt;
-      color: #F7F3ED;
-      margin: 4px 0 8px 0;
+      font-size: 13pt;
+      color: #FFFDF9;
+      margin: 2px 0 0 0;
     }
-    .cta-box p {
-      color: #D5CCC3;
-      font-size: 9.8pt;
-      margin-bottom: 10px;
-    }
+    .cta-box p { color: #D5CCC3; font-size: 9.4pt; margin-bottom: 10px; }
     .cta-link {
       display: inline-block;
       background: #D4A373;
-      color: #231F1D;
+      color: #1F1B18;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 10pt;
+      font-weight: 800;
+      font-size: 9.8pt;
       padding: 9px 16px;
-      border-radius: 20px;
+      border-radius: 999px;
     }
+
     .page-footer {
       position: absolute;
-      bottom: 12mm;
-      left: 20mm;
-      right: 20mm;
+      bottom: 10mm;
+      left: 18mm;
+      right: 18mm;
       border-top: 1px solid #E5DDD2;
-      padding-top: 6px;
+      padding-top: 5px;
       display: flex;
       justify-content: space-between;
-      font-size: 8.5pt;
+      font-size: 8.2pt;
       color: #8A7F76;
     }
   </style>
@@ -317,67 +304,102 @@
     <a href="guia-paz-en-casa.pdf" download>Descargar PDF ↓</a>
   </div>
 
-  <!-- PÁGINA 1: PORTADA -->
+  <!-- PÁGINA 1: PORTADA EDITORIAL DE LUJO -->
   <section class="page cover">
     <div class="cover-frame">
       <div>
-        <div class="eyebrow">Guía Práctica Gratuita · Paz en Casa</div>
+        <div class="eyebrow">Edición Editorial Gratuita · Paz en Casa</div>
         <div class="accent-rule"></div>
       </div>
+
+      <img src="img/editorial-pareja.jpg" alt="Paz en Casa" class="cover-photo" />
+
       <div>
         <h1>15 cambios de frase para recuperar Paz en Casa</h1>
         <p class="subtitle">
           Lenguaje real de Coaching Ontológico y PNL para desarmar discusiones,
-          escuchar sin miedo a tus hijos y poner límites sin cargar culpa.
+          escuchar sin miedo a tus hijos y poner límites firmes sin cargar culpa.
         </p>
       </div>
+
       <div class="cover-footer">
         <div class="cover-author">
           <img src="img/licel.jpg" alt="Licel Coach" class="cover-avatar" />
           <div>
-            <div class="cover-brand">Licel</div>
+            <div class="cover-brand">Licel Terreros</div>
             <div class="cover-handle">@licel.coach</div>
           </div>
         </div>
-        <div style="text-align:right; color:#B6ABA1; font-size:9.5pt;">
-          Coaching Ontológico &amp; PNL<br/>Edición Editorial
+        <div style="text-align:right; color:#B6ABA1; font-size:9pt;">
+          Coaching Ontológico &amp; PNL<br/>licel.pages.dev
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PÁGINA 2: BIENVENIDA -->
+  <!-- PÁGINA 2: BIENVENIDA + DIAGRAMA VISUAL DEL MÉTODO -->
   <section class="page">
-    <div class="eyebrow-dark">Bienvenida</div>
-    <h2>Una sola frase puede cambiar el clima de toda una casa</h2>
+    <div class="eyebrow-dark">Bienvenida · Cómo funciona</div>
+    <h2>Una sola frase cambia el clima de toda una casa</h2>
     <p>
-      Durante años acompañando a adultos, empresarios, parejas, padres y jóvenes en talleres y
-      sesiones individuales, he visto repetirse la misma escena una y otra vez: personas buenas,
-      trabajadoras y llenas de amor que terminan discutiendo por el cansancio, el tono de voz
-      y las palabras que salen en piloto automático.
-    </p>
-    <p>
-      El lenguaje no solo describe lo que sentimos: <strong>el lenguaje crea realidades</strong>.
-      Una frase dicha desde la defensa cierra puertas durante días; una frase dicha con calma
-      y claridad desarma el orgullo en segundos.
+      Durante años acompañando a empresarios, parejas, padres y familias, he visto repetirse la misma escena:
+      personas buenas y llenas de amor que terminan discutiendo por el cansancio y las frases que salen en piloto automático.
     </p>
 
     <div class="quote-box">
       <p>
-        “No necesitas esperar a que los demás cambien primero. Cuando tú cambias tu manera de
-        nombrar lo que sientes, cambia la conversación entera.”
+        “No necesitas esperar a que los demás cambien primero. Cuando tú cambias tu manera de nombrar lo que sientes, cambia la conversación entera.”
       </p>
     </div>
 
-    <div class="eyebrow-dark" style="margin-top:18px;">Cómo usar esta guía hoy</div>
+    <!-- DIAGRAMA VISUAL SVG: EL CIRCUITO DE LOS 15 SEGUNDOS -->
+    <div class="diagram-box">
+      <div class="eyebrow-dark" style="margin-bottom:8px;">El Circuito de los 15 Segundos (PNL Práctica)</div>
+      <svg viewBox="0 0 680 128" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="16" width="150" height="96" rx="12" fill="#FDF2F0" stroke="#E5C5BF" stroke-width="1.5"/>
+        <text x="81" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#9A483B">01 · TENSIÓN</text>
+        <text x="81" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1F1B18">Piloto automático</text>
+        <text x="81" y="84" text-anchor="middle" font-size="10" fill="#6E625B">Gritar, acusar</text>
+        <text x="81" y="98" text-anchor="middle" font-size="10" fill="#6E625B">o callar con rabia</text>
+
+        <path d="M162 64 L180 64" stroke="#B07D4F" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="180,59 189,64 180,69" fill="#B07D4F"/>
+
+        <rect x="194" y="16" width="144" height="96" rx="12" fill="#FAF5ED" stroke="#D4A373" stroke-width="1.8"/>
+        <text x="266" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#A67242">02 · PAUSA</text>
+        <text x="266" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1F1B18">Respira 15 seg</text>
+        <text x="266" y="84" text-anchor="middle" font-size="10" fill="#5C534D">Suelta hombros</text>
+        <text x="266" y="98" text-anchor="middle" font-size="10" fill="#5C534D">y baja el tono</text>
+
+        <path d="M344 64 L362 64" stroke="#B07D4F" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="362,59 371,64 362,69" fill="#B07D4F"/>
+
+        <rect x="376" y="16" width="144" height="96" rx="12" fill="#FAF5ED" stroke="#D4A373" stroke-width="1.8"/>
+        <text x="448" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#A67242">03 · CAMBIO</text>
+        <text x="448" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1F1B18">Frase exacta</text>
+        <text x="448" y="84" text-anchor="middle" font-size="10" fill="#5C534D">Hecho concreto</text>
+        <text x="448" y="98" text-anchor="middle" font-size="10" fill="#5C534D">+ pedido claro</text>
+
+        <path d="M526 64 L544 64" stroke="#245736" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="544,59 553,64 544,69" fill="#245736"/>
+
+        <rect x="558" y="16" width="116" height="96" rx="12" fill="#EFF6F0" stroke="#9EC4A6" stroke-width="1.8"/>
+        <text x="616" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#245736">RESULTADO</text>
+        <text x="616" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1F1B18">Paz en Casa</text>
+        <text x="616" y="84" text-anchor="middle" font-size="10" fill="#245736">Acuerdo real</text>
+        <text x="616" y="98" text-anchor="middle" font-size="10" fill="#245736">y respeto</text>
+      </svg>
+    </div>
+
+    <div class="eyebrow-dark" style="margin-top:12px;">Regla práctica para hoy</div>
     <div class="card">
-      <p class="why"><strong>1. No intentes aplicar las 15 frases a la vez.</strong> Elige solo <strong>una</strong> que resuene con lo que estás viviendo esta semana.</p>
+      <p class="why"><strong>1. Elige solo UNA frase</strong> de las 15 siguientes que encaje con algo que estás viviendo esta semana.</p>
     </div>
     <div class="card">
-      <p class="why"><strong>2. Respira 3 segundos antes de responder.</strong> El objetivo no es hablar perfecto, sino salir de la reacción automática.</p>
+      <p class="why"><strong>2. Pruébala en las próximas 24 horas</strong> después de respirar 3 segundos (el tono importa tanto como la palabra).</p>
     </div>
     <div class="card">
-      <p class="why"><strong>3. Haz el ejercicio de 5 minutos al final.</strong> Lo que se escribe con honestidad baja de la cabeza al corazón y se vuelve acción real.</p>
+      <p class="why"><strong>3. Haz el ejercicio de 5 minutos en la página 6</strong> para sellar el cambio en tu rutina real.</p>
     </div>
 
     <div class="page-footer">
@@ -388,6 +410,7 @@
 
   <!-- PÁGINA 3: BLOQUE 1 - PAREJA -->
   <section class="page">
+    <img src="img/editorial-pareja.jpg" alt="Conversación en pareja" class="chapter-banner" />
     <div class="eyebrow-dark">Bloque 01 · Pareja</div>
     <h2>5 cambios de frase para pasar de la defensa a la cercanía</h2>
 
@@ -434,6 +457,7 @@
 
   <!-- PÁGINA 4: BLOQUE 2 - HIJOS Y FAMILIA -->
   <section class="page">
+    <img src="img/editorial-familia.jpg" alt="Conversación con hijos y familia" class="chapter-banner" />
     <div class="eyebrow-dark">Bloque 02 · Hijos y Familia</div>
     <h2>5 cambios de frase para guiar con calma y sin gritos</h2>
 
@@ -441,7 +465,7 @@
       <div class="card-num">Cambio 06</div>
       <div class="before"><strong>En vez de:</strong> “No llores por esa tontería.”</div>
       <div class="after"><strong>Prueba:</strong> “Veo que esto te dolió mucho. Aquí estoy contigo; cuando respires, me cuentas.”</div>
-      <p class="why">Validar la emoción no es consentir el berrinche: es enseñarle que su mundo interior es seguro contigo.</p>
+      <p class="why">Validar la emoción no es consentir: es enseñarle que su mundo interior es seguro contigo.</p>
     </div>
 
     <div class="card">
@@ -480,6 +504,7 @@
 
   <!-- PÁGINA 5: BLOQUE 3 - LÍMITES Y CALMA INTERIOR -->
   <section class="page">
+    <img src="img/editorial-negocio.jpg" alt="Límites firmes y calma interior" class="chapter-banner" />
     <div class="eyebrow-dark">Bloque 03 · Límites sin Culpa y Calma Interior</div>
     <h2>5 cambios de frase para cuidarte sin pedir perdón</h2>
 
@@ -515,7 +540,7 @@
       <div class="card-num">Cambio 15</div>
       <div class="before"><strong>En vez de:</strong> “Tengo que poder con todo solo.”</div>
       <div class="after"><strong>Prueba:</strong> “Hoy elijo pedir apoyo y descansar para estar presente con quienes amo.”</div>
-      <p class="why">Tu familia no necesita un héroe agotado; te necesita vivo, sereno y presente.</p>
+      <p class="why">Tu familia y tu negocio no necesitan un héroe agotado; te necesitan vivo, sereno y presente.</p>
     </div>
 
     <div class="page-footer">
@@ -536,13 +561,13 @@
     </div>
 
     <div class="exercise-item">
-      <h3>2. ¿Con qué persona (pareja, hijo, familiar o contigo mismo) vas a probar la frase nueva en las próximas 24 horas?</h3>
+      <h3>2. ¿Con qué persona (pareja, hijo, familiar o cliente) vas a probar la frase nueva en las próximas 24 horas?</h3>
       <div class="write-line"></div>
       <div class="write-line"></div>
     </div>
 
     <div class="exercise-item">
-      <h3>3. ¿Qué pequeño límite o pausa te regalaría más Paz en Casa esta semana?</h3>
+      <h3>3. ¿Qué pequeño límite o pausa te regalaría más paz esta semana?</h3>
       <div class="write-line"></div>
       <div class="write-line"></div>
     </div>
@@ -551,19 +576,19 @@
       <div class="cta-head">
         <img src="img/licel.jpg" alt="Licel Coach" class="cta-avatar" />
         <div>
-          <div class="eyebrow">¿Quieres llevar esto a tu día a día en casa y negocio?</div>
-          <h3 style="margin:3px 0 0 0;">«Qué Decir Cuando Todo Se Pone Difícil» — App Interactiva de 7 Días</h3>
+          <div class="eyebrow">Da el siguiente paso práctico en casa y negocio</div>
+          <h3>«Qué Decir Cuando Todo Se Pone Difícil» — App Interactiva 7 Días</h3>
         </div>
       </div>
       <p>
-        Si estas 15 frases te dieron claridad, da el siguiente paso práctico: accede a mi
-        <strong>App Interactiva de 7 Días + Diagnóstico + Botiquín de 18 situaciones reales</strong> (pareja,
-        familia, clientes, socios y equipo) con buscador rápido, frases listas para copiar y Pausa PNL de 20 segundos.
+        Si estas 15 frases te dieron claridad, lleva el método completo en tu celular:
+        <strong>Diagnóstico de 8 preguntas + Reto de 7 Días + Botiquín de 18 situaciones reales</strong> (pareja,
+        familia, clientes, socios y equipo) con buscador rápido y Pausa PNL de 20 segundos.
       </p>
       <a class="cta-link" href="https://licel.pages.dev/?src=guia">
         Ver la App Interactiva ($19 USD lanzamiento) →
       </a>
-      <p style="margin-top:12px; margin-bottom:0; font-size:9pt; color:#B6ABA1;">
+      <p style="margin-top:11px; margin-bottom:0; font-size:8.8pt; color:#B6ABA1;">
         ¿Buscas acompañamiento 1 a 1 o talleres en vivo?
         <a href="https://wa.me/519777708564?text=Hola%20Licel%2C%20le%C3%AD%20la%20gu%C3%ADa%20Paz%20en%20Casa%20y%20quiero%20informaci%C3%B3n%20sobre%20tus%20talleres%20y%20sesiones" style="color:#D4A373; font-weight:700;">
           Escríbeme por WhatsApp aquí →
@@ -572,7 +597,7 @@
     </div>
 
     <div class="page-footer">
-      <span>Licel · @licel.coach · Coaching Ontológico &amp; PNL</span>
+      <span>Licel Terreros · @licel.coach · Coaching Ontológico &amp; PNL</span>
       <span>Paz en Casa · Página 6</span>
     </div>
   </section>
