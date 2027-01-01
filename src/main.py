@@ -468,7 +468,7 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
                 )
         elif free_guide_url and free_guide_url not in fb_caption:
             fb_guide = _with_src(free_guide_url, "fb")
-            fb_caption = f"{fb_caption}\n\nGuía gratuita «15 cambios de frase para Paz en Casa»:\n{fb_guide}"
+            fb_caption = f"{fb_caption}\n\nGuía gratuita «20 cambios de frase para tu casa y tu negocio»:\n{fb_guide}"
         try:
             res = facebook.publish(
                 image_urls=image_urls,
@@ -525,7 +525,7 @@ def publish_pack(pending: dict[str, Any], config: dict[str, Any], only_platform:
             yt_desc = (
                 f"{pending.get('instagram_caption', '').strip()}\n\n"
                 f"📱 App Interactiva 7 Días «Qué Decir Cuando Todo Se Pone Difícil» ($19 USD):\n{yt_prod}\n\n"
-                f"🎁 Guía Gratuita (15 cambios de frase):\n{yt_guide}\n\n"
+                f"🎁 Guía Gratuita (20 cambios de frase para tu casa y tu negocio):\n{yt_guide}\n\n"
                 f"💬 Sesiones 1 a 1 con Licel:\nhttps://wa.me/519777708564\n\n"
                 f"#Shorts #PazEnCasa #LicelCoach #CoachingOntologico #PNL"
             )

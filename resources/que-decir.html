@@ -4,168 +4,164 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Qué Decir Cuando Todo Se Pone Difícil — Licel.coach</title>
-  <meta name="description" content="App interactiva de 7 días + Botiquín de 18 situaciones reales para tu casa y tu negocio — por Licel.coach." />
+  <meta name="description" content="App interactiva de 7 días + Botiquín de 18 situaciones reales (En persona y WhatsApp) + Pausa PNL con audio — por Licel.coach." />
   <style>
     :root {
-      --ink: #1C1815;
-      --ink-soft: #4F4640;
-      --ink-muted: #7F736A;
-      --gold: #C89664;
-      --gold-dark: #9A6637;
-      --glass: rgba(255, 253, 249, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.78);
-      --glass-shadow: 0 14px 40px rgba(28, 24, 21, 0.08);
-      --ok-bg: rgba(235, 247, 238, 0.88);
-      --ok-ink: #1E5432;
-      --danger-bg: rgba(253, 238, 235, 0.88);
-      --danger-ink: #8E3B2F;
+      --ink: #1A1613;
+      --ink-soft: #433B35;
+      --ink-muted: #5C524B;
+      --gold: #D49E6A;
+      --gold-dark: #8E5B2D;
+      --glass: rgba(255, 253, 249, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-edge: rgba(26, 22, 19, 0.12);
+      --glass-shadow: 0 16px 40px rgba(26, 22, 19, 0.11);
+      --ok-bg: #ECF7EE;
+      --ok-ink: #194D2C;
+      --danger-bg: #FDEEEA;
+      --danger-ink: #89362B;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      padding-bottom: 76px;
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
       line-height: 1.56;
       background:
-        radial-gradient(circle at 10% 18%, rgba(214, 168, 122, 0.28) 0%, transparent 40%),
-        radial-gradient(circle at 90% 42%, rgba(196, 148, 102, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 20% 78%, rgba(214, 177, 138, 0.24) 0%, transparent 45%),
-        #F3ECE2;
+        radial-gradient(circle at 8% 22%, rgba(212, 148, 86, 0.52) 0%, transparent 40%),
+        radial-gradient(circle at 92% 48%, rgba(168, 108, 56, 0.42) 0%, transparent 44%),
+        radial-gradient(circle at 18% 82%, rgba(186, 134, 84, 0.44) 0%, transparent 46%),
+        linear-gradient(160deg, #E8DBCC 0%, #DFCEBC 50%, #D9C4AE 100%);
+      background-attachment: fixed;
     }
-    h1, h2, h3 { font-family: Georgia, "DejaVu Serif", serif; letter-spacing: -0.02em; }
+    h1, h2, h3 { font-family: Georgia, "DejaVu Serif", serif; letter-spacing: -0.018em; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-    /* Apple Liquid Glass */
+    /* True Apple Liquid Glass */
     .glass {
       background: var(--glass);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1.5px 0 rgba(255,255,255,0.95), 0 0 0 1px var(--glass-edge);
       border-radius: 24px;
     }
 
-    /* Floating Glass Nav */
+    /* Sticky Top Nav */
     .nav-bar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(24, 20, 18, 0.84);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 1px solid rgba(255,255,255,0.09);
+      background: rgba(22, 18, 16, 0.86);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
       padding: 10px 0;
     }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .nav-brand { display: flex; align-items: center; gap: 10px; color: #FFFDF9; font-family: Georgia, serif; font-weight: 700; font-size: 15px; }
-    .nav-brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
+    .nav-brand { display: flex; align-items: center; gap: 10px; color: #FFFDF9; font-family: Georgia, serif; font-weight: 700; font-size: 15.5px; }
+    .nav-brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
     .nav-cta {
-      background: linear-gradient(180deg, #DCA975 0%, #BE8954 100%);
-      color: #1A1613; text-decoration: none; font-weight: 800; font-size: 13px;
-      padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+      background: linear-gradient(180deg, #E0AE7B 0%, #C08B55 100%);
+      color: #181412; text-decoration: none; font-weight: 800; font-size: 14px;
+      padding: 9px 18px; border-radius: 999px; white-space: nowrap;
     }
 
-    /* Hero with Sleek iPhone Mockup */
+    /* Hero */
     .hero {
       background:
-        radial-gradient(circle at 75% 25%, rgba(200, 150, 100, 0.24) 0%, transparent 50%),
-        radial-gradient(circle at 15% 80%, rgba(154, 102, 55, 0.2) 0%, transparent 45%),
-        #181412;
-      color: #FFFDF9;
-      padding: 46px 0 58px 0;
-      overflow: hidden;
+        radial-gradient(circle at 75% 22%, rgba(212, 158, 106, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 15% 85%, rgba(154, 102, 55, 0.22) 0%, transparent 45%),
+        #161210;
+      color: #FFFDF9; padding: 44px 0 56px 0; overflow: hidden;
     }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 38px; align-items: center; }
-    @media (max-width: 780px) {
-      .hero { padding: 32px 0 42px 0; }
-      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
-    }
-    .eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
-    .eyebrow-dark { font-size: 11.5px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 8px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    @media (max-width: 780px) { .hero { padding: 30px 0 40px 0; } .hero-grid { grid-template-columns: 1fr; gap: 28px; } }
+    .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .eyebrow-dark { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 8px; }
     .hero h1 { font-size: clamp(32px, 5.2vw, 46px); line-height: 1.1; margin: 0 0 16px 0; color: #FFFDF9; }
-    .hero-sub { font-size: 17px; color: #DDD4CA; margin: 0 0 24px 0; line-height: 1.5; }
+    .hero-sub { font-size: 17.5px; color: #E2D9D0; margin: 0 0 24px 0; line-height: 1.5; }
 
     .cta-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(180deg, #DCA975 0%, #BE8954 100%);
-      color: #1A1613; text-decoration: none; font-weight: 800; font-size: 16px;
-      padding: 16px 28px; border-radius: 999px; width: 100%; max-width: 420px;
-      box-shadow: 0 14px 32px rgba(200, 150, 100, 0.34);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px;
+      background: linear-gradient(180deg, #E0AE7B 0%, #C08B55 100%);
+      color: #181412; text-decoration: none; font-weight: 800; font-size: 16.5px;
+      padding: 15px 28px; border-radius: 999px; width: 100%; max-width: 430px;
+      box-shadow: 0 14px 32px rgba(212, 158, 106, 0.36);
       transition: transform 0.14s ease, filter 0.14s ease;
     }
     .cta-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .price-line { margin-top: 10px; font-size: 13.8px; color: #CEC2B6; }
-    .price-line s { color: #8B7F74; margin-right: 6px; }
+    .price-line { margin-top: 10px; font-size: 14.5px; color: #D4C8BC; }
+    .price-line s { color: #918479; margin-right: 6px; }
     .price-line strong { color: #FFFDF9; }
     .pills-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .glass-pill {
-      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
-      backdrop-filter: blur(12px); color: #EFE6DC; font-size: 12.5px; font-weight: 600;
-      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.2);
+      color: #F2EAE1; font-size: 13px; font-weight: 700; padding: 7px 13px; border-radius: 999px;
     }
 
     /* Sleek iPhone Mockup */
     .phone-wrap { display: flex; justify-content: center; }
     .iphone {
-      width: 295px;
-      background: #0F0D0C;
-      border-radius: 44px;
-      padding: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 40px rgba(200, 150, 100, 0.16);
-      position: relative;
+      width: 300px; background: #0E0C0B; border-radius: 44px; padding: 12px;
+      border: 2px solid rgba(255,255,255,0.24);
+      box-shadow: 0 32px 72px rgba(0,0,0,0.62), 0 0 44px rgba(212,158,106,0.18);
     }
-    .iphone-notch { width: 92px; height: 22px; background: #0F0D0C; border-radius: 999px; margin: 0 auto 10px auto; }
+    .iphone-notch { width: 92px; height: 22px; background: #0E0C0B; border-radius: 999px; margin: 0 auto 10px auto; }
     .iphone-screen {
-      background: radial-gradient(circle at top right, #FAF3E8, #EFE6D9);
+      background: radial-gradient(circle at top right, #EEDAC4, #E3CEB8);
       border-radius: 34px; padding: 14px; color: var(--ink);
     }
     .mock-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .mock-head img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
-    .mock-pill { background: var(--ink); color: #FFFDF9; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .mock-pill { background: var(--ink); color: #FFFDF9; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
     .mock-card {
-      background: rgba(255,255,255,0.82); border: 1px solid rgba(255,255,255,0.9);
-      border-radius: 16px; padding: 11px; margin-bottom: 9px; box-shadow: 0 6px 16px rgba(28,24,21,0.06);
+      background: rgba(255,253,249,0.88); border: 1px solid #FFF;
+      border-radius: 16px; padding: 11px; margin-bottom: 9px; box-shadow: 0 6px 16px rgba(26,22,19,0.08);
     }
     .mock-ring {
-      display: flex; align-items: center; gap: 10px;
-      background: #1C1815; color: #FFFDF9; border-radius: 16px; padding: 10px 12px; margin-bottom: 9px;
+      display: flex; align-items: center; gap: 10px; background: #1A1613; color: #FFFDF9;
+      border-radius: 16px; padding: 10px 12px; margin-bottom: 9px;
     }
     .mock-circle {
-      width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--gold);
-      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: var(--gold); flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; color: var(--gold); flex-shrink: 0;
     }
     .mock-badges { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 12px; }
-    .mock-b { background: rgba(255,255,255,0.8); border-radius: 8px; padding: 4px 0; }
-    .mock-b.ok { background: #225434; color: #FFF; font-weight: 800; font-size: 11px; }
+    .mock-b { background: rgba(255,255,255,0.85); border-radius: 8px; padding: 5px 0; }
+    .mock-b.ok { background: #194D2C; color: #FFF; font-weight: 800; font-size: 11px; }
 
     /* Sections */
-    section.block { padding: 48px 0; }
-    h2 { font-size: clamp(24px, 3.8vw, 33px); line-height: 1.18; margin: 0 0 12px 0; }
-    p { margin: 0 0 14px 0; color: var(--ink-soft); font-size: 15.5px; }
+    section.block { padding: 44px 0; }
+    h2 { font-size: clamp(25px, 3.8vw, 33px); line-height: 1.18; margin: 0 0 12px 0; }
+    p { margin: 0 0 14px 0; color: var(--ink-soft); font-size: 16px; }
 
-    /* Editorial Photo Trio */
     .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
     @media (max-width: 720px) { .photo-grid { grid-template-columns: 1fr; } }
     .photo-card { overflow: hidden; display: flex; flex-direction: column; }
-    .photo-card img { width: 100%; height: 175px; object-fit: cover; }
-    .photo-card-body { padding: 16px 18px 18px 18px; }
-    .photo-card h3 { font-size: 17px; margin: 0 0 6px 0; }
-    .photo-card p { font-size: 14px; margin: 0; }
+    .photo-card img { width: 100%; height: 180px; object-fit: cover; }
+    .photo-card-body { padding: 18px; }
+    .photo-card h3 { font-size: 18px; margin: 0 0 6px 0; }
+    .photo-card p { font-size: 15px; margin: 0; }
 
-    /* Visual SVG Process Diagram */
-    .diagram-card { padding: 22px 20px; margin-top: 16px; }
+    .diagram-card { padding: 22px 20px; margin-top: 18px; }
     .diagram-card svg { width: 100%; height: auto; display: block; }
 
-    /* Interactive Demo */
-    .demo-shell { padding: 22px; border: 2px solid rgba(200, 150, 100, 0.7); }
+    /* Demo Shell */
+    .demo-shell { padding: 22px; border: 2px solid rgba(142, 91, 45, 0.45); }
     .demo-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .demo-tab {
-      border: 1px solid rgba(31,27,24,0.14); background: rgba(255,255,255,0.72);
-      color: var(--ink-soft); border-radius: 999px; padding: 9px 15px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      min-height: 44px; border: 1.5px solid rgba(26,22,19,0.16); background: rgba(255,255,255,0.85);
+      color: var(--ink); border-radius: 999px; padding: 8px 16px; font-size: 14.5px; font-weight: 800; cursor: pointer;
     }
     .demo-tab.active { background: var(--ink); color: #FFFDF9; border-color: var(--ink); }
-    .dont-box { background: var(--danger-bg); color: var(--danger-ink); border-radius: 14px; padding: 12px 15px; font-size: 14.5px; margin: 6px 0 12px 0; }
-    .do-box { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid rgba(30,84,50,0.2); border-radius: 14px; padding: 14px 16px; font-size: 15.2px; font-weight: 700; margin-top: 6px; }
+    .dont-box { background: var(--danger-bg); color: var(--danger-ink); border-radius: 14px; padding: 13px 15px; font-size: 15.5px; margin: 6px 0 12px 0; }
+    .do-box { background: var(--ok-bg); color: var(--ok-ink); border: 1.5px solid rgba(25,77,44,0.22); border-radius: 14px; padding: 14px 16px; font-size: 16px; font-weight: 700; margin-top: 6px; }
+    .demo-cta-strip {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(26,22,19,0.12);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
 
     /* Testimonials */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -173,37 +169,56 @@
     .testi-card { overflow: hidden; display: flex; flex-direction: column; }
     .testi-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 22%; }
     .testi-body { padding: 18px 20px; }
-    .testi-quote { font-family: Georgia, serif; font-size: 15.2px; line-height: 1.5; color: var(--ink); margin: 0 0 10px 0; font-style: italic; }
-    .testi-meta { font-size: 12.5px; font-weight: 700; color: var(--gold-dark); }
+    .testi-quote { font-family: Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--ink); margin: 0 0 10px 0; font-style: italic; }
+    .testi-meta { font-size: 13.5px; font-weight: 800; color: var(--gold-dark); }
 
     /* Offer Box */
     .offer-box {
       background:
-        radial-gradient(circle at 20% 10%, rgba(200,150,100,0.22), transparent 45%),
-        radial-gradient(circle at 80% 90%, rgba(154,102,55,0.2), transparent 45%),
-        #181412;
+        radial-gradient(circle at 20% 10%, rgba(212,158,106,0.26), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(154,102,55,0.22), transparent 45%),
+        #161210;
       color: #FFFDF9; border-radius: 28px; padding: 36px 24px; text-align: center;
-      border: 1px solid rgba(200, 150, 100, 0.35);
-      box-shadow: 0 24px 60px rgba(24, 20, 18, 0.22);
+      border: 1.5px solid rgba(212, 158, 106, 0.42);
+      box-shadow: 0 24px 60px rgba(22, 18, 16, 0.28);
     }
     .offer-box h2 { color: #FFFDF9; }
-    .offer-box p { color: #D5CBC1; max-width: 540px; margin: 0 auto 18px auto; }
-    .offer-checks { max-width: 460px; margin: 0 auto 22px auto; text-align: left; list-style: none; padding: 0; display: grid; gap: 8px; font-size: 14.5px; color: #EFE6DC; }
-    .big-price { font-family: Georgia, serif; font-size: 52px; font-weight: 700; color: var(--gold); line-height: 1; margin: 8px 0 6px 0; }
-    .big-price small { font-size: 17px; color: #D5CBC1; font-family: sans-serif; }
+    .offer-box p { color: #DDD3C8; max-width: 540px; margin: 0 auto 18px auto; }
+    .offer-checks { max-width: 480px; margin: 0 auto 22px auto; text-align: left; list-style: none; padding: 0; display: grid; gap: 9px; font-size: 15.5px; color: #F2EAE1; }
+    .big-price { font-family: Georgia, serif; font-size: 54px; font-weight: 700; color: var(--gold); line-height: 1; margin: 8px 0 6px 0; }
+    .big-price small { font-size: 18px; color: #DDD3C8; font-family: sans-serif; }
     .guarantee-pill {
-      display: inline-block; background: rgba(200,150,100,0.16); border: 1px solid rgba(200,150,100,0.38);
-      color: #F3E0CB; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; margin-bottom: 20px;
+      display: inline-block; background: rgba(212,158,106,0.18); border: 1px solid rgba(212,158,106,0.42);
+      color: #F6E6D4; border-radius: 999px; padding: 7px 15px; font-size: 13.5px; font-weight: 700; margin-bottom: 20px;
     }
-    .alt-pay { margin-top: 16px; font-size: 13.5px; color: #CFC4B9; }
-    .alt-pay a { color: var(--gold); font-weight: 700; }
+    .alt-pay { margin-top: 16px; font-size: 14.5px; color: #D5C9BD; }
+    .alt-pay a { color: var(--gold); font-weight: 800; }
 
     /* FAQ */
-    details { margin-bottom: 10px; padding: 15px 18px; }
-    summary { font-weight: 700; cursor: pointer; font-size: 15px; color: var(--ink); }
-    details p { margin: 8px 0 0 0; font-size: 14.4px; }
+    details { margin-bottom: 10px; padding: 16px 18px; }
+    summary { font-weight: 800; cursor: pointer; font-size: 16px; color: var(--ink); }
+    details p { margin: 8px 0 0 0; font-size: 15px; }
 
-    footer { text-align: center; padding: 26px 16px 46px 16px; font-size: 13px; color: var(--ink-muted); }
+    footer { text-align: center; padding: 26px 16px 40px 16px; font-size: 14px; color: var(--ink-muted); }
+
+    /* Mobile Sticky Conversion Bar */
+    .mobile-sticky {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: rgba(22, 18, 16, 0.92);
+      backdrop-filter: blur(22px);
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom)) 14px;
+      align-items: center; justify-content: space-between; gap: 10px;
+    }
+    @media (max-width: 720px) { .mobile-sticky { display: flex; } }
+    .ms-price { color: #FFFDF9; font-size: 13px; line-height: 1.25; }
+    .ms-price strong { font-size: 18px; color: var(--gold); }
+    .ms-btn {
+      background: linear-gradient(180deg, #E0AE7B 0%, #C08B55 100%);
+      color: #181412; text-decoration: none; font-weight: 800; font-size: 14.5px;
+      padding: 11px 18px; border-radius: 999px; white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -218,25 +233,24 @@
     </div>
   </nav>
 
-  <!-- HERO WITH SLEEK IPHONE MOCKUP -->
+  <!-- HERO WITH IPHONE MOCKUP -->
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow">App Interactiva · Casa y Negocio</div>
         <h1>Qué Decir Cuando Todo Se Pone Difícil</h1>
         <p class="hero-sub">
-          En 2 minutos descubres tu patrón bajo presión. En 7 días (5 min/día) instalas calma y firmeza con tu <strong>Botiquín de 18 situaciones reales</strong>.
+          En 2 minutos descubres tu patrón bajo presión. En 7 días (5 min/día) instalas calma y firmeza con tu <strong>Botiquín de 18 situaciones (En persona y WhatsApp)</strong> + Pausa PNL con sonido.
         </p>
         <a class="cta-btn buy-trigger" href="#comprar">Quiero acceso inmediato por $19 USD →</a>
         <div class="price-line"><s>$27 USD</s> <strong>$19 USD lanzamiento</strong> · Pago único · Garantía 7 días</div>
         <div class="pills-row">
-          <span class="glass-pill">✓ 18 frases listas para copiar</span>
-          <span class="glass-pill">✓ Anillo PNL 20s</span>
-          <span class="glass-pill">✓ Sin descargar apps</span>
+          <span class="glass-pill">✓ 18 fichas + Plan B</span>
+          <span class="glass-pill">✓ En persona y WhatsApp</span>
+          <span class="glass-pill">✓ Pausa PNL con audio</span>
         </div>
       </div>
 
-      <!-- IPHONE MOCKUP SHOWING THE REAL APP INSIDE -->
       <div class="phone-wrap">
         <div class="iphone">
           <div class="iphone-notch"></div>
@@ -244,21 +258,21 @@
             <div class="mock-head">
               <div style="display:flex; align-items:center; gap:7px;">
                 <img src="img/licel-estudio.jpg?v=2" alt="Licel" />
-                <strong style="font-size:11.5px; font-family:Georgia,serif;">Qué Decir · 7 Días</strong>
+                <strong style="font-size:12px; font-family:Georgia,serif;">Qué Decir · 7 Días</strong>
               </div>
               <span class="mock-pill">3 / 7 ✓</span>
             </div>
             <div class="mock-ring">
               <div class="mock-circle">20s</div>
-              <div style="font-size:11px; line-height:1.3;">
-                <strong style="color:#D4A373;">Pausa PNL activa</strong><br/>Respira antes de responder
+              <div style="font-size:11.5px; line-height:1.3;">
+                <strong style="color:#D49E6A;">🔊 Pausa PNL con audio</strong><br/>4s inhala · 4s exhala
               </div>
             </div>
             <div class="mock-card">
-              <div style="font-size:9.5px; font-weight:800; color:#9A6637; text-transform:uppercase;">💼 Negocio · Botiquín</div>
-              <div style="font-size:12px; font-weight:700; margin:3px 0 6px 0;">Cliente pide rebaja o extra gratis</div>
-              <div style="background:#EFF6F0; color:#1E5432; border-radius:9px; padding:7px 9px; font-size:11px; font-weight:700;">
-                «Con gusto sumamos ese cambio; te paso la cotización adicional para confirmar.»
+              <div style="font-size:10px; font-weight:800; color:#8E5B2D; text-transform:uppercase;">💼 Negocio · En persona y WhatsApp</div>
+              <div style="font-size:12.5px; font-weight:800; margin:3px 0 6px 0;">Cliente pide rebaja o extra gratis</div>
+              <div style="background:#ECF7EE; color:#194D2C; border-radius:9px; padding:7px 9px; font-size:11.5px; font-weight:700;">
+                «Con gusto sumamos ese cambio; te paso el costo adicional para confirmar.»
               </div>
             </div>
             <div class="mock-badges">
@@ -276,7 +290,7 @@
     </div>
   </header>
 
-  <!-- 3 MUNDOS REALES (FOTOGRAFÍA EDITORIAL) -->
+  <!-- 3 MUNDOS REALES -->
   <section class="block">
     <div class="wrap">
       <div class="eyebrow-dark">Pensada para tu vida real</div>
@@ -286,21 +300,19 @@
         <article class="glass photo-card">
           <img src="img/editorial-negocio.jpg" alt="Negocio y clientes" />
           <div class="photo-card-body">
-            <div class="eyebrow-dark" style="margin-bottom:4px;">💼 Negocio y trabajo</div>
+            <div class="eyebrow-dark" style="margin-bottom:4px;">💼 Negocio y clientes</div>
             <h3>Cobra y pon límites sin culpa</h3>
             <p>Clientes que piden rebaja, pagos atrasados, socios que no cumplen o WhatsApps fuera de hora.</p>
           </div>
         </article>
-
         <article class="glass photo-card">
           <img src="img/editorial-pareja.jpg" alt="Pareja en calma" />
           <div class="photo-card-body">
             <div class="eyebrow-dark" style="margin-bottom:4px;">🏠 Pareja y hogar</div>
             <h3>Baja el orgullo en 1 frase</h3>
-            <p>Sal de discusiones repetidas y silencios fríos para volver a acuerdos reales sin herirse.</p>
+            <p>Sal de discusiones repetidas y silencios fríos para volver a acuerdos reales sin lastimarse.</p>
           </div>
         </article>
-
         <article class="glass photo-card">
           <img src="img/editorial-familia.jpg" alt="Familia e hijos" />
           <div class="photo-card-body">
@@ -311,45 +323,44 @@
         </article>
       </div>
 
-      <!-- DIAGRAMA VISUAL DEL PROCESO (PUNTO A -> PUNTO B) -->
       <div class="glass diagram-card">
         <div class="eyebrow-dark" style="text-align:center; margin-bottom:10px;">Del Punto A al Punto B en 3 pasos visuales</div>
         <svg viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="14" width="176" height="92" rx="16" fill="#FDF2F0" stroke="#E5C5BF" stroke-width="1.5"/>
-          <text x="94" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#8E3B2F">PUNTO A · HOY</text>
-          <text x="94" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1815">Callas o explotas</text>
-          <text x="94" y="86" text-anchor="middle" font-size="11" fill="#6E625B">Culpa y desgaste</text>
+          <rect x="6" y="14" width="176" height="92" rx="16" fill="#FDEEEA" stroke="#E5C5BF" stroke-width="1.5"/>
+          <text x="94" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#89362B">PUNTO A · HOY</text>
+          <text x="94" y="65" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1613">Callas o explotas</text>
+          <text x="94" y="86" text-anchor="middle" font-size="11.5" fill="#5C524B">Culpa y desgaste</text>
 
-          <path d="M190 60 L212 60" stroke="#9A6637" stroke-width="2.5" stroke-linecap="round"/>
-          <polygon points="212,55 222,60 212,65" fill="#9A6637"/>
+          <path d="M190 60 L212 60" stroke="#8E5B2D" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="212,55 222,60 212,65" fill="#8E5B2D"/>
 
           <rect x="228" y="14" width="166" height="92" rx="16" fill="#FAF5ED" stroke="#C89664" stroke-width="1.6"/>
-          <text x="311" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#9A6637">01 · PAUSA 20S</text>
-          <text x="311" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1815">Anillo PNL</text>
-          <text x="311" y="86" text-anchor="middle" font-size="11" fill="#5C534D">Frenas el impulso</text>
+          <text x="311" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8E5B2D">01 · PAUSA 20S</text>
+          <text x="311" y="65" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1613">Anillo + Audio</text>
+          <text x="311" y="86" text-anchor="middle" font-size="11.5" fill="#524943">Frenas el impulso</text>
 
-          <path d="M402 60 L424 60" stroke="#9A6637" stroke-width="2.5" stroke-linecap="round"/>
-          <polygon points="424,55 434,60 424,65" fill="#9A6637"/>
+          <path d="M402 60 L424 60" stroke="#8E5B2D" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="424,55 434,60 424,65" fill="#8E5B2D"/>
 
           <rect x="440" y="14" width="166" height="92" rx="16" fill="#FAF5ED" stroke="#C89664" stroke-width="1.6"/>
-          <text x="523" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#9A6637">02 · BOTIQUÍN</text>
-          <text x="523" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1815">Frase exacta</text>
-          <text x="523" y="86" text-anchor="middle" font-size="11" fill="#5C534D">Copias en 1 toque</text>
+          <text x="523" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8E5B2D">02 · BOTIQUÍN</text>
+          <text x="523" y="65" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1613">Frase + Plan B</text>
+          <text x="523" y="86" text-anchor="middle" font-size="11.5" fill="#524943">Persona o WhatsApp</text>
 
-          <path d="M614 60 L636 60" stroke="#1E5432" stroke-width="2.5" stroke-linecap="round"/>
-          <polygon points="636,55 646,60 636,65" fill="#1E5432"/>
+          <path d="M614 60 L636 60" stroke="#194D2C" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="636,55 646,60 636,65" fill="#194D2C"/>
 
-          <rect x="652" y="14" width="162" height="92" rx="16" fill="#EFF6F0" stroke="#8FBC99" stroke-width="1.8"/>
-          <text x="733" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#1E5432">PUNTO B · 7 DÍAS</text>
-          <text x="733" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1815">Calma y respeto</text>
-          <text x="733" y="86" text-anchor="middle" font-size="11" fill="#1E5432">Acuerdos reales</text>
+          <rect x="652" y="14" width="162" height="92" rx="16" fill="#ECF7EE" stroke="#8FBC99" stroke-width="1.8"/>
+          <text x="733" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#194D2C">PUNTO B · 7 DÍAS</text>
+          <text x="733" y="65" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1613">Calma y respeto</text>
+          <text x="733" y="86" text-anchor="middle" font-size="11.5" fill="#194D2C">Acuerdos reales</text>
         </svg>
       </div>
     </div>
   </section>
 
-  <!-- DEMO INTERACTIVO DEL BOTIQUÍN -->
-  <section class="block" style="padding-top:10px;">
+  <!-- DEMO INTERACTIVO + CTA DIRECTO EN EL PICO EMOCIONAL -->
+  <section class="block" style="padding-top:6px;">
     <div class="wrap">
       <div class="eyebrow-dark">Pruébalo en 5 segundos</div>
       <h2>Toca una situación real y mira qué te da la App</h2>
@@ -360,12 +371,18 @@
           <button type="button" class="demo-tab" data-demo="2">💼 Cobrar atrasado</button>
         </div>
         <div id="demoContent"></div>
+        <div class="demo-cta-strip">
+          <div style="font-size:14.5px; color:var(--ink-soft);">
+            <strong>¿Te sirve esto hoy?</strong> Desbloquea las <strong>18 situaciones + WhatsApp + Plan B</strong> al instante.
+          </div>
+          <a class="cta-btn buy-trigger" style="width:auto; padding:12px 24px; font-size:15px;" href="#comprar">Acceder por $19 USD →</a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- HISTORIAS REALES -->
-  <section class="block" style="padding-top:10px;">
+  <section class="block" style="padding-top:6px;">
     <div class="wrap">
       <div class="eyebrow-dark">Prueba real</div>
       <h2>Personas reales que ya trabajaron con Licel</h2>
@@ -389,7 +406,7 @@
   </section>
 
   <!-- OFERTA -->
-  <section class="block" id="comprar" style="padding-top:10px;">
+  <section class="block" id="comprar" style="padding-top:6px;">
     <div class="wrap">
       <div class="offer-box">
         <div class="eyebrow">Acceso inmediato · Pago único</div>
@@ -398,10 +415,10 @@
         <ul class="offer-checks">
           <li>✓ Diagnóstico interactivo de 8 preguntas + tu Regla #1</li>
           <li>✓ Reto visual de 7 días con insignias (5 min/día)</li>
-          <li>✓ Botiquín de 18 situaciones (Casa + Negocio) + buscador</li>
-          <li>✓ Anillo animado Pausa PNL 20s + Manual PDF incluido</li>
+          <li>✓ Botiquín de 18 situaciones: versión <strong>En persona</strong> + <strong>WhatsApp</strong> + <strong>Plan B</strong></li>
+          <li>✓ Anillo Pausa PNL 20s con 3 sonidos relajantes + Manual PDF</li>
         </ul>
-        <div style="color:#9E9288; font-size:15px;">Precio regular: <s>$27 USD</s></div>
+        <div style="color:#A69A8E; font-size:15.5px;">Precio regular: <s>$27 USD</s></div>
         <div class="big-price">$19 <small>USD</small></div>
         <div class="guarantee-pill">🛡️ Garantía total 7 días · Sin suscripciones · Acceso de por vida</div>
         <div>
@@ -415,31 +432,40 @@
     </div>
   </section>
 
-  <!-- FAQ COMPACTO -->
-  <section class="block" style="padding-top:10px;">
+  <!-- FAQ -->
+  <section class="block" style="padding-top:6px;">
     <div class="wrap">
       <div class="eyebrow-dark">Dudas rápidas</div>
       <h2>Todo claro antes de entrar</h2>
       <details class="glass" open>
         <summary>¿Sirve si mi pareja, familiar o cliente no quiere cambiar?</summary>
-        <p>Sí. Cuando tú cambias tu pausa, tu tono y tu frase, rompes el guion de pelea de siempre y recuperas el control de la conversación.</p>
+        <p>Sí. Cuando tú cambias tu pausa, tu tono y tus palabras, rompes el guion de pelea de siempre y recuperas el respeto y el control de la conversación.</p>
       </details>
       <details class="glass">
         <summary>¿Cuánto tiempo al día toma?</summary>
-        <p>Solo 5 minutos al día. Y el Botiquín lo abres en 10 segundos justo antes de responder un WhatsApp o entrar a una charla difícil.</p>
+        <p>Solo 5 minutos al día. Y el Botiquín lo abres en 10 segundos justo antes de mandar un WhatsApp o entrar a una conversación tensa.</p>
       </details>
       <details class="glass">
         <summary>¿Tengo que descargar algo de App Store o Google Play?</summary>
-        <p>No. Apenas pagas entras directo desde tu celular y puedes guardarla en tu pantalla de inicio en 2 toques.</p>
+        <p>No. Al completar tu pago entras directo desde tu celular y puedes guardarla en tu pantalla de inicio en 2 toques.</p>
       </details>
     </div>
   </section>
 
   <footer>
     Licel Terreros · @licel.coach · Coaching Ontológico &amp; PNL<br/>
-    <a href="https://licel.pages.dev/guia-paz-en-casa" style="color:var(--gold-dark); font-weight:700;">Ver Guía Gratuita</a> ·
-    <a href="https://wa.me/519777708564?text=Hola%20Licel%2C%20tengo%20una%20consulta%20sobre%20la%20app" style="color:var(--gold-dark); font-weight:700;">WhatsApp</a>
+    <a href="https://licel.pages.dev/guia-paz-en-casa" style="color:var(--gold-dark); font-weight:800;">Ver Guía Gratuita (20 frases)</a> ·
+    <a href="https://wa.me/519777708564?text=Hola%20Licel%2C%20tengo%20una%20consulta%20sobre%20la%20app" style="color:var(--gold-dark); font-weight:800;">WhatsApp</a>
   </footer>
+
+  <!-- MOBILE STICKY CONVERSION BAR -->
+  <div class="mobile-sticky">
+    <div class="ms-price">
+      <strong>$19 USD</strong> <span style="opacity:0.7;">(único)</span><br/>
+      <a href="https://wa.me/519777708564?text=Hola%20Licel%2C%20quiero%20adquirir%20la%20app%20por%20Yape%20o%20transferencia" style="color:var(--gold); font-size:12px; font-weight:700;">¿Yape / transferencia?</a>
+    </div>
+    <a class="ms-btn buy-trigger" href="#comprar">Acceder hoy →</a>
+  </div>
 
   <script>
     const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/8x25kF5CQ7wCgDU4GU9fW00";
@@ -447,19 +473,19 @@
     document.querySelectorAll(".buy-trigger").forEach(el => { el.href = STRIPE_PAYMENT_LINK; });
 
     const DEMOS = [
-      { tag: "💼 Negocio · Ficha #10 de 18", title: "Cliente pide rebaja o exige fuera de lo acordado", dont: "«Bueno, por esta vez te lo incluyo gratis…»", say: "«Con gusto podemos sumar ese cambio. Como está fuera del alcance inicial, te paso la cotización adicional para confirmar si avanzamos.»" },
-      { tag: "🏠 Casa · Ficha #1 de 18", title: "Mi pareja me habla mal o se cierra en silencio", dont: "«¿Ves? Contigo nunca se puede hablar.»", say: "«Veo que ambos estamos cargados ahora y no quiero que nos hiramos. Tomemos 30 minutos y lo conversamos con calma a las [hora].»" },
-      { tag: "💼 Negocio · Ficha #11 de 18", title: "Cobrar un pago atrasado sin incomodidad", dont: "«Disculpa que te moleste otra vez…»", say: "«Hola [Nombre], espero que estés muy bien. Te escribo para confirmar la fecha de pago de la factura pendiente del [fecha] por [monto].»" }
+      { tag: "💼 Negocio · Ficha #10 de 18", title: "Cliente pide rebaja o exige fuera de lo acordado", dont: "«Bueno, por esta vez te lo incluyo gratis…»", say: "«Con gusto sumamos ese cambio. Como va fuera de lo acordado, te paso el costo adicional para confirmar si avanzamos.»" },
+      { tag: "🏠 Casa · Ficha #1 de 18", title: "Mi pareja me habla mal o se cierra en silencio", dont: "«¿Ves? Contigo nunca se puede hablar.»", say: "«Veo que ambos estamos cargados y no quiero que nos lastimemos. Tomemos 30 minutos y lo hablamos con calma a las [hora].»" },
+      { tag: "💼 Negocio · Ficha #11 de 18", title: "Cobrar un pago atrasado sin incomodidad", dont: "«Disculpa que te moleste otra vez…»", say: "«Hola [Nombre], espero estés muy bien. Te escribo para confirmar en qué fecha nos ponemos al día con el pago pendiente del [fecha] por [monto].»" }
     ];
 
     function renderDemo(i) {
       const d = DEMOS[i];
       document.getElementById("demoContent").innerHTML = `
         <div class="eyebrow-dark" style="margin-bottom:4px;">${d.tag}</div>
-        <h3 style="margin:0 0 10px 0; font-size:18px;">${d.title}</h3>
-        <div style="font-size:11px; font-weight:800; color:var(--danger-ink); text-transform:uppercase;">Qué NO decir</div>
+        <h3 style="margin:0 0 10px 0; font-size:19px;">${d.title}</h3>
+        <div style="font-size:12px; font-weight:800; color:var(--danger-ink); text-transform:uppercase;">✕ Qué NO decir</div>
         <div class="dont-box">${d.dont}</div>
-        <div style="font-size:11px; font-weight:800; color:var(--ok-ink); text-transform:uppercase;">Qué SÍ decir (Frase de Licel)</div>
+        <div style="font-size:12px; font-weight:800; color:var(--ok-ink); text-transform:uppercase;">✓ Qué SÍ decir (En persona + WhatsApp + Plan B dentro de la App)</div>
         <div class="do-box">${d.say}</div>`;
     }
     document.querySelectorAll(".demo-tab").forEach(b => b.addEventListener("click", () => {

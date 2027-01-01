@@ -6,7 +6,7 @@ Nunca usamos escasez falsa ni tono agresivo: el propio valor de la comunicación
 ---
 
 ## Escalón 0 · Lead Magnet Gratuito (`$0`)
-- **Nombre:** Guía Gratuita *«15 cambios de frase para recuperar Paz en Casa»*
+- **Nombre:** Guía Gratuita *«20 cambios de frase para tu casa y tu negocio»*
 - **Cómo se entrega:**
   - En Instagram: escribir **`PAZ`** por mensaje privado (ManyChat entrega al instante).
   - En Facebook / Threads: enlace directo a `https://licel.pages.dev/guia-paz-en-casa`.
@@ -19,7 +19,7 @@ Nunca usamos escasez falsa ni tono agresivo: el propio valor de la comunicación
 - **Qué resuelve (punto A → punto B en 5 min/día):**
   - Diagnóstico interactivo de 2 minutos (*tu Patrón Bajo Presión + Regla #1 de Licel*).
   - Reto práctico de 7 días con ejemplos de **casa y negocio**.
-  - Botiquín de emergencia **«¿Qué digo ahora?»** con **12 situaciones reales** (6 de casa/pareja + 6 de clientes/socios/equipo), Pausa PNL de 20 segundos y frases listas para copiar.
+  - Botiquín de emergencia **«¿Qué digo ahora?»** con **18 situaciones reales** (9 de casa/pareja + 9 de clientes/socios/equipo), 2 versiones (*En persona* y *WhatsApp*), Plan B si insisten y Pausa PNL de 20 segundos con audio relajante.
   - Manual PDF incluido + garantía total de 7 días.
 - **Cuándo promocionarlo:** En 1 de cada 5 posts diarios (horario pico de la noche) y en el enlace #1 de la bio de todas las redes.
 

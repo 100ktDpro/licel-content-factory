@@ -534,7 +534,7 @@ def generate_content(
 
         if cta_soft and "mensaje privado" not in ig_caption.lower():
             cta_block = (
-                "🎁 ¿Quieres mi guía gratuita «15 cambios de frase para recuperar Paz en Casa»?\n"
+                "🎁 ¿Quieres mi guía gratuita «20 cambios de frase para tu casa y tu negocio»?\n"
                 "📩 Escríbeme la palabra PAZ por mensaje privado y te la envío al instante. 🤍"
             )
             # Insert CTA block cleanly right before trailing hashtags if present
