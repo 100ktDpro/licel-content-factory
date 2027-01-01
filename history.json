@@ -2129,6 +2129,74 @@
           "id": "18119097395160165"
         }
       ]
+    },
+    {
+      "id": "0dd09cea12235d1e",
+      "title": "En vez de «hago todo por ustedes y nadie lo valora», prueba pedir reconocimiento con calma",
+      "framework": "antes_despues_pnl",
+      "series_key": "cambia_frase",
+      "episode_number": 10,
+      "avatar_segment": "negocio",
+      "quality_score": 8.6,
+      "judge_summary": {
+        "passed": true,
+        "avg_score": 8.6,
+        "min_score": 7.5,
+        "weakest_judge": "negocio",
+        "scores": {
+          "negocio": 7.5,
+          "pareja_familia": 9.5,
+          "voz_anti_ia": 9.0,
+          "retencion_viral": 8.5,
+          "conversion_profit": 8.5
+        },
+        "rounds_used": 1
+      },
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:cgA0RAd69Z8",
+      "audio_id": "jamendo:1838679",
+      "video_id": "pixabay_vid:267303",
+      "source": "Serie: Cambia esta frase",
+      "url": "",
+      "published_at": "2027-01-01T18:06:12.085454+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18120285251201809"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18116940212315433"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "17961280809030149"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1824863055767775"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1756569152558049"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "17931633483445189"
+        },
+        {
+          "platform": "youtube_shorts",
+          "status": "published",
+          "id": "DVJUwXxss8k",
+          "url": "https://youtube.com/shorts/DVJUwXxss8k"
+        }
+      ]
     }
   ]
 }
