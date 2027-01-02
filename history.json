@@ -2322,6 +2322,50 @@
           "url": "https://youtube.com/shorts/jVhIN2V31VQ"
         }
       ]
+    },
+    {
+      "id": "0112349543cbdc17",
+      "title": "En vez de «deja el celular ya», prueba proponer quince minutos juntos sin pantallas",
+      "framework": "pregunta_pausa",
+      "series_key": "cambia_frase",
+      "episode_number": 11,
+      "avatar_segment": "negocio",
+      "quality_score": 0.0,
+      "judge_summary": null,
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:QEDXUT5wopo",
+      "audio_id": "jamendo:1946870",
+      "video_id": null,
+      "source": "Serie: Cambia esta frase",
+      "url": "",
+      "published_at": "2027-01-02T13:08:48.260292+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18670428691014439"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18043462214887301"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1825661722354575"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "4078947642414051"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18201856633395309"
+        }
+      ]
     }
   ]
 }
