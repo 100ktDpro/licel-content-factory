@@ -2366,6 +2366,63 @@
           "id": "18201856633395309"
         }
       ]
+    },
+    {
+      "id": "4cfdce032bdc3744",
+      "title": "Descansar sin pedir permiso: el límite que más cuesta a quienes sostienen a otros",
+      "framework": "sabiduria_de_sala",
+      "series_key": "limites",
+      "episode_number": 11,
+      "avatar_segment": "negocio",
+      "quality_score": 8.3,
+      "judge_summary": {
+        "passed": true,
+        "avg_score": 8.3,
+        "min_score": 7.5,
+        "weakest_judge": "negocio",
+        "scores": {
+          "negocio": 7.5,
+          "pareja_familia": 9.0,
+          "voz_anti_ia": 8.5,
+          "retencion_viral": 8.0,
+          "conversion_profit": 8.5
+        },
+        "rounds_used": 1
+      },
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:_dG_8ED-h3c",
+      "audio_id": "jamendo:1873716",
+      "video_id": null,
+      "source": "Serie: Límites sin culpa",
+      "url": "",
+      "published_at": "2027-01-02T16:05:09.565527+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "18070328027798856"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "17931361689450843"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1825818909005523"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1501263448882147"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "17931833355454985"
+        }
+      ]
     }
   ]
 }
