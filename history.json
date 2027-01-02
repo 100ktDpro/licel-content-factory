@@ -2254,6 +2254,74 @@
           "id": "17887784058651886"
         }
       ]
+    },
+    {
+      "id": "691e1ed5f099569f",
+      "title": "Cuando guardas un reclamo semanas y explotas por un vaso fuera de lugar",
+      "framework": "tres_senales",
+      "series_key": "conversaciones",
+      "episode_number": 10,
+      "avatar_segment": "negocio",
+      "quality_score": 8.5,
+      "judge_summary": {
+        "passed": true,
+        "avg_score": 8.5,
+        "min_score": 7.5,
+        "weakest_judge": "negocio",
+        "scores": {
+          "negocio": 7.5,
+          "pareja_familia": 9.5,
+          "voz_anti_ia": 8.5,
+          "retencion_viral": 9.0,
+          "conversion_profit": 8.0
+        },
+        "rounds_used": 1
+      },
+      "cover_style": "photo_dark",
+      "photo_id": "unsplash:cWy2wxR1TrU",
+      "audio_id": "local:gracias_licel_coach.mp3",
+      "video_id": "pixabay_vid:265637",
+      "source": "Serie: Conversaciones que evitas",
+      "url": "",
+      "published_at": "2027-01-02T01:07:53.525113+00:00",
+      "results": [
+        {
+          "platform": "instagram_video_carousel",
+          "status": "published",
+          "id": "17920774173472706"
+        },
+        {
+          "platform": "instagram_story_video",
+          "status": "published",
+          "id": "18035201099919886"
+        },
+        {
+          "platform": "instagram_reel",
+          "status": "published",
+          "id": "18157935835535528"
+        },
+        {
+          "platform": "facebook",
+          "status": "published",
+          "id": "1607468742823166_1825135852407162"
+        },
+        {
+          "platform": "facebook_story",
+          "status": "published",
+          "id": "1693548168847049"
+        },
+        {
+          "platform": "threads_carousel",
+          "status": "published",
+          "id": "18152951356573723"
+        },
+        {
+          "platform": "youtube_shorts",
+          "status": "published",
+          "id": "jVhIN2V31VQ",
+          "url": "https://youtube.com/shorts/jVhIN2V31VQ"
+        }
+      ]
     }
   ]
 }
